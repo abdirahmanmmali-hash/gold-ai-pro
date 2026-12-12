@@ -598,6 +598,9 @@ def test_dukascopy_parse():
     assert str(df.index[1]) == "2026-11-09 00:01:00+00:00"
     fr = frames_from_m1(df)
     assert len(fr["H1"]) == 24 and fr["H1"].High.iloc[0] >= fr["H1"].Low.iloc[0]
+    from app.lab.dukascopy import recent_block
+    idx = pd.date_range("2026-01-01", periods=30, freq="1D", tz="UTC").delete([5, 6, 7, 8, 9])   # 6-day hole
+    assert str(recent_block(pd.DataFrame({"c": range(25)}, index=idx)).index[0])[:10] == "2026-01-11"
 
 
 def test_swissquote_spot_parse():

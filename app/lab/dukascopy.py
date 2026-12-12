@@ -59,6 +59,7 @@ def day_m1(day, sym="XAUUSD", cache="lab_data/dukascopy"):
             STATS["skipped"] += 1
             return None
         url = URL.format(sym=sym, y=day.year, m=day.month - 1, d=day.day)
+        time.sleep(0.4)                                         # be gentle: the feed throttles bursts
         got = _get(url, p)
         STATS[got] += 1
         done = STATS["ok"] + STATS["none"] + STATS["failed"]
@@ -78,7 +79,7 @@ def day_m1(day, sym="XAUUSD", cache="lab_data/dukascopy"):
         return None
 
 
-def history(days=730, sym="XAUUSD", workers=4, budget_min=20):
+def history(days=730, sym="XAUUSD", workers=2, budget_min=20):
     DEADLINE[0] = time.time() + budget_min * 60
     end = date.today() - timedelta(days=1)
     days_list = [end - timedelta(days=i) for i in range(days)]
@@ -94,6 +95,14 @@ def history(days=730, sym="XAUUSD", workers=4, budget_min=20):
     print(f"[dukascopy] {len(parts)} days, {len(m1)} one-minute candles in {time.time() - t0:.0f}s "
           f"({m1.index[0]:%Y-%m-%d} -> {m1.index[-1]:%Y-%m-%d})")
     return m1
+
+
+def recent_block(m1, max_gap_days=3.5):
+    """The most recent stretch with no missing trading days (weekends allowed), so strategies never see holes."""
+    t = m1.index
+    sec = t.values.astype("datetime64[s]").astype(np.int64)
+    gaps = np.nonzero(np.diff(sec) > max_gap_days * 86400)[0]
+    return m1.iloc[gaps[-1] + 1:] if len(gaps) else m1
 
 
 def frames_from_m1(m1):

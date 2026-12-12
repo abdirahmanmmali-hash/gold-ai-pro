@@ -23,19 +23,27 @@ SOURCES = {}
 
 
 def download(symbol="GC=F", years=2):
-    """Intraday: Dukascopy spot XAU/USD (years of 1-minute data, free). Fallback and daily: Yahoo GC=F."""
-    frames = {}
+    """For each timeframe use whichever source gives the LONGER unbroken history:
+    Dukascopy XAU/USD spot (1-minute files, cached week to week) or Yahoo GC=F futures. Daily always from Yahoo."""
+    duka = {}
     try:
-        from app.lab.dukascopy import history, frames_from_m1
-        frames = frames_from_m1(history(int(365 * years)))
-        SOURCES.update({tf: "Dukascopy XAU/USD spot" for tf in frames})
+        from app.lab.dukascopy import history, frames_from_m1, recent_block
+        m1 = recent_block(history(int(365 * years)))
+        print(f"[lab] Dukascopy unbroken span: {m1.index[0]:%Y-%m-%d} -> {m1.index[-1]:%Y-%m-%d}")
+        duka = frames_from_m1(m1)
     except Exception as e:
-        print(f"[lab] Dukascopy unavailable ({e}); using Yahoo for intraday data")
-    yh = _yahoo(symbol, need=[tf for tf in ("M5", "M15", "H1", "D1") if tf not in frames])
-    if "H1" in yh and "H4" not in frames:
+        print(f"[lab] Dukascopy unavailable ({e})")
+    yh = _yahoo(symbol, need=["M5", "M15", "H1", "D1"])
+    if "H1" in yh:
         yh["H4"] = yh["H1"].resample("4h").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
-    for tf, df in yh.items():
-        frames[tf] = df; SOURCES[tf] = "Yahoo GC=F futures"
+    frames = {}
+    span = lambda df: (df.index[-1] - df.index[0]).total_seconds() if df is not None and len(df) else 0
+    for tf in ("M5", "M15", "H1", "H4", "D1"):
+        d, y = duka.get(tf), yh.get(tf)
+        if tf != "D1" and span(d) > span(y):
+            frames[tf] = d; SOURCES[tf] = "Dukascopy XAU/USD spot"
+        elif y is not None:
+            frames[tf] = y; SOURCES[tf] = "Yahoo GC=F futures"
     return frames
 
 
