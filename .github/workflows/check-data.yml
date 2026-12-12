@@ -22,6 +22,9 @@ jobs:
           q = spot.quote(); print("Swissquote live spot:", q)
           d = date.today() - timedelta(days=3)
           while d.weekday() >= 5: d -= timedelta(days=1)
+          from app.lab.dukascopy import _get, URL
+          u = URL.format(sym="XAUUSD", y=d.year, m=d.month - 1, d=d.day); print(u, _get(u, "/tmp/x.bi5"))
+          import subprocess; print(subprocess.run(["curl", "-sS", "-o", "/tmp/y.bi5", "-w", "%{http_code} %{size_download}", "-A", "Mozilla/5.0", u], capture_output=True, text=True))
           m1 = day_m1(d); print(f"Dukascopy {d}: {0 if m1 is None else len(m1)} one-minute candles"); print(None if m1 is None else m1.tail(2))
           r = YahooReader(); r.connect(); c = r.rates("M5", 3); print("Yahoo M5 (shifted to spot):", c)
           PY

@@ -34,7 +34,10 @@ class YahooReader:
         if getattr(self, "_basis_at", 0) > time.time() - 240:
             return self._basis
         from app import db
-        hist = list(db.get_state("spot_basis_hist") or [])
+        try:
+            hist = list(db.get_state("spot_basis_hist") or [])
+        except Exception:
+            hist = []
         try:
             import yfinance as yf
             tk = self.tick()
@@ -45,12 +48,14 @@ class YahooReader:
                 b = float(df.Close.iloc[-1]) - (tk["bid"] + tk["ask"]) / 2
                 if abs(b) < 150:
                     hist = (hist + [round(b, 2)])[-12:]
-                    db.set_state("spot_basis_hist", hist)
+                    try: db.set_state("spot_basis_hist", hist)
+                    except Exception: pass
         except Exception as e:
             print(f"[spot] basis not updated: {e}")
         self._basis = round(statistics.median(hist), 2) if hist else 0.0
         self._basis_at = time.time()
-        db.set_state("spot_basis", self._basis)
+        try: db.set_state("spot_basis", self._basis)
+        except Exception: pass
         return self._basis
 
     def rates(self, tf, count, symbol=None):
