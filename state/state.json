@@ -1,1 +1,244 @@
-{"signals":[],"state":{},"calendar":[]}
+{
+"calendar": [
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": -264.7,
+"importance": 1,
+"previous": -404.1,
+"title": "Federal Budget Balance",
+"ts": 1796929080,
+"value_id": -4242137714
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": -21.0,
+"importance": 1,
+"previous": -22.3,
+"title": "Goods Trade Balance",
+"ts": 1796972400,
+"value_id": -3868352940
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "FOMC Member Barkin Speaks",
+"ts": 1797000000,
+"value_id": -3436212206
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": 0.1,
+"importance": 3,
+"previous": 0.2,
+"title": "GDP m/m",
+"ts": 1796972400,
+"value_id": -2932116934
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "ECOFIN Meetings",
+"ts": 1796984100,
+"value_id": -2874028392
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": 0.6,
+"importance": 1,
+"previous": 0.9,
+"title": "Index of Services 3m/3m",
+"ts": 1796972400,
+"value_id": -2436363073
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "FOMC Member Cook Speaks",
+"ts": 1797016500,
+"value_id": -2383883003
+},
+{
+"actual": null,
+"country": "AUD",
+"currency": "AUD",
+"forecast": null,
+"importance": 1,
+"previous": 0.0,
+"title": "CB Leading Index m/m",
+"ts": 1797003000,
+"value_id": -2375727902
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "FOMC Member Goolsbee Speaks",
+"ts": 1797000000,
+"value_id": -2311804231
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": -0.7,
+"importance": 1,
+"previous": -0.7,
+"title": "French Final CPI m/m",
+"ts": 1796975100,
+"value_id": -2294633553
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 2,
+"previous": null,
+"title": "FOMC Member Waller Speaks",
+"ts": 1797015600,
+"value_id": -2125785224
+},
+{
+"actual": null,
+"country": "AUD",
+"currency": "AUD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "Mid-Year Economic and Fiscal Outlook",
+"ts": 1796938200,
+"value_id": -1833667244
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": -0.2,
+"importance": 1,
+"previous": 1.2,
+"title": "Italian Industrial Production m/m",
+"ts": 1796979600,
+"value_id": -1040608343
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": 5.6,
+"importance": 1,
+"previous": 5.6,
+"title": "Italian Quarterly Unemployment Rate",
+"ts": 1796983200,
+"value_id": -598124131
+},
+{
+"actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": 1.3,
+"importance": 1,
+"previous": -4.1,
+"title": "Building Permits m/m",
+"ts": 1796995800,
+"value_id": -485999829
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": -0.3,
+"importance": 1,
+"previous": 0.8,
+"title": "Construction Output m/m",
+"ts": 1796972400,
+"value_id": -314454768
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": 0.0,
+"importance": 1,
+"previous": 0.7,
+"title": "Manufacturing Production m/m",
+"ts": 1796972400,
+"value_id": -245931741
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": null,
+"importance": 1,
+"previous": 3.2,
+"title": "Consumer Inflation Expectations",
+"ts": 1796981400,
+"value_id": -233823763
+},
+{
+"actual": null,
+"country": "NZD",
+"currency": "NZD",
+"forecast": null,
+"importance": 1,
+"previous": 54.9,
+"title": "BusinessNZ Manufacturing Index",
+"ts": 1796938200,
+"value_id": -211536122
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": -0.1,
+"importance": 1,
+"previous": 0.3,
+"title": "Industrial Production m/m",
+"ts": 1796972400,
+"value_id": -184882262
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": 5.44,
+"title": "30-y Bond Auction",
+"ts": 1796925660,
+"value_id": -23351903
+}
+],
+"signals": [],
+"state": {
+"broker_offset": 0.0,
+"data_source": "yahoo",
+"kill_switch": false,
+"retrained_on": "2026-12-12",
+"slot:2026-12-12:08:00": "missed",
+"slot:2026-12-12:14:00": "missed"
+}
+}
