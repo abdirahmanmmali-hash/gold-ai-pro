@@ -17,15 +17,19 @@ REC = np.dtype([("t", ">i4"), ("o", ">i4"), ("c", ">i4"), ("l", ">i4"), ("h", ">
 AGG = {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
 
 
+DEADLINE = [float("inf")]      # stop downloading new days after this time (cached days are still used)
+STATS = {"ok": 0, "none": 0, "failed": 0, "cached": 0, "skipped": 0}
+
+
 def _get(url, path):
-    for attempt in range(4):
-        r = subprocess.run(["curl", "-sS", "-f", "-L", "--max-time", "40", "-A", UA, "-o", path, url],
+    for attempt in range(3):
+        r = subprocess.run(["curl", "-sS", "-f", "-L", "--connect-timeout", "8", "--max-time", "20", "-A", UA, "-o", path, url],
                            capture_output=True, text=True)
         if r.returncode == 0:
             return "ok"
         if "404" in r.stderr:
             return "none"
-        time.sleep(2 + 3 * attempt)
+        time.sleep(1 + 2 * attempt)
     return "failed"
 
 
@@ -48,9 +52,18 @@ def day_m1(day, sym="XAUUSD", cache="lab_data/dukascopy"):
     os.makedirs(cache, exist_ok=True)
     p = os.path.join(cache, f"{sym}_{day:%Y%m%d}.bi5")
     recent = day >= date.today() - timedelta(days=2)            # today/yesterday may still change: never cache
-    if not os.path.exists(p) or recent:
+    if os.path.exists(p) and not recent:
+        STATS["cached"] += 1
+    else:
+        if time.time() > DEADLINE[0]:
+            STATS["skipped"] += 1
+            return None
         url = URL.format(sym=sym, y=day.year, m=day.month - 1, d=day.day)
         got = _get(url, p)
+        STATS[got] += 1
+        done = STATS["ok"] + STATS["none"] + STATS["failed"]
+        if done % 50 == 0:
+            print(f"[dukascopy] {done} days fetched so far {STATS}", flush=True)
         if got == "none":
             open(p, "wb").close()                               # remember "no data" (weekend/holiday)
         elif got == "failed":
@@ -65,13 +78,15 @@ def day_m1(day, sym="XAUUSD", cache="lab_data/dukascopy"):
         return None
 
 
-def history(days=730, sym="XAUUSD", workers=6):
+def history(days=730, sym="XAUUSD", workers=4, budget_min=20):
+    DEADLINE[0] = time.time() + budget_min * 60
     end = date.today() - timedelta(days=1)
     days_list = [end - timedelta(days=i) for i in range(days)]
     days_list = [d for d in days_list if d.weekday() != 5]      # gold is shut all Saturday
     t0 = time.time()
     with ThreadPoolExecutor(workers) as ex:
         parts = [p for p in ex.map(lambda d: day_m1(d, sym), days_list) if p is not None and len(p)]
+    print(f"[dukascopy] downloads {STATS}")
     if not parts:
         raise RuntimeError("Dukascopy returned no data")
     m1 = pd.concat(parts).sort_index()

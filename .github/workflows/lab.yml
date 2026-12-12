@@ -32,6 +32,8 @@ jobs:
           key: lab-data-${{ github.run_id }}
           restore-keys: lab-data-
       - name: Run all strategies on real gold data
+        env:
+          PYTHONUNBUFFERED: "1"
         run: python -m app.lab.run
       - name: Save results
         run: |
