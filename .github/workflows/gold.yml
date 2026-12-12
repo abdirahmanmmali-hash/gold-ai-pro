@@ -32,6 +32,8 @@ jobs:
       RISK_PCT: ${{ vars.RISK_PCT || '1.0' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}      # newest saved state, even if this run waited in the queue
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -45,8 +47,12 @@ jobs:
           git add state
           git diff --cached --quiet && exit 0
           git commit -m "Update signal state"
-          git pull --rebase --autostash || true
-          git push
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Could not save state this time; the next run will save it." 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
