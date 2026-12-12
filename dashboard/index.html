@@ -165,6 +165,15 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(90,70,24,.35)
 th{color:var(--mut);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
 td.n,th.n{text-align:right}
 .scroll{overflow-x:auto}
+.labsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.labsum .metric .v{font-size:24px}
+.labf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.labf button{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--edge);color:var(--mut);border-radius:999px;padding:5px 11px;cursor:pointer}
+.labf button.on{color:var(--gold);border-color:var(--gold)}
+#labTbl td.s{white-space:normal;min-width:190px}#labTbl td.s small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+#labTbl svg{display:block}
+@media(max-width:700px){.labsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 #err{display:none;background:#3a1010;border:1px solid var(--sell);color:#ffd9d9;border-radius:10px;padding:10px 14px;margin:14px 0}
 .note{border:1px solid var(--edge);border-radius:10px;padding:10px 14px;margin-top:14px;font-size:13.5px;background:rgba(227,184,75,.06)}
 .empty{color:var(--mut);font:12.5px "JetBrains Mono",monospace;padding:14px}
@@ -179,7 +188,7 @@ td.n,th.n{text-align:right}
 <header class="bar"><div class="wrap">
   <div class="logo"><i>AU</i><span>Gold AI Pro</span></div>
   <nav class="nav" aria-label="Modules">
-    <a href="#live">Live</a><a href="#desk">Desk</a><a href="#macro">Macro</a><a href="#mtf">Timeframes</a><a href="#structure">Structure</a><a href="#liquidity">Liquidity</a>
+    <a href="#live">Live</a><a href="#desk">Desk</a><a href="#lab">Lab</a><a href="#macro">Macro</a><a href="#mtf">Timeframes</a><a href="#structure">Structure</a><a href="#liquidity">Liquidity</a>
     <a href="#setup">Setup</a><a href="#sessions">Sessions</a><a href="#news">News</a><a href="#strategy">Strategies</a><a href="#backtest">Backtest</a><a href="#risk">Risk</a><a href="#history">History</a>
   </nav>
   <div class="tick" id="tick">-</div>
@@ -318,6 +327,16 @@ td.n,th.n{text-align:right}
     <div class="flow"><b class="on">Backtest</b>→<b>Out-of-sample</b>→<b>Walk-forward</b>→<b>Monte Carlo</b>→<b>Max drawdown</b></div>
     <div class="grid3" id="metrics"></div>
     <div class="fine">Results in R (multiples of risk per trade) · past ≠ future</div>
+  </section>
+
+  <section class="mod" id="lab">
+    <span class="tag">Strategy lab</span>
+    <h2>Every strategy, tested on <mark>real gold.</mark></h2>
+    <p class="lede">ICT / smart-money setups (sessions, sweeps, BOS, FVG, order blocks, OTE, Silver Bullet) and the classic indicator strategies, backtested on every timeframe. Only strategies that also win on data they never saw are approved for live signals.</p>
+    <div class="labsum" id="labSum"></div>
+    <div class="labf" id="labFilter"></div>
+    <div class="panel"><div class="ph"><span>Ranked results</span><b id="labWhen"></b></div><div class="scroll"><table id="labTbl"></table></div></div>
+    <div class="fine" id="labRules"></div>
   </section>
 
   <section class="mod" id="risk">
@@ -531,6 +550,7 @@ function render() {
 
   /* desk + macro */
   $("agents").innerHTML = agentsHtml(d.agents);
+  renderLab(d.lab);
   const mc = macroHtml(a, d.events); $("macL").innerHTML = mc.L; $("macR").innerHTML = mc.R;
   $("orbBias").textContent = mc.bias + " for gold"; $("orbBias").className = "orbb " + (mc.bias === "bullish" ? "up" : mc.bias === "bearish" ? "dn" : "gold");
 
@@ -674,6 +694,42 @@ function render() {
   $("chan").textContent = chans.length ? "Sending to: " + chans.join(", ") : "No alert channel set. Add Telegram, Gmail or ntfy in the .env file.";
   $("sched").textContent = "Checks at " + (h.slots || []).join(", ") + " plus strong setups in between · max " + (h.max_per_day || 5) + " a day · news heads-up 30 min before high-impact USD releases.";
 }
+
+let LABF = "Top";
+function spark(c) {
+  if (!c || c.length < 2) return "";
+  const mn = Math.min(0, ...c), mx = Math.max(0, ...c), W = 90, H = 26, y = v => H - 2 - (v - mn) / ((mx - mn) || 1) * (H - 4);
+  const pts = c.map((v, i) => `${(i / (c.length - 1) * W).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".25"/><polyline points="${pts}" fill="none" stroke="${c[c.length - 1] >= 0 ? "var(--buy)" : "var(--sell)"}" stroke-width="1.5"/></svg>`;
+}
+function renderLab(L) {
+  if (!L || !L.results) {
+    $("labSum").innerHTML = ""; $("labFilter").innerHTML = "";
+    $("labTbl").innerHTML = '<tbody><tr><td class="empty">The lab has not run yet. It runs every Saturday on GitHub (Actions › Strategy Lab › Run workflow to start it now).</td></tr></tbody>';
+    return;
+  }
+  const R = L.results, ap = R.filter(r => r.verdict === "Approved"), pr = R.filter(r => r.verdict === "Promising");
+  const m = (l, v, r) => `<div class="panel metric"><div><div class="l">${l}</div><div class="v">${v}</div><div class="r">${r}</div></div></div>`;
+  $("labSum").innerHTML = m("Strategies", L.strategies, "ICT + classic") + m("Tests", L.tests, `${L.combos} variants`) +
+    m("Approved", `<span class="${ap.length ? "up" : "gold"}">${ap.length}</span>`, "used for live signals") + m("Promising", pr.length, "watching, not used");
+  const fams = ["Top", "Approved", "ICT", "Trend", "Breakout", "Reversion", "Pattern", "Session", "All"];
+  $("labFilter").innerHTML = fams.map(k => `<button type="button" data-k="${k}" class="${k === LABF ? "on" : ""}">${k}</button>`).join("");
+  let rows = LABF === "All" ? R : LABF === "Top" ? R.slice(0, 15) : LABF === "Approved" ? ap : R.filter(r => r.family === LABF);
+  const vc = v => v === "Approved" ? "g" : v === "Promising" ? "" : v === "Rejected" ? "r" : "o";
+  const sg = n => n == null ? "-" : (n > 0 ? "+" : "") + f(n, 2) + "R";
+  $("labTbl").innerHTML = `<thead><tr><th>Strategy</th><th>TF</th><th class="n">R:R</th><th class="n">Trades</th><th class="n">Win</th><th class="n">PF</th><th class="n">Avg</th><th class="n">Unseen avg</th><th class="n">Periods +</th><th>Equity</th><th>Verdict</th></tr></thead><tbody>` +
+    (rows.length ? rows.map(r => { const a = r.all || {}, o = r.oos || {};
+      return `<tr title="${esc(r.why)}"><td class="s">${esc(r.strategy)} <span class="chip ${r.family === "ICT" ? "b" : ""}" style="font-size:9px;padding:1px 6px">${esc(r.family)}</span><small>${esc(r.desc)}</small></td>
+        <td>${esc(r.tf)}</td><td class="n">1:${esc(r.rr)}</td><td class="n">${a.n ?? "-"}</td><td class="n">${a.win_rate != null ? f(a.win_rate, 0) + "%" : "-"}</td><td class="n">${f(a.pf)}</td>
+        <td class="n ${a.exp > 0 ? "up" : "dn"}">${sg(a.exp)}</td><td class="n ${o.exp > 0 ? "up" : "dn"}">${sg(o.exp)}</td><td class="n">${r.folds ? r.folds_positive + "/" + r.folds : "-"}</td>
+        <td>${spark(r.curve)}</td><td><span class="chip ${vc(r.verdict)}">${esc(r.verdict)}</span></td></tr>`; }).join("")
+      : '<tr><td colspan="11" class="empty">Nothing here yet.</td></tr>') + "</tbody>";
+  $("labWhen").textContent = L.generated ? "updated " + tm(L.generated, {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "";
+  const dd = L.data || {}, span = Object.keys(dd).map(k => `${k} ${String(dd[k].from).slice(0, 10)}→${String(dd[k].to).slice(0, 10)}`).join(" · ");
+  $("labRules").textContent = (L.rules || "") + " Data: " + (L.source || "") + " · " + span + ". Win % = trades that reached the target (or closed in profit). Past results do not guarantee future results.";
+}
+window.GOLD_RENDER_LAB = renderLab;
+document.addEventListener("click", e => { const b = e.target.closest("#labFilter button"); if (!b) return; LABF = b.dataset.k; if (D) renderLab(D.lab); });
 
 function calc() {
   const acc = parseFloat($("cAcc").value) || 0, rp = parseFloat($("cRisk").value) || 0, stop = parseFloat($("cStop").value) || 0;

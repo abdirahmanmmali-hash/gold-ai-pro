@@ -21,7 +21,7 @@ COLS = ["id", "day", "created_at", "name", "setup", "side", "order_type", "sourc
         "expires_at", "measured", "model_prob", "status", "tp_hit", "filled_at", "closed_at", "r", "notified"]
 TS_COLS = ("created_at", "filled_at", "closed_at")
 LIVE = ("pending", "open")
-KEEP = {"M1": 300, "M5": 600, "M15": 600, "H1": 600, "H4": 400}
+KEEP = {"M1": 300, "M5": 600, "M15": 600, "H1": 600, "H4": 400, "D1": 300}
 
 def save(s):
     row = dict(s)

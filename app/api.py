@@ -84,7 +84,28 @@ def dashboard_bundle(tf="M15"):
     """Everything the page needs in a single request."""
     return {"health": health(), "price": price(), "candles": candles(tf, 300), "signals": signals(),
             "stats": stats(), "events": events(168), "analysis": analysis(), "performance": performance(),
-            "mtf": mtf_candles(), "risk": risk(), "strategies": strategies(), "agents": agents()}
+            "mtf": mtf_candles(), "risk": risk(), "strategies": strategies(), "agents": agents(), "lab": lab()}
+
+
+def lab():
+    """Strategy Lab summary for the dashboard (state/lab.json, written by python -m app.lab.run)."""
+    import json
+    from app.lab.live import LAB_FILE
+    try:
+        L = json.loads(LAB_FILE.read_text())
+    except Exception:
+        return None
+    keep = ("strategy", "tf", "family", "desc", "rr", "verdict", "why", "folds_positive", "folds", "mc_dd95", "curve", "signals")
+    res = []
+    for r in L.get("results", []):
+        if "error" in r:
+            continue
+        x = {k: r.get(k) for k in keep}
+        x["all"] = r.get("all"); x["oos"] = r.get("out_of_sample")
+        x["long"] = {k: (r.get("long") or {}).get(k) for k in ("n", "exp")}
+        x["short"] = {k: (r.get("short") or {}).get(k) for k in ("n", "exp")}
+        res.append(x)
+    return {k: L.get(k) for k in ("generated", "source", "strategies", "tests", "combos", "data", "approved", "rules")} | {"results": res}
 
 
 def mtf_candles():

@@ -545,6 +545,44 @@ def test_oanda_reader():
     for k in ("OANDA_TOKEN", "OANDA_ACCOUNT", "OANDA_URL"):
         os.environ.pop(k)
 
+
+def test_strategy_lab():
+    """Every lab strategy: no look-ahead (signals up to bar k never change when later bars are added),
+    runs end to end, finds nothing 'approved' on a pure random walk, and the live hook fires on the last closed bar."""
+    import json, tempfile
+    from app.lab.features import F
+    from app.lab.strategies import LIBRARY
+    from app.lab.run import run
+    from app.lab import live
+    fr = synth_frames(seed=3, days=40, wave=0.0)
+    for tf in ("M5", "M15", "H1"):
+        df = fr[tf].iloc[-2500:]
+        for name, (fn, fam, tfs, desc) in LIBRARY.items():
+            if tf not in tfs:
+                continue
+            full = {(i, d, round(st, 6)) for i, d, st in fn(F(df, tf))}
+            for cut in (len(df) // 2, len(df) - 300):
+                part = {(i, d, round(st, 6)) for i, d, st in fn(F(df.iloc[:cut + 1], tf))}
+                assert {x for x in full if x[0] <= cut} == part, f"look-ahead in {name} {tf}"
+    lab = run({k: fr[k] for k in ("M5", "M15", "H1", "H4")})
+    assert lab["tests"] > 60 and not any("error" in r for r in lab["results"])
+    assert not lab["approved"], lab["approved"]                       # random walk: nothing should pass
+    r = lab["results"][0]
+    assert {"all", "out_of_sample", "verdict", "curve", "rr"} <= set(r)
+    # live hook: pretend 'Turtle soup' on M15 is approved and check it fires exactly on the last closed candle
+    df = fr["M15"]; f = F(df, "M15")
+    sig = [s for s in LIBRARY["Turtle soup"][0](f)][-1]
+    cut = df.iloc[:sig[0] + 1]
+    now = int(cut.index[-1].timestamp()) + 900
+    hit = live.fired("Turtle soup", "M15", cut, now)
+    assert hit and hit[0] == sig[1] and abs(hit[1] - sig[2]) < 1e-6
+    p = tempfile.mktemp(suffix=".json")
+    with open(p, "w") as fh:
+        json.dump({"approved": [{"strategy": "Turtle soup", "tf": "M15", "rr": 2.0}]}, fh)
+    a = {"now": now, "price": float(cut.Close.iloc[-1])}
+    made = live.lab_candidates(a, {"M15": cut}, lambda *x: {"setup": x[2], "side": x[3], "sl": x[7]}, 10000, 1.0, path=p)
+    assert made and made[0]["setup"] == "Lab: Turtle soup" and made[0]["side"] == ("BUY" if sig[1] == 1 else "SELL")
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

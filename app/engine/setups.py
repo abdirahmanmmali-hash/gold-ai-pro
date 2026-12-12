@@ -163,6 +163,12 @@ def candidates(a, frames, account=10_000, risk_pct=1.0):
             sl = min(ah, al + 1.2 * atr1)
             out.append(_make(a, frames, "London breakout", "SELL", "M15", min(al, c15), al, sl, "limit",
                              f"M15 closed below the Asian low {al:.2f} (range {al:.2f}-{ah:.2f}) during London", account, risk_pct))
+    # 6. Strategies approved by the Strategy Lab (tested on real gold data, passed the unseen-data check)
+    try:
+        from app.lab.live import lab_candidates
+        out += lab_candidates(a, frames, _make, account, risk_pct)
+    except Exception as e:
+        print(f"[lab] live check skipped: {e}")
     return [c for c in out if c]
 
 BLUEPRINTS = {
