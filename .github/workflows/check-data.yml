@@ -23,7 +23,12 @@ jobs:
               except Exception as e:
                   print(u, "ERROR", repr(e))
           PY
-      - name: Yahoo futures for comparison
+      - name: Dukascopy with curl
+        run: |
+          curl -sS -o /tmp/a.bi5 -w "%{http_code} %{size_download}\n" --max-time 40 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" https://datafeed.dukascopy.com/datafeed/XAUUSD/2026/10/09/BID_candles_min_1.bi5 || true
+          curl -sS -o /tmp/b.bi5 -w "%{http_code} %{size_download}\n" --max-time 40 http://datafeed.dukascopy.com/datafeed/XAUUSD/2026/10/09/BID_candles_min_1.bi5 || true
+          python3 -c "import lzma,struct;d=lzma.decompress(open('/tmp/a.bi5','rb').read());print(len(d)//24,[struct.unpack('>5if',d[i*24:i*24+24]) for i in (0,1,700)])" || true
+      - name: Yahoo futures vs spot
         run: |
           pip -q install yfinance
-          python3 -c "import yfinance as yf; d=yf.download('GC=F', start='2026-11-10', end='2026-11-11', interval='1h', progress=False); print(d.head(3))"
+          python3 -c "import yfinance as yf; d=yf.download('GC=F', period='5d', interval='1h', progress=False); print(d.tail(3))"
