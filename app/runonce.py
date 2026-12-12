@@ -10,7 +10,7 @@ STATE = ROOT / "state" / "state.json"          # signals and small state: change
 LEARN = ROOT / "state" / "learning.json"       # daily backtest, measured stats, model: changes once a day
 LEARN_KEYS = {"backtest_trades", "engine_backtest", "model"}
 DOCS = ROOT / "docs"
-SKIP_STATE = {"analysis", "live_tick", "worker_heartbeat", "sessions", "last_error"}
+SKIP_STATE = {"analysis", "live_tick", "worker_heartbeat", "sessions", "last_error", "spot_basis"}
 os.environ.setdefault("GOLD_DB_PATH", str(pathlib.Path(tempfile.mkdtemp()) / "gold.db"))
 os.environ.setdefault("DATABASE_URL", "")
 os.environ.setdefault("DATA_SOURCE", "yahoo")
@@ -102,6 +102,12 @@ def main(retrain=True):
     try:
         reader = worker.make_reader()
         db.set_state("data_source", reader.kind)
+        tk = reader.tick()
+        if tk:
+            db.set_state("live_tick", tk)
+            print(f"[spot] live XAU/USD {tk['bid']:.2f}/{tk['ask']:.2f} from {tk.get('source', reader.kind)}")
+        if hasattr(reader, "basis"):
+            print(f"[spot] futures-to-spot shift {reader.basis():+.2f}")
         collect_once(reader)
         collect_macro()
         try: print(f"[news] {news_feed.import_feed()} calendar events")

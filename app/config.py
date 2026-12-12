@@ -22,6 +22,7 @@ OANDA_INSTRUMENT = os.getenv("OANDA_INSTRUMENT") or "XAU_USD"
 OANDA_URL = os.getenv("OANDA_URL", "").strip()            # tests only
 SYMBOL = os.getenv("SYMBOL") or "XAUUSD"
 YAHOO_SYMBOL = os.getenv("YAHOO_SYMBOL") or "GC=F"
+SPOT_ADJUST = (os.getenv("SPOT_ADJUST") or "1").strip() not in ("0", "false", "no")   # shift Yahoo futures onto live spot (Swissquote)
 MT5_PATH = os.getenv("MT5_PATH") or None
 OFFSET_SETTING = os.getenv("BROKER_UTC_OFFSET_HOURS") or "auto"
 ACCOUNT = _flt("ACCOUNT_BALANCE", 10000)

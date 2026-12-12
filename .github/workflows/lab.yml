@@ -1,4 +1,5 @@
-# Strategy Lab: backtests every strategy in app/lab/strategies.py on real gold data (Yahoo Finance)
+# Strategy Lab: backtests every strategy in app/lab/strategies.py on real gold data
+# (2 years of Dukascopy 1-minute XAU/USD spot candles, Yahoo for daily)
 # every Saturday, saves state/lab.json, then refreshes the dashboard. Approved strategies feed live signals.
 name: Strategy Lab
 on:
@@ -24,6 +25,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Cached price history
+        uses: actions/cache@v4
+        with:
+          path: lab_data
+          key: lab-data-${{ github.run_id }}
+          restore-keys: lab-data-
       - name: Run all strategies on real gold data
         run: python -m app.lab.run
       - name: Save results

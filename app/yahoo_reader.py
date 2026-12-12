@@ -1,5 +1,8 @@
-"""Fallback data source when MT5 is not available (Mac, no MT5, or MT5 closed).
-Yahoo gold futures (GC=F): free, delayed several minutes, no economic calendar."""
+"""Default data source: Yahoo gold futures (GC=F) candles, shifted onto live XAU/USD spot measured from
+Swissquote's free real-time quote feed, so prices match brokers and TradingView. No account needed."""
+import statistics
+import time
+
 from app import config
 
 class YahooReader:
@@ -16,7 +19,39 @@ class YahooReader:
         pass
 
     def tick(self):
-        return None          # Yahoo has no live tick; the latest 5-minute candle is used instead
+        """Live spot bid/ask from Swissquote (real time). None if unavailable."""
+        try:
+            from app import spot
+            return spot.quote()
+        except Exception as e:
+            print(f"[spot] live price unavailable: {e}")
+            return None
+
+    def basis(self):
+        """Futures minus spot, median of recent measurements (saved between runs). 0 if switched off."""
+        if not config.SPOT_ADJUST:
+            return 0.0
+        if getattr(self, "_basis_at", 0) > time.time() - 240:
+            return self._basis
+        from app import db
+        hist = list(db.get_state("spot_basis_hist") or [])
+        try:
+            import yfinance as yf
+            tk = self.tick()
+            df = yf.download(self.symbol, period="1d", interval="1m", auto_adjust=True, progress=False)
+            df.columns = [c[0] if isinstance(c, tuple) else c for c in df.columns]
+            last_t = df.index[-1].timestamp() if len(df) else 0
+            if tk and len(df) and time.time() - tk["time"] < 300 and abs(tk["time"] - last_t) < 1200:
+                b = float(df.Close.iloc[-1]) - (tk["bid"] + tk["ask"]) / 2
+                if abs(b) < 150:
+                    hist = (hist + [round(b, 2)])[-12:]
+                    db.set_state("spot_basis_hist", hist)
+        except Exception as e:
+            print(f"[spot] basis not updated: {e}")
+        self._basis = round(statistics.median(hist), 2) if hist else 0.0
+        self._basis_at = time.time()
+        db.set_state("spot_basis", self._basis)
+        return self._basis
 
     def rates(self, tf, count, symbol=None):
         import yfinance as yf
@@ -33,7 +68,8 @@ class YahooReader:
         if tf == "H4":
             df = df.resample("4h").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last",
                                         "Volume": "sum"}).dropna()
-        return [(int(t.timestamp()), float(r.Open), float(r.High), float(r.Low), float(r.Close),
+        b = 0.0 if symbol else self.basis()                   # macro symbols (DXY, yields) are not shifted
+        return [(int(t.timestamp()), float(r.Open) - b, float(r.High) - b, float(r.Low) - b, float(r.Close) - b,
                  int(r.Volume) if "Volume" in df else 0) for t, r in df.tail(count).iterrows()]
 
 

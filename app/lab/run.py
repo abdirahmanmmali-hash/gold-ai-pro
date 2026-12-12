@@ -19,9 +19,30 @@ OUT = os.path.join("state", "lab.json")
 TFS = ("M5", "M15", "H1", "H4", "D1")
 
 
-def download(symbol="GC=F"):
+SOURCES = {}
+
+
+def download(symbol="GC=F", years=2):
+    """Intraday: Dukascopy spot XAU/USD (years of 1-minute data, free). Fallback and daily: Yahoo GC=F."""
+    frames = {}
+    try:
+        from app.lab.dukascopy import history, frames_from_m1
+        frames = frames_from_m1(history(int(365 * years)))
+        SOURCES.update({tf: "Dukascopy XAU/USD spot" for tf in frames})
+    except Exception as e:
+        print(f"[lab] Dukascopy unavailable ({e}); using Yahoo for intraday data")
+    yh = _yahoo(symbol, need=[tf for tf in ("M5", "M15", "H1", "D1") if tf not in frames])
+    if "H1" in yh and "H4" not in frames:
+        yh["H4"] = yh["H1"].resample("4h").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
+    for tf, df in yh.items():
+        frames[tf] = df; SOURCES[tf] = "Yahoo GC=F futures"
+    return frames
+
+
+def _yahoo(symbol, need):
     import yfinance as yf
-    spec = {"M5": ("5m", "59d"), "M15": ("15m", "59d"), "H1": ("1h", "729d"), "D1": ("1d", "max")}
+    spec = {k: v for k, v in {"M5": ("5m", "59d"), "M15": ("15m", "59d"), "H1": ("1h", "729d"), "D1": ("1d", "max")}.items()
+            if k in need}
     frames = {}
     for tf, (iv, per) in spec.items():
         for attempt in range(3):
@@ -36,9 +57,6 @@ def download(symbol="GC=F"):
             except Exception as e:
                 print(f"[lab] {tf} download failed ({e}), retrying")
                 time.sleep(3)
-    if "H1" in frames:
-        frames["H4"] = frames["H1"].resample("4h").agg({"Open": "first", "High": "max", "Low": "min",
-                                                        "Close": "last"}).dropna()
     if "D1" in frames:
         frames["D1"] = frames["D1"][frames["D1"].index >= "2005-01-01"]
     return frames
@@ -85,7 +103,7 @@ def run(frames, only=None):
     results.sort(key=lambda r: (order.get(r.get("verdict"), 4),
                                 -((r.get("out_of_sample") or {}).get("exp") or -9)))
     data = {tf: {"bars": len(df), "from": str(df.index[0])[:16], "to": str(df.index[-1])[:16]} for tf, df in frames.items()}
-    lab = {"generated": int(time.time()), "seconds": round(time.time() - t0, 1), "source": "Yahoo Finance GC=F",
+    lab = {"generated": int(time.time()), "seconds": round(time.time() - t0, 1), "source": ", ".join(sorted({f"{v} ({k})" for k, v in SOURCES.items()})) or "test data",
            "strategies": len({r["strategy"] for r in results}), "tests": len(results), "combos": combos,
            "data": data, "results": results,
            "approved": [{"strategy": r["strategy"], "tf": r["tf"], "rr": r["rr"]} for r in results if r.get("verdict") == "Approved"],

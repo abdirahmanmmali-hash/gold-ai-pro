@@ -583,6 +583,33 @@ def test_strategy_lab():
     made = live.lab_candidates(a, {"M15": cut}, lambda *x: {"setup": x[2], "side": x[3], "sl": x[7]}, 10000, 1.0, path=p)
     assert made and made[0]["setup"] == "Lab: Turtle soup" and made[0]["side"] == ("BUY" if sig[1] == 1 else "SELL")
 
+
+def test_dukascopy_parse():
+    """Dukascopy day file: big-endian (time, open, close, low, high, volume), prices x1000, LZMA-compressed."""
+    import lzma, struct
+    from datetime import date
+    from app.lab.dukascopy import _parse, frames_from_m1
+    recs = b"".join(struct.pack(">5if", 60 * i, 4055375 + i, 4058765 + i, 4054670 + i, 4060148 + i, 0.0 if i == 2 else 0.15)
+                    for i in range(1440))
+    df = _parse(lzma.compress(recs, format=lzma.FORMAT_ALONE), date(2026, 11, 9), 1000.0)
+    assert len(df) == 1439                                            # zero-volume minute dropped
+    r = df.iloc[0]
+    assert (r.Open, r.High, r.Low, r.Close) == (4055.375, 4060.148, 4054.670, 4058.765)
+    assert str(df.index[1]) == "2026-11-09 00:01:00+00:00"
+    fr = frames_from_m1(df)
+    assert len(fr["H1"]) == 24 and fr["H1"].High.iloc[0] >= fr["H1"].Low.iloc[0]
+
+
+def test_swissquote_spot_parse():
+    from app.spot import parse
+    txt = ('[{"topo":{"platform":"SwissquoteLtd","server":"Live5"},"spreadProfilePrices":[{"spreadProfile":"premium","bidSpread":25.6,'
+           '"askSpread":25.6,"bid":3728.949,"ask":3729.611},{"spreadProfile":"prime","bidSpread":24.2,"askSpread":24.2,"bid":3728.963,'
+           '"ask":3729.597}],"ts":1797112799000},{"topo":{"platform":"AT","server":"AT"},"spreadProfilePrices":[{"spreadProfile":"prime",'
+           '"bid":3728.99,"ask":3729.61}],"ts":1797112798000},{"topo":{"platform":"MT5","server":"Live2"},"spreadProfilePrices":'
+           '[{"spreadProfile":"prime","bid":3728.95,"ask":3729.60}],"ts":1797112797000}]')
+    q = parse(txt)
+    assert q == {"bid": 3728.96, "ask": 3729.6, "spread": 0.64, "time": 1797112799, "source": "Swissquote"}
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
