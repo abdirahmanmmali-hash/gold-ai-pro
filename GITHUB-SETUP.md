@@ -1,6 +1,6 @@
 # Run Gold AI Pro free on GitHub (no server, no card)
 
-GitHub runs the app every 15 minutes (Sunday to Friday), sends signals to your Telegram bot,
+GitHub runs the app every 5 minutes (Sunday to Friday), sends signals to your Telegram bot,
 and publishes your dashboard as a web page. Your PC and phone can be off.
 Easiest on a PC with Chrome or Edge. About 20 minutes.
 
@@ -45,7 +45,7 @@ No card is needed.
 5. Open that address on your iPhone in Safari, tap **Share**, then **Add to Home Screen**.
    On PC, use the **Install app** icon in Chrome or Edge.
 
-From now on it runs by itself every 15 minutes while gold is trading.
+From now on it runs by itself every 5 minutes while gold is trading.
 
 ## Day to day
 - **Signals** arrive in Telegram. Scheduled checks at 08:00, 14:00 and 21:00 Dubai time, plus strong setups in between (max 5 a day).
@@ -67,3 +67,18 @@ Some uploads skip folders whose names start with a dot. Create the two files by 
 1. **Add file**, then **Create new file**. Name: `.github/workflows/gold.yml`
 2. Open `.github/workflows/gold.yml` from the zip in Notepad, copy everything, paste it into GitHub, **Commit changes**.
 3. Repeat for `.github/workflows/test-alert.yml`.
+
+## Optional: live minute-by-minute prices for the engine (OANDA, free demo)
+
+By default the engine reads Yahoo Finance gold futures, which can lag a few minutes.
+For live XAU/USD prices, add a free OANDA demo (practice) account. Nothing is ever traded; the app only reads prices.
+
+1. Open a free **demo** account at oanda.com.
+2. In the OANDA hub, open **Manage API Access** and click **Generate** to get your API token.
+3. Note your demo account ID (looks like `101-004-1234567-001`).
+4. On GitHub, add two repository secrets (Settings > Secrets and variables > Actions):
+   - `OANDA_TOKEN` = the API token
+   - `OANDA_ACCOUNT` = the account ID
+5. The next run switches to OANDA automatically. If OANDA fails, it falls back to Yahoo.
+
+The dashboard's **Live** section shows a real-time TradingView chart either way.

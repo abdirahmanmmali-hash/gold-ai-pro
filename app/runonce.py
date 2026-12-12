@@ -72,13 +72,13 @@ def export():
     html = html.replace('href="/manifest.json"', 'href="manifest.json"').replace('href="/icon-180.png"', 'href="icon-180.png"')
     static = '''<script>
 window.GOLD_STATIC = {
-  test: "Alerts are sent by GitHub every 15 minutes. To test Telegram: GitHub > Actions > Test alert > Run workflow.",
+  test: "Alerts are sent by GitHub every 5 minutes. To test Telegram: GitHub > Actions > Test alert > Run workflow.",
   kill: "To halt new signals: GitHub > Settings > Secrets and variables > Actions > Variables > New variable KILL_SWITCH = 1 (delete it to resume)."
 };
 window.GOLD_SOURCE = () => fetch("data.json?t=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
   .then(d => { const age = Date.now() / 1000 - (d.health.exported_at || 0);
     d.health.worker_alive = age < 45 * 60;
-    if (age > 45 * 60) d.health.last_error = "Last update " + Math.round(age / 60) + " min ago. GitHub runs every 15 minutes on weekdays; check the Actions tab if this keeps growing.";
+    if (age > 25 * 60) d.health.last_error = "Last update " + Math.round(age / 60) + " min ago. GitHub runs every 5 minutes on weekdays; check the Actions tab if this keeps growing.";
     return d; });
 </script>
 '''

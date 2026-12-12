@@ -69,6 +69,8 @@ h2 mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#1a1
 .term div.l::before{content:"▸ ";color:var(--dim)}
 .term .ok{color:var(--buy)}.term .ok::before{content:"✓ "}
 .term .warn{color:var(--warn)}.term .warn::before{content:"▸ "}.term .info{color:var(--blue)}.term .info::before{content:"▸ "}
+.tv{height:520px;border-radius:0 0 12px 12px;overflow:hidden}
+@media(max-width:600px){.tv{height:420px}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
 @media(min-width:901px){.hero>.panel{position:sticky;top:72px}}
 .px{font:800 clamp(48px,9vw,78px)/1 Archivo,sans-serif;color:var(--gold);letter-spacing:-.02em;text-shadow:0 0 30px rgba(227,184,75,.35)}
@@ -177,7 +179,7 @@ td.n,th.n{text-align:right}
 <header class="bar"><div class="wrap">
   <div class="logo"><i>AU</i><span>Gold AI Pro</span></div>
   <nav class="nav" aria-label="Modules">
-    <a href="#desk">Desk</a><a href="#macro">Macro</a><a href="#mtf">Timeframes</a><a href="#structure">Structure</a><a href="#liquidity">Liquidity</a>
+    <a href="#live">Live</a><a href="#desk">Desk</a><a href="#macro">Macro</a><a href="#mtf">Timeframes</a><a href="#structure">Structure</a><a href="#liquidity">Liquidity</a>
     <a href="#setup">Setup</a><a href="#sessions">Sessions</a><a href="#news">News</a><a href="#strategy">Strategies</a><a href="#backtest">Backtest</a><a href="#risk">Risk</a><a href="#history">History</a>
   </nav>
   <div class="tick" id="tick">-</div>
@@ -201,6 +203,20 @@ td.n,th.n{text-align:right}
       <div class="panel">
         <div class="tabs" id="tabs"></div>
         <div class="fig"><canvas id="cvMain" aria-label="XAUUSD chart with signal levels"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="live">
+    <span class="tag">Live market · TradingView</span>
+    <h2>Gold, <mark>tick by tick.</mark></h2>
+    <p class="lede">Real-time XAUUSD from TradingView, updating every second. The signal engine above checks the market every 5 minutes.</p>
+    <div class="panel">
+      <div class="ph"><span>OANDA:XAUUSD · live</span><b>TradingView</b></div>
+      <div class="tv tradingview-widget-container"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {"autosize": true, "symbol": "OANDA:XAUUSD", "interval": "1", "timezone": "Asia/Dubai", "theme": "dark", "style": "1", "locale": "en", "backgroundColor": "rgba(7,9,12,1)", "gridColor": "rgba(90,70,24,0.18)", "allow_symbol_change": false, "hide_side_toolbar": true, "save_image": false, "calendar": false, "studies": ["STD;EMA", "STD;RSI"], "support_host": "https://www.tradingview.com"}
+        </script>
       </div>
     </div>
   </section>
