@@ -1,0 +1,63 @@
+import os, pathlib
+import re
+from dotenv import load_dotenv
+load_dotenv()
+for _k, _v in list(os.environ.items()):
+    if re.search(r"\s#", _v or ""):
+        os.environ[_k] = re.split(r"\s+#", _v, 1)[0].strip()   # drop inline notes after a value
+    elif (_v or "").lstrip().startswith("#"):
+        os.environ[_k] = ""
+
+def _int(k, d): return int(os.getenv(k) or d)
+def _flt(k, d): return float(os.getenv(k) or d)
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DB_URL = os.getenv("DATABASE_URL", "").strip()            # blank -> SQLite
+SQLITE_PATH = os.getenv("GOLD_DB_PATH") or str(ROOT / "data" / "gold.db")
+DATA_SOURCE = (os.getenv("DATA_SOURCE") or "yahoo").lower()  # yahoo (default) / auto / oanda / mt5
+OANDA_TOKEN = os.getenv("OANDA_TOKEN", "").strip()
+OANDA_ACCOUNT = os.getenv("OANDA_ACCOUNT", "").strip()
+OANDA_ENV = (os.getenv("OANDA_ENV") or "practice").strip().lower()
+OANDA_INSTRUMENT = os.getenv("OANDA_INSTRUMENT") or "XAU_USD"
+OANDA_URL = os.getenv("OANDA_URL", "").strip()            # tests only
+SYMBOL = os.getenv("SYMBOL") or "XAUUSD"
+YAHOO_SYMBOL = os.getenv("YAHOO_SYMBOL") or "GC=F"
+MT5_PATH = os.getenv("MT5_PATH") or None
+OFFSET_SETTING = os.getenv("BROKER_UTC_OFFSET_HOURS") or "auto"
+ACCOUNT = _flt("ACCOUNT_BALANCE", 10000)
+RISK_PCT = _flt("RISK_PCT", 1.0)
+
+SLOTS = [x.strip() for x in (os.getenv("SIGNAL_SLOTS") or "08:00,14:00,21:00").split(",") if x.strip()]
+MAX_PER_DAY = _int("MAX_SIGNALS_PER_DAY", 5)
+MIN_GAP_MIN = _int("MIN_GAP_MINUTES", 90)
+SLOT_MIN_CONF = _int("SLOT_MIN_CONFIDENCE", 2)
+OPP_MIN_CONF = _int("OPPORTUNITY_MIN_CONFIDENCE", 4)
+SLOT_WAIT_MIN = 120          # a slot check is dropped if news/market closure delays it this long
+SCAN_SECONDS = 300           # how often the mid-day opportunity scan runs
+NEWS_BLOCK_MIN = _int("NEWS_BLOCK_MINUTES", 30)
+
+TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TG_CHAT = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+GMAIL_USER = os.getenv("GMAIL_USER", "").strip()
+GMAIL_PASS = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
+EMAIL_TO = os.getenv("EMAIL_TO", "").strip() or GMAIL_USER
+NTFY_TOPIC = os.getenv("NTFY_TOPIC", "").strip()
+
+DASH_HOST = (os.getenv("DASH_HOST") or "127.0.0.1").strip()   # 0.0.0.0 = reachable from your phone
+DASH_PORT = _int("DASH_PORT", 8000)
+TRUST_PROXY = (os.getenv("TRUST_PROXY") or "").strip() in ("1", "true", "yes")   # behind Caddy in the cloud
+DASH_USER = (os.getenv("DASH_USER") or "gold").strip()
+DASH_PASSWORD = os.getenv("DASH_PASSWORD", "").strip()
+
+CALENDAR_CSV = os.getenv("CALENDAR_CSV") or os.path.join(
+    os.getenv("APPDATA", ""), "MetaQuotes", "Terminal", "Common", "Files", "gold_calendar.csv")
+TIMEFRAMES = ["M1", "M5", "M15", "H1", "H4", "D1"]
+BACKFILL = {"M1": 20000, "M5": 20000, "M15": 15000, "H1": 20000, "H4": 10000, "D1": 5000}
+MACRO = {"DXY": "DX-Y.NYB", "US10Y": "^TNX"}      # US dollar index, 10-year Treasury yield (Yahoo, hourly)
+MAX_SPREAD = _flt("MAX_SPREAD", 0.80)             # USD; no new signals when the live spread is wider
+MIN_QUALITY = _int("MIN_QUALITY", 60)
+DAILY_LOSS_R = _flt("DAILY_LOSS_LIMIT_R", 3.0)          # stop issuing signals for the day after losing this many R
+MAX_OPEN = _int("MAX_OPEN_SIGNALS", 3)                  # max signals pending or open at once             # 0-100; scheduled checks need this, opportunities need +15
+LOOP_SECONDS = 30          # full candle refresh (MT5)
+TICK_SECONDS = 5           # live price refresh
+PENDING_HRS, MAX_HOLD_HRS, COST = 24, 72, 0.5   # COST = USD/oz round trip

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gold AI">
+<meta name="theme-color" content="#0e1a24">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.json">
+<title>Sign in · Gold AI Pro</title>
+<style>
+:root{--bg:#0e1a24;--panel:#15242f;--line:#243846;--tx:#e7edf1;--mut:#8da0ad;--gold:#d4a94e;--sell:#ee6f6a;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f3f1ec;--panel:#fff;--line:#ddd8cc;--tx:#17232d;--mut:#667684;--gold:#9a7418;--sell:#c4443f;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Segoe UI",sans-serif;padding:24px max(16px,env(safe-area-inset-left))}
+form{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+h1{margin:0 0 4px;font-size:26px;color:var(--gold)}
+p{margin:0 0 20px;color:var(--mut);font-size:14px}
+label{display:block;font-size:14px;margin:12px 0 4px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+button{width:100%;margin-top:20px;font:600 16px system-ui,sans-serif;padding:12px;border:0;border-radius:9px;background:var(--gold);color:#14110b;cursor:pointer}
+#msg{color:var(--sell);font-size:14px;min-height:1.4em;margin-top:10px}
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Gold AI Pro</h1>
+  <p>Sign in to see signals, analysis and performance.</p>
+  <label for="user">User name</label>
+  <input id="user" name="user" autocomplete="username" value="gold" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+  <button type="submit">Sign in</button>
+  <div id="msg" role="alert"></div>
+</form>
+<script>
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = document.getElementById("msg"); msg.textContent = "Signing in...";
+  fetch("/api/login", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({user: document.getElementById("user").value, password: document.getElementById("password").value})})
+    .then(r => r.json().then(j => ({ok: r.ok, j})))
+    .then(({ok, j}) => { if (ok) location.replace("/"); else msg.textContent = j.error || "Sign-in failed."; })
+    .catch(() => { msg.textContent = "Cannot reach the server."; });
+});
+</script>
+</body>
+</html>

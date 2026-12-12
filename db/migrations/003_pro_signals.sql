@@ -1,0 +1,13 @@
+ALTER TABLE signals ADD COLUMN setup text;
+ALTER TABLE signals ADD COLUMN timeframe text;
+ALTER TABLE signals ADD COLUMN entry_low double precision;
+ALTER TABLE signals ADD COLUMN entry_high double precision;
+ALTER TABLE signals ADD COLUMN quality integer;
+ALTER TABLE signals ADD COLUMN grade text;
+ALTER TABLE signals ADD COLUMN confirmations text;
+ALTER TABLE signals ADD COLUMN regime text;
+ALTER TABLE signals ADD COLUMN expires_at bigint;
+ALTER TABLE signals ADD COLUMN invalidation text;
+ALTER TABLE signals ADD COLUMN invalid_level double precision;
+ALTER TABLE signals ADD COLUMN measured text;
+ALTER TABLE signals ADD COLUMN model_prob double precision;

@@ -1,0 +1,28 @@
+# Run this once from the Actions tab to check that Telegram (and email) alerts reach you.
+name: Test alert
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      EMAIL_TO: ${{ secrets.EMAIL_TO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install python-dotenv
+      - run: |
+          python - <<'PY'
+          import sys
+          from app import notify
+          r = notify.send("Gold AI Pro test: alerts are working.", "Gold AI Pro test alert")
+          print(r)
+          if not r: sys.exit("No alert channel set: add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets.")
+          if any(v != "ok" for v in r.values()): sys.exit(f"Alert failed: {r}")
+          PY

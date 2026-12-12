@@ -1,0 +1,343 @@
+"""Background loop: collect market data, analyse M1-H4 + SMC + macro + news, create filtered signals
+(3 scheduled checks + intraday opportunities, max per day), track them on real candles, alert, and learn
+from measured results."""
+import json, threading, time, traceback
+from datetime import datetime, timezone
+import pandas as pd
+from app import config, db, notify
+from app.calendar_import import import_calendar
+from app import news_feed
+from app.collector import collect_once, collect_macro
+from app.engine.analysis import analyze, summary
+from app.engine.setups import candidates as make_candidates
+from app.engine.learn import predict, setup_report
+from app.engine.stats import perf
+from app.engine.tracker import track
+from app.readers import make_reader
+
+COLS = ["id", "day", "created_at", "name", "setup", "side", "order_type", "source", "timeframe",
+        "entry", "entry_low", "entry_high", "sl", "tp", "tp1", "tp2", "tp3", "rr", "lots", "confidence",
+        "quality", "grade", "confirmations", "regime", "why", "trend", "invalidation", "invalid_level",
+        "expires_at", "measured", "model_prob", "status", "tp_hit", "filled_at", "closed_at", "r", "notified"]
+TS_COLS = ("created_at", "filled_at", "closed_at")
+LIVE = ("pending", "open")
+KEEP = {"M1": 300, "M5": 600, "M15": 600, "H1": 600, "H4": 400}
+
+def save(s):
+    row = dict(s)
+    if isinstance(row.get("confirmations"), (list, dict)):
+        row["confirmations"] = json.dumps(row["confirmations"])
+    ph = ",".join(["%s"] * len(COLS))
+    upd = ",".join(f"{c}=EXCLUDED.{c}" for c in COLS[1:])
+    db.q(f"INSERT INTO signals ({','.join(COLS)}) VALUES ({ph}) ON CONFLICT (id) DO UPDATE SET {upd}",
+         [row.get(c) for c in COLS])
+
+def thaw(s):
+    for k in TS_COLS:
+        s[k] = pd.Timestamp(s[k], unit="s", tz="UTC") if s[k] else None
+    return s
+
+def freeze(s):
+    for k in TS_COLS:
+        if s[k] is not None:
+            s[k] = int(pd.Timestamp(s[k]).timestamp())
+    return s
+
+# ---------- market state ----------
+def market_open(symbol, now_ts):
+    r = db.q("SELECT max(ts) AS t FROM candles WHERE symbol=%s AND tf='M5'", (symbol,))
+    return bool(r and r[0]["t"]) and now_ts - r[0]["t"] < db.fresh_limit_s()
+
+def load_frames(symbol):
+    fr = {tf: db.candles_df(symbol, tf, n) for tf, n in KEEP.items()}
+    if any(len(fr[tf]) < 210 for tf in ("M5", "M15", "H1", "H4")):
+        print("[signals] not enough history yet (need about 210 candles on M5, M15, H1 and H4)")
+        return None
+    return fr
+
+def load_events(now_ts):
+    return db.q("""SELECT ts, title, currency, importance, actual, forecast FROM calendar_events
+                   WHERE ts BETWEEN %s AND %s""", (now_ts - 6 * 3600, now_ts + 24 * 3600))
+
+def current_analysis(symbol, now_ts):
+    fr = load_frames(symbol)
+    if fr is None:
+        return None, None
+    macro = {k: db.candles_df(k, "H1", 200) for k in config.MACRO}
+    tick = db.get_state("live_tick")
+    tick = tick if tick and now_ts - tick.get("time", 0) < 120 else None
+    a = analyze(fr, macro=macro, events=load_events(now_ts), now_ts=now_ts, tick=tick,
+                max_spread=config.MAX_SPREAD, block_min=config.NEWS_BLOCK_MIN)
+    return a, fr
+
+def publish_analysis(a, candidate=None):
+    """Compact snapshot for the dashboard."""
+    v = a["views"]
+    db.set_state("analysis", {
+        "sessions": a.get("sessions"), "location": a.get("location"), "displacement": a.get("displacement"),
+        "swings_m15": a.get("swings_m15"), "events_m15": a.get("events_m15"), "price": a["price"],
+        "candidate": ({k: candidate[k] for k in ("setup", "side", "quality", "grade", "confirmations", "entry_low", "entry_high",
+                                                 "sl", "tp1", "tp2", "tp3", "timeframe", "why")} if candidate else None),
+        "time": a["now"], "regime": a["regime"], "regime_why": a["regime_why"], "summary": summary(a),
+        "timeframes": {tf: {k: (round(x, 2) if isinstance(x, float) else x) for k, x in d.items()} for tf, d in v.items()},
+        "mtf_up": round(a["mtf_up"], 2), "mtf_down": round(a["mtf_down"], 2), "vwap": round(a["vwap"], 2),
+        "atr_pct": round(a["atr_pct"]), "vol_state": a["vol_state"], "spread": a["spread"],
+        "zones": sorted(a["zones"], key=lambda z: abs((z["top"] + z["bottom"]) / 2 - a["price"]))[:8],
+        "pools": a["pools"][:6], "sweeps": a["sweeps"], "macro": a["macro"], "news": a["news"],
+        "poor_conditions": a["poor_conditions"]})
+
+# ---------- learning state ----------
+def live_trades():
+    rows = db.q("SELECT setup, side, quality, confirmations, r FROM signals WHERE r IS NOT NULL AND setup IS NOT NULL")
+    for r in rows:
+        try: r["confirmations"] = json.loads(r["confirmations"] or "[]")
+        except ValueError: r["confirmations"] = []
+    return rows
+
+def measured_text(setup, report):
+    rep = (report or {}).get(setup) or {}
+    parts = []
+    for label in ("live", "backtest"):
+        p = rep.get(label) or {}
+        if p.get("n"):
+            parts.append(f"{label}: {p['win_rate']:.0f}% wins, {p['expectancy']:+.2f}R avg over {p['n']}")
+    return "; ".join(parts) if parts else "not enough measured trades yet"
+
+# ---------- creating signals ----------
+def today_count(day):
+    return db.q("SELECT count(*) AS n FROM signals WHERE day=%s AND side!='NONE'", (day,))[0]["n"]
+
+def is_duplicate(s, day, tol):
+    ex = db.q("""SELECT side, entry FROM signals WHERE side!='NONE'
+                 AND (day=%s OR status IN ('pending','open'))""", (day,))
+    return any(e["side"] == s["side"] and abs(e["entry"] - s["entry"]) <= tol for e in ex)
+
+def slot_status(now_local, slot, wait_min=None):
+    wait_min = config.SLOT_WAIT_MIN if wait_min is None else wait_min
+    h, m = map(int, slot.split(":"))
+    start = now_local.replace(hour=h, minute=m, second=0, microsecond=0)
+    if now_local < start: return "future"
+    return "expired" if (now_local - start).total_seconds() > wait_min * 60 else "due"
+
+def risk_status(day):
+    closed = db.q("SELECT r FROM signals WHERE day=%s AND r IS NOT NULL", (day,))
+    day_r = round(sum(x["r"] for x in closed), 2)
+    live = db.q("SELECT count(*) AS n FROM signals WHERE status IN ('pending','open')")[0]["n"]
+    kill = bool(db.get_state("kill_switch", False))
+    halted = kill or day_r <= -config.DAILY_LOSS_R or live >= config.MAX_OPEN
+    why = ("kill switch on" if kill else f"daily loss limit reached ({day_r}R)" if day_r <= -config.DAILY_LOSS_R
+           else f"{live} signals already open or waiting (max {config.MAX_OPEN})" if live >= config.MAX_OPEN else "")
+    return {"kill_switch": kill, "day_r": day_r, "daily_limit_r": -config.DAILY_LOSS_R, "open": live,
+            "max_open": config.MAX_OPEN, "halted": halted, "why": why, "account": config.ACCOUNT, "risk_pct": config.RISK_PCT}
+
+def best_signal(symbol, now_local, min_quality):
+    """Returns (signal or None, reason_text)."""
+    now_ts, day = int(now_local.timestamp()), now_local.strftime("%Y-%m-%d")
+    a, fr = current_analysis(symbol, now_ts)
+    if a is None:
+        return None, "not enough history yet"
+    cands_all = make_candidates(a, fr, config.ACCOUNT, config.RISK_PCT)
+    publish_analysis(a, max(cands_all, key=lambda c: c["quality"]) if cands_all else None)
+    rs = risk_status(day)
+    if rs["halted"]:
+        return None, "risk control: " + rs["why"]
+    if a["poor_conditions"]:
+        return None, "poor conditions: " + "; ".join(a["poor_conditions"])
+    report = setup_report(live_trades(), db.get_state("backtest_trades", []) or [])
+    model = db.get_state("model")
+    tol = 0.5 * a["views"]["H1"]["atr"]
+    cands = []
+    for c in cands_all:
+        if report.get(c["setup"], {}).get("paused"):
+            continue                                               # measured negative: learning filter
+        if c["quality"] < min_quality or is_duplicate(c, day, tol):
+            continue
+        c["measured"] = measured_text(c["setup"], report)
+        c["model_prob"] = predict(model, c)
+        c["trend"] = summary(a)
+        cands.append(c)
+    if not cands:
+        return None, f"no setup scored {min_quality}+ ({a['regime']} market)"
+    return max(cands, key=lambda c: c["quality"]), ""
+
+def fmt_alert(r, label):
+    conf = r["confirmations"] if isinstance(r["confirmations"], list) else json.loads(r["confirmations"] or "[]")
+    ok = [c["detail"] for c in conf if c["ok"]]
+    no = [c["detail"] for c in conf if not c["ok"]]
+    how = {"market": "enter now", "limit": "limit order"}.get(r["order_type"], r["order_type"])
+    exp = datetime.fromtimestamp(r["expires_at"], timezone.utc).astimezone().strftime("%a %H:%M")
+    prob = (f"\nModel estimate of a winning trade: {r['model_prob'] * 100:.0f}% (experimental)"
+            if r.get("model_prob") is not None else "")
+    return (f"{'🟢' if r['side'] == 'BUY' else '🔴'} {r['side']} XAUUSD ({how})\n"
+            f"Setup: {r['setup']} | Timeframe: {r['timeframe']}\n"
+            f"Entry zone: {r['entry_low']:.2f} - {r['entry_high']:.2f} (entry {r['entry']:.2f})\n"
+            f"Stop loss: {r['sl']:.2f}\n"
+            f"TP1: {r['tp1']:.2f} (1:1)\nTP2: {r['tp2']:.2f} (1:2)\nTP3: {r['tp3']:.2f} (1:3)\n"
+            f"Position size: {r['lots']} lots ({config.RISK_PCT}% of {config.ACCOUNT:,.0f})\n"
+            f"Quality score: {r['quality']}/100 (grade {r['grade']}) - counts confirmations, not a win chance\n"
+            f"Measured so far: {r['measured']}{prob}\n"
+            f"Market: {r['trend']}\n"
+            f"Reason: {r['why']}\n"
+            f"Confirmed: {'; '.join(ok)}\n"
+            f"Against: {'; '.join(no) or 'none'}\n"
+            f"Expires: {exp} | {r['invalidation']}\n"
+            f"Plan: close 1/3 at each TP, move stop to entry after TP1. ({label})")
+
+def publish(s, source, now_local):
+    day, now_ts = now_local.strftime("%Y-%m-%d"), int(now_local.timestamp())
+    o = s["order_type"]
+    rec = dict(s, id=f"{day}-{today_count(day) + 1}", day=day, created_at=now_ts, source=source,
+               status="open" if o == "market" else "pending", filled_at=now_ts if o == "market" else None,
+               closed_at=None, r=None, tp_hit=0, expires_at=now_ts + int(s["expires_h"] * 3600))
+    rec["notified"] = f"{rec['status']}:0"
+    save(rec)
+    label = "scheduled check" if source.startswith("slot") else "intraday opportunity"
+    notify.send(fmt_alert(rec, label),
+                subject=f"GOLD {rec['side']} {rec['entry']:.2f} | SL {rec['sl']:.2f} | quality {rec['quality']} ({rec['grade']})")
+    return rec
+
+def run_slots(symbol, now_local):
+    day, now_ts = now_local.strftime("%Y-%m-%d"), int(now_local.timestamp())
+    for slot in config.SLOTS:
+        key = f"slot:{day}:{slot}"
+        if db.get_state(key):
+            continue
+        st = slot_status(now_local, slot)
+        if st == "expired":
+            db.set_state(key, "missed"); continue
+        if st != "due" or not market_open(symbol, now_ts):
+            continue
+        if today_count(day) >= config.MAX_PER_DAY:
+            db.set_state(key, "cap"); continue
+        sig, why = best_signal(symbol, now_local, config.MIN_QUALITY)
+        if sig is None and why.startswith("poor conditions: high-impact"):
+            print(f"[slot {slot}] waiting: {why}"); continue          # retry until the news window passes
+        if sig:
+            publish(sig, f"slot {slot}", now_local)
+        else:
+            db.q("""INSERT INTO signals (id, day, created_at, name, side, order_type, source, status, why, notified)
+                    VALUES (%s,%s,%s,'No setup','NONE','none',%s,'skipped',%s,'skipped')
+                    ON CONFLICT (id) DO NOTHING""", (f"{day}-none-{slot}", day, now_ts, f"slot {slot}", why))
+            notify.send(f"GOLD {slot} check: no trade. {why}. Waiting is a valid trade.",
+                        subject=f"GOLD {slot} check: no trade")
+        db.set_state(key, "done")
+
+def scan_opportunity(symbol, now_local):
+    day, now_ts = now_local.strftime("%Y-%m-%d"), int(now_local.timestamp())
+    if not market_open(symbol, now_ts):
+        return
+    if today_count(day) >= config.MAX_PER_DAY:
+        a, _ = current_analysis(symbol, now_ts)                      # keep the dashboard analysis fresh
+        if a: publish_analysis(a, None)
+        return
+    last = db.q("SELECT max(created_at) AS t FROM signals WHERE side!='NONE'")[0]["t"]
+    sig, _ = best_signal(symbol, now_local, config.MIN_QUALITY + 15)
+    if sig and not (last and now_ts - last < config.MIN_GAP_MIN * 60):
+        publish(sig, "opportunity", now_local)
+
+def news_heads_up(now_ts):
+    """One alert ~30 min before each high-impact USD event."""
+    for e in db.q("""SELECT value_id, title, ts FROM calendar_events WHERE currency='USD' AND importance>=3
+                     AND ts BETWEEN %s AND %s""", (now_ts, now_ts + 35 * 60)):
+        key = f"newsalert:{e['value_id']}"
+        if not db.get_state(key):
+            db.set_state(key, 1)
+            mins = max(1, round((e["ts"] - now_ts) / 60))
+            notify.send(f"GOLD news in {mins} min: {e['title']} (high impact, USD).\n"
+                        f"Expect fast moves and wider spreads. New signals pause until {config.NEWS_BLOCK_MIN} min after it.",
+                        subject=f"News in {mins} min: {e['title']}")
+
+# ---------- tracking ----------
+def track_all(symbol):
+    for s in db.q("SELECT * FROM signals WHERE status IN ('pending','open')"):
+        bars = db.candles_df(symbol, "M5", since=s["created_at"] - 300)
+        if bars.empty:
+            continue
+        if s.get("tp1") is None:                     # signals saved before TP1-3 existed
+            s["tp3"] = s["tp"]; risk = abs(s["entry"] - s["sl"]); d = 1 if s["side"] == "BUY" else -1
+            s["tp1"], s["tp2"] = s["entry"] + d * risk, s["entry"] + 2 * d * risk
+        thaw(s)
+        before = int(s.get("tp_hit") or 0)
+        track(s, bars, config.PENDING_HRS, config.MAX_HOLD_HRS, config.COST)
+        key = f"{s['status']}:{s['tp_hit']}"
+        if key != s.get("notified"):
+            for k in range(before + 1, s["tp_hit"] + 1):
+                if s["status"] in ("open", "won", "stopped", "timeout"):
+                    extra = " Move stop to entry." if k == 1 and s["status"] == "open" else ""
+                    notify.send(f"GOLD {s['side']} {s['name']}: TP{k} hit at {s['tp' + str(k)]:.2f}.{extra}",
+                                subject=f"GOLD TP{k} hit")
+            msg = {"open": f"{s['side']} filled at {s['entry']}" if before == 0 and s["tp_hit"] == 0 else None,
+                   "won": f"All targets hit: {s['r']:+}R", "lost": f"Stop hit: {s['r']:+}R",
+                   "stopped": f"Stopped at entry after TP{s['tp_hit']}: {s['r']:+}R",
+                   "timeout": f"Closed on time limit: {s['r']:+}R",
+                   "expired": "Entry never triggered; order cancelled",
+                   "invalidated": "Setup invalidated before entry; order cancelled"}.get(s["status"])
+            if msg and not (s["status"] == "open" and str(s.get("notified", "")).startswith("open")):
+                notify.send(f"GOLD {s['name']}: {msg}", subject=f"GOLD update: {msg}")
+            s["notified"] = key
+        save(freeze(s))
+
+# ---------- daily learning ----------
+def maybe_retrain():
+    """Once a day: replay the engine on recent history, refresh measured stats and the model."""
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if db.get_state("retrained_on") == day:
+        return
+    db.set_state("retrained_on", day)
+    def job():
+        try:
+            from app.backtest import run_engine
+            run_engine(days=90, min_quality=config.MIN_QUALITY, quiet=True)
+            print("[learn] daily engine backtest and model refresh done")
+        except Exception as e:
+            print("[learn] retrain skipped:", e)
+    threading.Thread(target=job, daemon=True, name="retrain").start()
+
+# ---------- main loop ----------
+def main():
+    reader, last_cal, last_scan, last_full, last_feed, last_macro = None, 0.0, 0.0, 0.0, 0.0, 0.0
+    print("[worker] started. Notification channels:", notify.configured() or "none (set them in .env)")
+    while True:
+        try:
+            if reader is None:
+                reader = make_reader()
+                db.set_state("data_source", reader.kind)
+                last_full = 0.0
+            tk = reader.tick()
+            if tk:
+                db.set_state("live_tick", tk)
+            if time.time() - last_full >= (reader.poll or config.LOOP_SECONDS):
+                collect_once(reader); last_full = time.time()
+                if reader.kind == "mt5" and time.time() - last_cal > 300:
+                    n = import_calendar(config.CALENDAR_CSV, reader.offset_hours)
+                    last_cal = time.time()
+                    if n: print(f"[calendar] {n} MT5 events")
+                if time.time() - last_macro > 900:
+                    last_macro = time.time(); collect_macro()
+                if time.time() - last_feed > 1800:
+                    last_feed = time.time()
+                    try: print(f"[news] {news_feed.import_feed()} events from the economic calendar feed")
+                    except Exception as e: print("[news] feed unavailable:", e)
+                now_local = datetime.now().astimezone()
+                run_slots(reader.symbol, now_local)
+                if time.time() - last_scan >= config.SCAN_SECONDS:
+                    scan_opportunity(reader.symbol, now_local); last_scan = time.time()
+                track_all(reader.symbol)
+                news_heads_up(int(time.time()))
+                maybe_retrain()
+                db.set_state("last_error", "")
+            db.set_state("worker_heartbeat", int(time.time()))
+            time.sleep(config.TICK_SECONDS)
+        except Exception as e:
+            traceback.print_exc()
+            try: db.set_state("last_error", f"{type(e).__name__}: {e}"[:300])
+            except Exception: pass
+            try: reader and reader.close()
+            except Exception: pass
+            reader = None
+            time.sleep(30)
+
+if __name__ == "__main__":
+    from app import migrate
+    migrate.main()
+    main()

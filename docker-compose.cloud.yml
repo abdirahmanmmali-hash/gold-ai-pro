@@ -1,0 +1,41 @@
+# 24/7 cloud deployment: analysis engine + website + PostgreSQL + automatic HTTPS.
+#   docker compose -f docker-compose.cloud.yml up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://gold:${POSTGRES_PASSWORD}@db:5432/gold
+      DASH_HOST: 0.0.0.0
+      HEADLESS: "1"
+      TRUST_PROXY: "1"
+      DATA_SOURCE: ${DATA_SOURCE:-yahoo}
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gold
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: gold
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gold"]
+      interval: 5s
+      retries: 20
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+volumes:
+  pgdata:
+  caddy_data:
