@@ -2,17 +2,6 @@
 "calendar": [
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -264.7,
-"importance": 1,
-"previous": -404.1,
-"title": "Federal Budget Balance",
-"ts": 1796929080,
-"value_id": -4242137714
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": -21.0,
@@ -219,17 +208,6 @@
 "title": "Industrial Production m/m",
 "ts": 1796972400,
 "value_id": -184882262
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": 5.44,
-"title": "30-y Bond Auction",
-"ts": 1796925660,
-"value_id": -23351903
 }
 ],
 "signals": [],
@@ -239,6 +217,7 @@
 "kill_switch": false,
 "retrained_on": "2026-12-12",
 "slot:2026-12-12:08:00": "missed",
-"slot:2026-12-12:14:00": "missed"
+"slot:2026-12-12:14:00": "missed",
+"slot:2026-12-12:21:00": "missed"
 }
 }
