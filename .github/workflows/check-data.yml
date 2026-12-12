@@ -1,0 +1,29 @@
+# Manual check of the free data sources (Swissquote live spot price, Dukascopy history). Read-only.
+name: Check data sources
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Swissquote live gold price
+        run: curl -s --max-time 20 https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/XAU/USD | head -c 1500; echo
+      - name: Dukascopy gold minute candles
+        run: |
+          python3 - <<'PY'
+          import urllib.request, lzma, struct
+          for d in ("2026/10/09", "2026/11/10"):
+              u = f"https://datafeed.dukascopy.com/datafeed/XAUUSD/{d}/BID_candles_min_1.bi5"
+              try:
+                  raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
+                  data = lzma.decompress(raw)
+                  print(u, len(raw), "bytes ->", len(data), "records", len(data) // 24)
+                  for i in (0, 1, 2, 600, len(data) // 24 - 1):
+                      print(struct.unpack(">5if", data[i * 24:(i + 1) * 24]))
+              except Exception as e:
+                  print(u, "ERROR", repr(e))
+          PY
+      - name: Yahoo futures for comparison
+        run: |
+          pip -q install yfinance
+          python3 -c "import yfinance as yf; d=yf.download('GC=F', start='2026-11-10', end='2026-11-11', interval='1h', progress=False); print(d.head(3))"
