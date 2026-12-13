@@ -178,17 +178,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -21.0,
-"importance": 1,
-"previous": -22.3,
-"title": "Goods Trade Balance",
-"ts": 1796972400,
-"value_id": -3868352940
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -0.3,
@@ -574,17 +563,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 0.1,
-"importance": 3,
-"previous": 0.2,
-"title": "GDP m/m",
-"ts": 1796972400,
-"value_id": -2932116934
-},
-{
-"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": -0.2,
@@ -816,17 +794,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 0.6,
-"importance": 1,
-"previous": 0.9,
-"title": "Index of Services 3m/3m",
-"ts": 1796972400,
-"value_id": -2436363073
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -0.2,
@@ -901,17 +868,6 @@
 "title": "Retail Sales m/m",
 "ts": 1797577200,
 "value_id": -2297626708
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": -0.7,
-"importance": 1,
-"previous": -0.7,
-"title": "French Final CPI m/m",
-"ts": 1796975100,
-"value_id": -2294633553
 },
 {
 "actual": null,
@@ -1432,17 +1388,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -0.3,
-"importance": 1,
-"previous": 0.8,
-"title": "Construction Output m/m",
-"ts": 1796972400,
-"value_id": -314454768
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 0.5,
@@ -1451,17 +1396,6 @@
 "title": "German WPI m/m",
 "ts": 1797318000,
 "value_id": -272027694
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 0.0,
-"importance": 1,
-"previous": 0.7,
-"title": "Manufacturing Production m/m",
-"ts": 1796972400,
-"value_id": -245931741
 },
 {
 "actual": null,
@@ -1506,17 +1440,6 @@
 "title": "Monetary Policy Statement",
 "ts": 1797564600,
 "value_id": -188604892
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -0.1,
-"importance": 1,
-"previous": 0.3,
-"title": "Industrial Production m/m",
-"ts": 1796972400,
-"value_id": -184882262
 },
 {
 "actual": null,
