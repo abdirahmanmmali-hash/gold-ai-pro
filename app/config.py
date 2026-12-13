@@ -57,7 +57,14 @@ BACKFILL = {"M1": 20000, "M5": 20000, "M15": 15000, "H1": 20000, "H4": 10000, "D
 MACRO = {"DXY": "DX-Y.NYB", "US10Y": "^TNX"}      # US dollar index, 10-year Treasury yield (Yahoo, hourly)
 MAX_SPREAD = _flt("MAX_SPREAD", 0.80)             # USD; no new signals when the live spread is wider
 MIN_QUALITY = _int("MIN_QUALITY", 60)
-DAILY_LOSS_R = _flt("DAILY_LOSS_LIMIT_R", 3.0)          # stop issuing signals for the day after losing this many R
+DAILY_LOSS_R = _flt("DAILY_LOSS_LIMIT_R", 2.0)          # stop issuing signals for the day after losing this many R
+# Day trading: every trade is closed by DAY_END (local time), nothing is held overnight.
+DAY_TRADING = (os.getenv("DAY_TRADING") or "1").strip() not in ("0", "false", "no")
+DAY_END = (os.getenv("DAY_END") or "23:45").strip()       # local time: close everything, send the day summary
+NO_NEW_MIN = _int("NO_NEW_BEFORE_END_MIN", 90)           # no new signals this close to DAY_END
+DAILY_TARGET_R = _flt("DAILY_TARGET_R", 3.0)             # done for the day once this much R is banked
+MAX_CONSEC_LOSSES = _int("MAX_CONSEC_LOSSES", 2)         # stop for the day after this many losses in a row
+GIVEBACK_R = _flt("GIVEBACK_R", 1.5)                      # after reaching +2R, stop if the day falls this far from its best
 MAX_OPEN = _int("MAX_OPEN_SIGNALS", 3)                  # max signals pending or open at once             # 0-100; scheduled checks need this, opportunities need +15
 LOOP_SECONDS = 30          # full candle refresh (MT5)
 TICK_SECONDS = 5           # live price refresh

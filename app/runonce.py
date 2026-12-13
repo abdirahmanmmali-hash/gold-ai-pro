@@ -44,7 +44,7 @@ def save():
     old_day = datetime.fromtimestamp(now - 3 * 86400, timezone.utc).strftime("%Y-%m-%d")
     for r in db.q("SELECT key, value FROM app_state"):
         k = r["key"]
-        if k in SKIP_STATE or k in LEARN_KEYS or (k.startswith("slot:") and k[5:15] < old_day):
+        if k in SKIP_STATE or k in LEARN_KEYS or (k.split(":")[0] in ("slot", "dayend", "daywarn", "dayhalt") and k.split(":")[1][:10] < old_day):
             continue                                  # transient, or old scheduled-check markers
         state[k] = json.loads(r["value"])
     out = {"signals": db.q("SELECT * FROM signals ORDER BY created_at DESC LIMIT 400"),
@@ -116,6 +116,7 @@ def main(retrain=True):
         worker.run_slots(reader.symbol, now_local)
         worker.scan_opportunity(reader.symbol, now_local)
         worker.track_all(reader.symbol)
+        worker.manage_day(reader.symbol, now_local)
         worker.news_heads_up(int(time.time()))
         if retrain and db.get_state("retrained_on") != datetime.now(timezone.utc).strftime("%Y-%m-%d"):
             db.set_state("retrained_on", datetime.now(timezone.utc).strftime("%Y-%m-%d"))

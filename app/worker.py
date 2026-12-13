@@ -12,7 +12,7 @@ from app.engine.analysis import analyze, summary
 from app.engine.setups import candidates as make_candidates
 from app.engine.learn import predict, setup_report
 from app.engine.stats import perf
-from app.engine.tracker import track
+from app.engine.tracker import track, _result
 from app.readers import make_reader
 
 COLS = ["id", "day", "created_at", "name", "setup", "side", "order_type", "source", "timeframe",
@@ -119,16 +119,41 @@ def slot_status(now_local, slot, wait_min=None):
     if now_local < start: return "future"
     return "expired" if (now_local - start).total_seconds() > wait_min * 60 else "due"
 
-def risk_status(day):
-    closed = db.q("SELECT r FROM signals WHERE day=%s AND r IS NOT NULL", (day,))
+def day_end(now_local):
+    h, m = map(int, config.DAY_END.split(":"))
+    return now_local.replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def risk_status(day, now_local=None):
+    """Account protection. Day-trading rules: daily loss limit, daily profit target, losing streak,
+    give-back protection after a good start, and no new trades close to the end of the day."""
+    closed = db.q("SELECT r, closed_at, created_at FROM signals WHERE day=%s AND r IS NOT NULL", (day,))
+    closed = sorted(closed, key=lambda x: x.get("closed_at") or x.get("created_at") or 0)
     day_r = round(sum(x["r"] for x in closed), 2)
+    eq, peak, streak = 0.0, 0.0, 0
+    for x in closed:
+        eq += x["r"]; peak = max(peak, eq)
+        streak = streak + 1 if x["r"] < 0 else 0
     live = db.q("SELECT count(*) AS n FROM signals WHERE status IN ('pending','open')")[0]["n"]
     kill = bool(db.get_state("kill_switch", False))
-    halted = kill or day_r <= -config.DAILY_LOSS_R or live >= config.MAX_OPEN
-    why = ("kill switch on" if kill else f"daily loss limit reached ({day_r}R)" if day_r <= -config.DAILY_LOSS_R
-           else f"{live} signals already open or waiting (max {config.MAX_OPEN})" if live >= config.MAX_OPEN else "")
+    late = False
+    if config.DAY_TRADING and now_local is not None:
+        late = (day_end(now_local) - now_local).total_seconds() < config.NO_NEW_MIN * 60
+    checks = [
+        (kill, "kill switch on"),
+        (day_r <= -config.DAILY_LOSS_R, f"daily loss limit reached ({day_r:+}R): protecting the account, back tomorrow"),
+        (config.DAY_TRADING and day_r >= config.DAILY_TARGET_R, f"daily profit target reached ({day_r:+}R): done for the day"),
+        (config.DAY_TRADING and streak >= config.MAX_CONSEC_LOSSES, f"{streak} losses in a row: stopping for the day"),
+        (config.DAY_TRADING and peak >= 2 and peak - day_r >= config.GIVEBACK_R,
+         f"gave back {peak - day_r:.1f}R from today's best ({peak:+.1f}R): locking in the rest"),
+        (late, f"too close to the end of the trading day ({config.DAY_END})"),
+        (live >= config.MAX_OPEN, f"{live} signals already open or waiting (max {config.MAX_OPEN})"),
+    ]
+    why = next((w for c, w in checks if c), "")
     return {"kill_switch": kill, "day_r": day_r, "daily_limit_r": -config.DAILY_LOSS_R, "open": live,
-            "max_open": config.MAX_OPEN, "halted": halted, "why": why, "account": config.ACCOUNT, "risk_pct": config.RISK_PCT}
+            "max_open": config.MAX_OPEN, "halted": bool(why), "why": why, "account": config.ACCOUNT,
+            "risk_pct": config.RISK_PCT, "day_trading": config.DAY_TRADING, "target_r": config.DAILY_TARGET_R,
+            "day_end": config.DAY_END, "peak_r": round(peak, 2), "loss_streak": streak, "trades_closed": len(closed)}
 
 def best_signal(symbol, now_local, min_quality):
     """Returns (signal or None, reason_text)."""
@@ -138,7 +163,7 @@ def best_signal(symbol, now_local, min_quality):
         return None, "not enough history yet"
     cands_all = make_candidates(a, fr, config.ACCOUNT, config.RISK_PCT)
     publish_analysis(a, max(cands_all, key=lambda c: c["quality"]) if cands_all else None)
-    rs = risk_status(day)
+    rs = risk_status(day, now_local)
     if rs["halted"]:
         return None, "risk control: " + rs["why"]
     if a["poor_conditions"]:
@@ -181,7 +206,8 @@ def fmt_alert(r, label):
             f"Confirmed: {'; '.join(ok)}\n"
             f"Against: {'; '.join(no) or 'none'}\n"
             f"Expires: {exp} | {r['invalidation']}\n"
-            f"Plan: close 1/3 at each TP, move stop to entry after TP1. ({label})")
+            f"Plan: close 1/3 at each TP, move stop to entry after TP1."
+            + (f" Day trade: close anything left by {config.DAY_END}." if config.DAY_TRADING else "") + f" ({label})")
 
 def publish(s, source, now_local):
     day, now_ts = now_local.strftime("%Y-%m-%d"), int(now_local.timestamp())
@@ -189,6 +215,8 @@ def publish(s, source, now_local):
     rec = dict(s, id=f"{day}-{today_count(day) + 1}", day=day, created_at=now_ts, source=source,
                status="open" if o == "market" else "pending", filled_at=now_ts if o == "market" else None,
                closed_at=None, r=None, tp_hit=0, expires_at=now_ts + int(s["expires_h"] * 3600))
+    if config.DAY_TRADING:
+        rec["expires_at"] = min(rec["expires_at"], int(day_end(now_local).timestamp()))
     rec["notified"] = f"{rec['status']}:0"
     save(rec)
     label = "scheduled check" if source.startswith("slot") else "intraday opportunity"
@@ -243,9 +271,86 @@ def news_heads_up(now_ts):
         if not db.get_state(key):
             db.set_state(key, 1)
             mins = max(1, round((e["ts"] - now_ts) / 60))
+            opened = db.q("SELECT side, name, entry, tp_hit FROM signals WHERE status='open'")
+            act = "".join(f"\nOpen {o['side']} from {o['entry']:.2f}: "
+                          + ("stop is already at entry, you can hold or bank more profit."
+                             if int(o.get("tp_hit") or 0) else "consider taking profit now or moving the stop to entry.")
+                          for o in opened)
             notify.send(f"GOLD news in {mins} min: {e['title']} (high impact, USD).\n"
-                        f"Expect fast moves and wider spreads. New signals pause until {config.NEWS_BLOCK_MIN} min after it.",
-                        subject=f"News in {mins} min: {e['title']}")
+                        f"Expect fast moves and wider spreads. New signals pause until {config.NEWS_BLOCK_MIN} min after it."
+                        + act, subject=f"News in {mins} min: {e['title']}")
+
+# ---------- day trading ----------
+def last_price(symbol):
+    tk = db.get_state("live_tick")
+    if tk and time.time() - tk.get("time", 0) < 300:
+        return tk
+    m5 = db.candles_df(symbol, "M5", 1)
+    if m5.empty:
+        return None
+    c = float(m5.Close.iloc[-1])
+    return {"bid": c, "ask": c}
+
+
+def day_summary(day):
+    rows = db.q("SELECT side, name, r, status FROM signals WHERE day=%s AND side!='NONE'", (day,))
+    done = [x for x in rows if x["r"] is not None]
+    r = round(sum(x["r"] for x in done), 2)
+    wins = sum(1 for x in done if x["r"] > 0); losses = sum(1 for x in done if x["r"] < 0)
+    money = r * config.ACCOUNT * config.RISK_PCT / 100
+    lines = [f"{'🟢' if x['r'] > 0 else '🔴' if x['r'] < 0 else '⚪'} {x['side']} {x['name']}: {x['r']:+}R" for x in done]
+    verdict = ("Green day. Well done, profit banked." if r > 0 else "Flat day: capital protected." if r == 0
+               else "Red day, kept small by the daily limit. Tomorrow is a new day.")
+    return (f"GOLD day summary {day}\n{len(done)} trades: {wins} won, {losses} lost\n"
+            f"Result: {r:+}R (about {money:+,.0f} at {config.RISK_PCT}% risk per trade)\n"
+            + ("\n".join(lines) + "\n" if lines else "No trades today: no good setup is also a result.\n") + verdict), r
+
+
+def manage_day(symbol, now_local):
+    """Day-trading duties: warn 30 min before the day ends, then close everything still open at market,
+    cancel orders that never filled, and send the day summary. Also announces when trading stops for the day."""
+    if not config.DAY_TRADING:
+        return
+    day, now_ts = now_local.strftime("%Y-%m-%d"), int(now_local.timestamp())
+    end = day_end(now_local)
+    left = (end - now_local).total_seconds()
+    rs = risk_status(day, now_local)
+    if rs["halted"] and not rs["kill_switch"] and "too close" not in rs["why"] and "already open" not in rs["why"]:
+        key = f"dayhalt:{day}"
+        if not db.get_state(key):
+            db.set_state(key, rs["why"])
+            notify.send(f"GOLD: no more new signals today. {rs['why'][0].upper() + rs['why'][1:]}.\n"
+                        f"Today so far: {rs['day_r']:+}R. Open trades are still managed.",
+                        subject=f"GOLD: done for today ({rs['day_r']:+}R)")
+    live = db.q("SELECT * FROM signals WHERE status IN ('pending','open')")
+    if 0 < left <= 30 * 60 and live and not db.get_state(f"daywarn:{day}"):
+        db.set_state(f"daywarn:{day}", 1)
+        notify.send(f"GOLD: the trading day ends at {config.DAY_END} ({round(left / 60)} min). "
+                    f"{sum(1 for x in live if x['status'] == 'open')} open trade(s), "
+                    f"{sum(1 for x in live if x['status'] == 'pending')} waiting order(s). "
+                    "Plan to close them; anything left will be closed at market at the end of the day.",
+                    subject="GOLD: day ends in 30 min")
+    if left > 0 or db.get_state(f"dayend:{day}"):
+        return
+    px = last_price(symbol)
+    now_t = pd.Timestamp(now_ts, unit="s", tz="UTC")
+    for s in live:
+        thaw(s)
+        if s["status"] == "pending":
+            s["status"], s["closed_at"] = "expired", now_t
+            notify.send(f"GOLD {s['name']}: end of day, order never filled and is cancelled.", subject="GOLD order cancelled")
+        elif px:
+            exit_px = px["bid"] if s["side"] == "BUY" else px["ask"]
+            s["r"] = _result(s, int(s.get("tp_hit") or 0), exit_px, config.COST)
+            s["status"], s["closed_at"] = "timeout", now_t
+            notify.send(f"GOLD {s['side']} {s['name']}: closed at end of day at {exit_px:.2f}: {s['r']:+}R.",
+                        subject=f"GOLD closed at end of day: {s['r']:+}R")
+        s["notified"] = f"{s['status']}:{s.get('tp_hit') or 0}"
+        save(freeze(s))
+    text, r = day_summary(day)
+    notify.send(text, subject=f"GOLD day summary: {r:+}R")
+    db.set_state(f"dayend:{day}", 1)
+
 
 # ---------- tracking ----------
 def track_all(symbol):
@@ -323,6 +428,7 @@ def main():
                 if time.time() - last_scan >= config.SCAN_SECONDS:
                     scan_opportunity(reader.symbol, now_local); last_scan = time.time()
                 track_all(reader.symbol)
+                manage_day(reader.symbol, now_local)
                 news_heads_up(int(time.time()))
                 maybe_retrain()
                 db.set_state("last_error", "")

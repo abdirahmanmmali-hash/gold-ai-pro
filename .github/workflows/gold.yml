@@ -22,6 +22,9 @@ jobs:
     env:
       TZ: Asia/Dubai                       # scheduled checks at 08:00, 14:00, 21:00 Dubai time
       DATA_SOURCE: auto                   # OANDA live prices if the OANDA secrets are set, otherwise Yahoo
+      DAY_END: ${{ vars.DAY_END || '23:45' }}               # day trading: everything closed by this Dubai time
+      DAILY_TARGET_R: ${{ vars.DAILY_TARGET_R || '3' }}
+      DAILY_LOSS_LIMIT_R: ${{ vars.DAILY_LOSS_LIMIT_R || '2' }}
       OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
       OANDA_ACCOUNT: ${{ secrets.OANDA_ACCOUNT }}
       OANDA_ENV: ${{ vars.OANDA_ENV || 'practice' }}

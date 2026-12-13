@@ -615,6 +615,51 @@ def test_swissquote_spot_parse():
     q = parse(txt)
     assert q == {"bid": 3728.96, "ask": 3729.6, "spread": 0.64, "time": 1797112799, "source": "Swissquote"}
 
+
+def test_day_trading():
+    """Day-trading rules: profit target, losing streak, give-back, late cut-off; end of day closes trades at market,
+    cancels unfilled orders and sends one summary."""
+    import tempfile
+    from datetime import datetime, timezone, timedelta
+    os.environ.update(GOLD_DB_PATH=tempfile.mkdtemp() + "/d.db", DATABASE_URL="", DAY_END="23:45")
+    for m in [k for k in sys.modules if k == "app" or k.startswith("app.")]:
+        del sys.modules[m]
+    import app.migrate as migrate, app.db as db, app.worker as worker, app.notify as notify
+    migrate.main()
+    sent = []
+    notify.send = lambda text, subject=None: sent.append((subject, text)) or {}
+    tz = timezone(timedelta(hours=4))
+    noon = datetime(2026, 12, 14, 12, 0, tzinfo=tz); day = "2026-12-14"
+    ins = lambda i, r, t: db.q("INSERT INTO signals (id, day, created_at, closed_at, name, side, order_type, status, r) "
+                               "VALUES (%s,%s,%s,%s,'x','BUY','market','won',%s)", (i, day, t, t, r))
+    assert not worker.risk_status(day, noon)["halted"]
+    assert "end of the trading day" in worker.risk_status(day, noon.replace(hour=22, minute=30))["why"]
+    ins("a", 2.0, 1); ins("b", 1.2, 2)
+    assert "profit target" in worker.risk_status(day, noon)["why"]
+    db.q("DELETE FROM signals"); ins("a", -1.0, 1); ins("b", -0.5, 2)
+    assert "in a row" in worker.risk_status(day, noon)["why"]
+    db.q("DELETE FROM signals"); ins("a", 2.5, 1); ins("b", -1.0, 2); ins("c", 0.4, 3); ins("d", -1.0, 4)
+    rs = worker.risk_status(day, noon)
+    assert "gave back" in rs["why"] and rs["peak_r"] == 2.5
+    db.q("DELETE FROM signals")
+    # an open trade with TP1 already hit, and an order that never filled
+    t0 = int(noon.timestamp())
+    for i, st, hit in (("o", "open", 1), ("p", "pending", 0)):
+        db.q("INSERT INTO signals (id, day, created_at, filled_at, name, side, order_type, status, entry, sl, tp1, tp2, tp3, tp_hit, notified) "
+             "VALUES (%s,%s,%s,%s,'x','BUY','market',%s,4000,3990,4010,4020,4030,%s,'open:1')", (i, day, t0, t0 if st == "open" else None, st, hit))
+    db.set_state("live_tick", {"bid": 4015.0, "ask": 4015.5, "time": int(__import__("time").time())})
+    worker.manage_day("GOLD", noon.replace(hour=23, minute=20))
+    assert any("30 min" in (s or "") for s, _ in sent)
+    worker.manage_day("GOLD", noon.replace(hour=23, minute=46))
+    rows = {r["id"]: r for r in db.q("SELECT id, status, r, closed_at FROM signals")}
+    assert rows["p"]["status"] == "expired" and rows["o"]["status"] == "timeout"
+    assert rows["o"]["r"] == round((1 + 1.5 + 1.5) / 3 - 0.05, 2) and rows["o"]["closed_at"] > 1.7e9
+    summaries = [t for s, t in sent if s and s.startswith("GOLD day summary")]
+    assert len(summaries) == 1 and "1 trades: 1 won" in summaries[0]
+    worker.manage_day("GOLD", noon.replace(hour=23, minute=55))
+    assert len([1 for s, _ in sent if s and s.startswith("GOLD day summary")]) == 1     # only once
+    os.environ.pop("DAY_END")
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
