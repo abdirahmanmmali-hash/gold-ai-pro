@@ -8,11 +8,21 @@ OZ_PER_LOT = 100
 EXPIRY_H = {"M5": 2, "M15": 6, "H1": 12}
 WEIGHTS = {"htf_trend": 15, "h1_trend": 10, "mtf_alignment": 10, "structure": 10, "smc_zone": 10,
            "liquidity": 8, "momentum": 7, "vwap": 5, "ema_stack": 5, "volatility": 5, "macro": 8,
-           "news": 7, "room": 5, "location": 8, "displacement": 6, "session": 4}
+           "news": 7, "room": 5, "location": 8, "displacement": 6, "session": 4, "smt": 5, "positioning": 4}
 TOTAL = sum(WEIGHTS.values())
 
 def grade(q):
     return "A" if q >= 80 else "B" if q >= 65 else "C" if q >= 50 else "D"
+
+def _positioning(c, d):
+    """Big funds (CFTC managed money): avoid joining a crowded side."""
+    if not c:
+        return (False, "fund positioning not available")
+    p = c.get("pctile", 50)
+    crowded = p >= 90 if d == 1 else p <= 10
+    return (not crowded, f"funds net {c.get('net', 0):+,} contracts ({p:.0f}th pct of 3y)"
+                         + (" - crowded on this side" if crowded else ""))
+
 
 def _confirm(a, side, setup, entry, sl, tp2, frames):
     d = 1 if side == "BUY" else -1
@@ -65,6 +75,8 @@ def _confirm(a, side, setup, entry, sl, tp2, frames):
                                                    + (f" ({disp.get('size', 0):.1f})" if disp.get("dir") else "")),
         "session": (bool(sess.get("active")) and sess.get("active") != ["Asia"],
                     "active session: " + (", ".join(sess.get("active") or []) or "none")),
+        "smt": ((a.get("smt") or {}).get("dir") == want, (a.get("smt") or {}).get("detail", "no SMT divergence")),
+        "positioning": _positioning(a.get("cot"), d),
     }
     score = sum(WEIGHTS[k] for k, (ok, _) in checks.items() if ok)
     return round(score * 100 / TOTAL), [{"name": k, "ok": bool(ok), "weight": WEIGHTS[k], "detail": det}
@@ -83,7 +95,9 @@ def _make(a, frames, setup, side, tf, zone_lo, zone_hi, sl, order, why, account,
     if order == "limit" and ((a["price"] >= tps[0]) if d == 1 else (a["price"] <= tps[0])):
         return None                                              # price already beyond TP1: nothing left to catch
     q, conf = _confirm(a, side, setup, entry, sl, tps[1], frames)
-    lots = round(account * risk_pct / 100 / (risk * OZ_PER_LOT), 2)
+    from app import config as _c
+    step, oz = _c.LOT_STEP or 0.01, _c.CONTRACT_OZ or OZ_PER_LOT
+    lots = round(int(account * risk_pct / 100 / (risk * oz) / step + 1e-9) * step, 2)     # rounded DOWN to the lot step
     exp_h = EXPIRY_H.get(tf, 6)
     inval = (f"Before entry: cancel if price reaches TP1 {tps[0]:.2f} first, if a candle closes "
              f"{'below' if d == 1 else 'above'} {sl:.2f}, or if not filled within {exp_h} h. "
@@ -91,7 +105,7 @@ def _make(a, frames, setup, side, tf, zone_lo, zone_hi, sl, order, why, account,
     return {"setup": setup, "name": setup, "side": side, "timeframe": tf, "order_type": order,
             "entry_low": round(min(zone_lo, zone_hi), 2), "entry_high": round(max(zone_lo, zone_hi), 2),
             "entry": entry, "sl": round(sl, 2), "tp1": tps[0], "tp2": tps[1], "tp3": tps[2], "tp": tps[2],
-            "rr": 3.0, "lots": max(lots, 0.01), "quality": q, "grade": grade(q), "confidence": max(1, min(5, round(q / 20))),
+            "rr": 3.0, "lots": max(lots, _c.MIN_LOT), "quality": q, "grade": grade(q), "confidence": max(1, min(5, round(q / 20))),
             "confirmations": conf, "why": why, "invalidation": inval, "invalid_level": round(sl, 2),
             "expires_h": exp_h, "regime": a["regime"]}
 

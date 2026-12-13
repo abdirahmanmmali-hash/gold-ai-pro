@@ -25,7 +25,14 @@ YAHOO_SYMBOL = os.getenv("YAHOO_SYMBOL") or "GC=F"
 SPOT_ADJUST = (os.getenv("SPOT_ADJUST") or "1").strip() not in ("0", "false", "no")   # shift Yahoo futures onto live spot (Swissquote)
 MT5_PATH = os.getenv("MT5_PATH") or None
 OFFSET_SETTING = os.getenv("BROKER_UTC_OFFSET_HOURS") or "auto"
-ACCOUNT = _flt("ACCOUNT_BALANCE", 10000)
+ACCOUNT = _flt("ACCOUNT_BALANCE", 10000)                 # can be changed from Telegram with /balance 12500
+CONTRACT_OZ = _flt("CONTRACT_OZ", 100)                   # ounces per 1.00 lot at your broker (most: 100)
+MIN_LOT = _flt("MIN_LOT", 0.01)
+LOT_STEP = _flt("LOT_STEP", 0.01)
+BRIEF_AT = (os.getenv("BRIEF_AT") or "07:30").strip()    # local time of the morning briefing
+REPORT_DAY = _int("REPORT_WEEKDAY", 6)                   # weekly report card: 6 = Sunday (Mon=0)
+AUTO_TRADE = (os.getenv("AUTO_TRADE") or "0").strip() in ("1", "true", "yes")   # MT5 DEMO accounts only
+AUTO_LOT_SCALE = _flt("AUTO_LOT_SCALE", 1.0)
 RISK_PCT = _flt("RISK_PCT", 1.0)
 
 SLOTS = [x.strip() for x in (os.getenv("SIGNAL_SLOTS") or "08:00,14:00,21:00").split(",") if x.strip()]
@@ -54,7 +61,7 @@ CALENDAR_CSV = os.getenv("CALENDAR_CSV") or os.path.join(
     os.getenv("APPDATA", ""), "MetaQuotes", "Terminal", "Common", "Files", "gold_calendar.csv")
 TIMEFRAMES = ["M1", "M5", "M15", "H1", "H4", "D1"]
 BACKFILL = {"M1": 20000, "M5": 20000, "M15": 15000, "H1": 20000, "H4": 10000, "D1": 5000}
-MACRO = {"DXY": "DX-Y.NYB", "US10Y": "^TNX"}      # US dollar index, 10-year Treasury yield (Yahoo, hourly)
+MACRO = {"DXY": "DX-Y.NYB", "US10Y": "^TNX", "SILVER": "SI=F"}      # US dollar index, 10-year Treasury yield (Yahoo, hourly)
 MAX_SPREAD = _flt("MAX_SPREAD", 0.80)             # USD; no new signals when the live spread is wider
 MIN_QUALITY = _int("MIN_QUALITY", 60)
 DAILY_LOSS_R = _flt("DAILY_LOSS_LIMIT_R", 2.0)          # stop issuing signals for the day after losing this many R

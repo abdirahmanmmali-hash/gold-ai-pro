@@ -82,3 +82,28 @@ For live XAU/USD prices, add a free OANDA demo (practice) account. Nothing is ev
 5. The next run switches to OANDA automatically. If OANDA fails, it falls back to Yahoo.
 
 The dashboard's **Live** section shows a real-time TradingView chart either way.
+
+## Telegram buttons and commands
+
+Every signal has two buttons: **✅ I took it** and **❌ Skipped**. After "I took it", send your fill price
+(optionally your lots), e.g. `4012.5 0.3`. The app keeps your personal journal from this.
+
+Commands (send them to your bot): `/status`, `/stats`, `/balance 12500`, `/pause`, `/resume`, `/help`.
+On GitHub the app reads Telegram every 5 minutes, so replies can take up to ~5 minutes.
+
+## Backup alerts by Gmail (optional, 5 minutes)
+
+1. Turn on 2-Step Verification for your Google account (myaccount.google.com > Security).
+2. Open myaccount.google.com/apppasswords, create an app password called "Gold AI", copy the 16 letters.
+3. Add three repository secrets: `GMAIL_USER` = your Gmail address, `GMAIL_APP_PASSWORD` = the 16 letters,
+   `EMAIL_TO` = where alerts should go (can be the same address).
+
+## Settings you can change (Settings > Secrets and variables > Actions > Variables)
+
+`DAY_END` (default 23:45 Dubai), `DAILY_TARGET_R` (3), `DAILY_LOSS_LIMIT_R` (2), `ACCOUNT_BALANCE`, `RISK_PCT`,
+`KILL_SWITCH` (1 = no new signals).
+
+## Health check
+
+The "Health check" workflow runs every hour and messages you if the signal runs fail, stop, or the price data
+freezes while gold is trading.

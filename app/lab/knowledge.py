@@ -105,6 +105,33 @@ def monday_gaps(h1):
             "max_gap": round(float(np.max(gaps)), 2) if gaps else None}
 
 
+def nfp_reaction(h1):
+    """US jobs report (NFP): first Friday of the month, 8:30 New York. How big is the release hour, and does the
+    first move last? (Holiday-shifted months are skipped automatically when the hour looks normal.)"""
+    loc = h1.index.tz_convert(NY)
+    df = h1.assign(d=loc.normalize(), h=loc.hour, dow=loc.dayofweek, day=loc.day)
+    fri8 = df[(df.dow == 4) & (df.h == 8)]
+    if len(fri8) < 20:
+        return None
+    rng = fri8.High - fri8.Low
+    is_nfp = fri8.day <= 7
+    normal = rng[~is_nfp].mean()
+    rows = []
+    for t, b in fri8[is_nfp].iterrows():
+        after = df[(df.d == b.d) & (df.h >= 9) & (df.h <= 11)]
+        if len(after) < 3:
+            continue
+        first = np.sign(b.Close - b.Open)
+        later = np.sign(after.Close.iloc[-1] - b.Close)
+        rows.append({"rng": b.High - b.Low, "cont": first != 0 and later == first})
+    if len(rows) < 5:
+        return None
+    r = pd.DataFrame(rows)
+    return {"releases": int(len(r)), "release_hour_range": round(float(r.rng.mean()), 1), "normal_friday_hour": round(float(normal), 1),
+            "x_normal": round(float(r.rng.mean() / normal), 1) if normal else None,
+            "first_move_continues": _pct(r.cont.mean())}
+
+
 def regime(d1):
     c = d1.Close
     e200 = c.ewm(span=200, adjust=False).mean(); e50 = c.ewm(span=50, adjust=False).mean()
@@ -123,7 +150,7 @@ def study(frames):
         d1 = d1.tz_localize("UTC")
     k = {"hourly": hourly_profile(h1), "weekday": weekday_profile(d1), "monthly": monthly_seasonality(d1),
          "asia": session_sweeps(h1), "prior_day": prior_day_levels(d1), "character": character(h1, d1),
-         "ranges": ranges(d1, h1), "gaps": monday_gaps(h1), "regime": regime(d1),
+         "ranges": ranges(d1, h1), "gaps": monday_gaps(h1), "regime": regime(d1), "nfp": nfp_reaction(h1),
          "span": {"h1_from": str(h1.index[0])[:10], "d1_from": str(d1.index[0])[:10], "to": str(h1.index[-1])[:10]}}
     k["facts"] = facts(k)
     return k
@@ -164,6 +191,14 @@ def facts(k):
     trend = "uptrend" if g["above_200d"] and g["above_50d"] else "downtrend" if not g["above_200d"] and not g["above_50d"] else "mixed"
     out.append(("Current regime", trend, f"Price ${g['price']} is {g['dist_200d_pct']:+}% from its 200-day average, "
                 f"{g['from_52w_high_pct']:+}% from the 52-week high. 1 month {g['ret_1m']:+}%, 1 year {g['ret_1y']:+}%."))
+    n = k.get("nfp")
+    if n:
+        out.append(("Jobs report (NFP) days", f"{n['x_normal']}x normal",
+                    f"Over {n['releases']} releases the 8:00-9:00 New York hour moved ${n['release_hour_range']} on average "
+                    f"(a normal Friday: ${n['normal_friday_hour']}). The first hour's direction held for the next 3 hours "
+                    f"{n['first_move_continues']}% of the time, so "
+                    + ("chasing the first spike is close to a coin flip: wait for structure." if n["first_move_continues"] < 60
+                       else "the first move often continues.")))
     if k["gaps"]["avg_gap"] is not None:
         out.append(("Weekend gaps", f"${k['gaps']['avg_gap']}", f"Average Sunday-open gap over {k['gaps']['weeks']} weeks "
                     f"(largest ${k['gaps']['max_gap']}). Stops held over the weekend can be skipped."))

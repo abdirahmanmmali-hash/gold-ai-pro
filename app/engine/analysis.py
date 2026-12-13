@@ -52,7 +52,7 @@ def macro_view(macro):
     """macro: {'DXY': df, 'US10Y': df} hourly. Returns change over 24h and the implied gold bias."""
     out, votes = {}, 0
     for name, df in (macro or {}).items():
-        if df is None or len(df) < 30:
+        if df is None or len(df) < 30 or name not in ("DXY", "US10Y"):
             continue
         c = df.Close
         ch = float(c.iloc[-1] - c.iloc[-min(len(c), 24)])
@@ -61,6 +61,37 @@ def macro_view(macro):
         votes += -1 if tr == "up" else 1                                # rising USD / yields weigh on gold
     out["gold_bias"] = "bullish" if votes > 0 else "bearish" if votes < 0 else "neutral"
     return out
+
+def smt_view(gold_h1, macro, look=24, recent=4):
+    """SMT divergence (ICT): gold takes out a recent low (high) that silver does not, or that the dollar does not
+    mirror with a new high (low). Suggests the move is a liquidity grab rather than real selling (buying)."""
+    out = {"dir": None, "detail": "no SMT divergence"}
+    if gold_h1 is None or len(gold_h1) < look:
+        return out
+    found = []
+    for name, inverse in (("SILVER", False), ("DXY", True)):
+        o = (macro or {}).get(name)
+        if o is None or len(o) < look:
+            continue
+        idx = gold_h1.index.intersection(o.index)[-look:]
+        if len(idx) < look:
+            continue
+        g, x = gold_h1.loc[idx], o.loc[idx]
+        gl = g.Low.iloc[-recent:].min() < g.Low.iloc[:-recent].min()
+        gh = g.High.iloc[-recent:].max() > g.High.iloc[:-recent].max()
+        xl = x.Low.iloc[-recent:].min() < x.Low.iloc[:-recent].min()
+        xh = x.High.iloc[-recent:].max() > x.High.iloc[:-recent].max()
+        if not inverse:
+            if gl and not xl: found.append(("up", f"gold made a lower low, silver did not"))
+            if gh and not xh: found.append(("down", f"gold made a higher high, silver did not"))
+        else:
+            if gl and not xh: found.append(("up", f"gold made a lower low, the dollar made no new high"))
+            if gh and not xl: found.append(("down", f"gold made a higher high, the dollar made no new low"))
+    dirs = {d for d, _ in found}
+    if len(dirs) == 1:
+        out = {"dir": dirs.pop(), "detail": "; ".join(t for _, t in found)}
+    return out
+
 
 def news_view(events, now_ts, block_min=30):
     """events: rows with ts, title, currency, importance, actual, forecast."""
@@ -129,7 +160,7 @@ def analyze(frames, macro=None, events=None, now_ts=None, tick=None, max_spread=
             "regime": reg, "regime_why": reg_why, "atr_pct": pct, "vol_state": vol_state, "vwap": vw,
             "zones": zones, "sweeps": sw, "pools": pools, "macro": mv, "news": nv, "poor_conditions": poor,
             "sessions": sess, "location": location(h1, px), "displacement": displacement(m15, views["M15"]["atr"]),
-            "swings_m15": labelled_swings(m15), "events_m15": events15}
+            "swings_m15": labelled_swings(m15), "events_m15": events15, "smt": smt_view(h1, macro)}
 
 def summary(a):
     v = a["views"]

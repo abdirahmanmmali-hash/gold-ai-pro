@@ -68,6 +68,8 @@ def current_analysis(symbol, now_ts):
     tick = tick if tick and now_ts - tick.get("time", 0) < 120 else None
     a = analyze(fr, macro=macro, events=load_events(now_ts), now_ts=now_ts, tick=tick,
                 max_spread=config.MAX_SPREAD, block_min=config.NEWS_BLOCK_MIN)
+    if a is not None:
+        a["cot"] = db.get_state("cot")
     return a, fr
 
 def publish_analysis(a, candidate=None):
@@ -161,7 +163,8 @@ def best_signal(symbol, now_local, min_quality):
     a, fr = current_analysis(symbol, now_ts)
     if a is None:
         return None, "not enough history yet"
-    cands_all = make_candidates(a, fr, config.ACCOUNT, config.RISK_PCT)
+    from app.inbox import account
+    cands_all = make_candidates(a, fr, account(), config.RISK_PCT)
     publish_analysis(a, max(cands_all, key=lambda c: c["quality"]) if cands_all else None)
     rs = risk_status(day, now_local)
     if rs["halted"]:
@@ -185,6 +188,11 @@ def best_signal(symbol, now_local, min_quality):
         return None, f"no setup scored {min_quality}+ ({a['regime']} market)"
     return max(cands, key=lambda c: c["quality"]), ""
 
+def _acct():
+    from app.inbox import account
+    return account()
+
+
 def fmt_alert(r, label):
     conf = r["confirmations"] if isinstance(r["confirmations"], list) else json.loads(r["confirmations"] or "[]")
     ok = [c["detail"] for c in conf if c["ok"]]
@@ -198,7 +206,7 @@ def fmt_alert(r, label):
             f"Entry zone: {r['entry_low']:.2f} - {r['entry_high']:.2f} (entry {r['entry']:.2f})\n"
             f"Stop loss: {r['sl']:.2f}\n"
             f"TP1: {r['tp1']:.2f} (1:1)\nTP2: {r['tp2']:.2f} (1:2)\nTP3: {r['tp3']:.2f} (1:3)\n"
-            f"Position size: {r['lots']} lots ({config.RISK_PCT}% of {config.ACCOUNT:,.0f})\n"
+            f"Position size: {r['lots']} lots ({config.RISK_PCT}% of {_acct():,.0f}, {config.CONTRACT_OZ:g} oz per lot)\n"
             f"Quality score: {r['quality']}/100 (grade {r['grade']}) - counts confirmations, not a win chance\n"
             f"Measured so far: {r['measured']}{prob}\n"
             f"Market: {r['trend']}\n"
@@ -221,7 +229,13 @@ def publish(s, source, now_local):
     save(rec)
     label = "scheduled check" if source.startswith("slot") else "intraday opportunity"
     notify.send(fmt_alert(rec, label),
-                subject=f"GOLD {rec['side']} {rec['entry']:.2f} | SL {rec['sl']:.2f} | quality {rec['quality']} ({rec['grade']})")
+                subject=f"GOLD {rec['side']} {rec['entry']:.2f} | SL {rec['sl']:.2f} | quality {rec['quality']} ({rec['grade']})",
+                buttons=[[("✅ I took it", f"took:{rec['id']}"), ("❌ Skipped", f"skip:{rec['id']}")]])
+    try:
+        from app import autotrade
+        autotrade.on_signal(rec)
+    except Exception as e:
+        print(f"[autotrade] {e}")
     return rec
 
 def run_slots(symbol, now_local):
@@ -430,6 +444,13 @@ def main():
                     scan_opportunity(reader.symbol, now_local); last_scan = time.time()
                 track_all(reader.symbol)
                 manage_day(reader.symbol, now_local)
+                try:
+                    from app import inbox, cot, briefing
+                    inbox.poll(); cot.refresh(); briefing.morning_brief(reader.symbol, now_local); briefing.weekly_report(now_local)
+                    from app import autotrade
+                    autotrade.sync()
+                except Exception as e:
+                    print("[extras]", e)
                 news_heads_up(int(time.time()))
                 maybe_retrain()
                 db.set_state("last_error", "")

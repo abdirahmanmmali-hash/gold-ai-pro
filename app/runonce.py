@@ -44,7 +44,7 @@ def save():
     old_day = datetime.fromtimestamp(now - 3 * 86400, timezone.utc).strftime("%Y-%m-%d")
     for r in db.q("SELECT key, value FROM app_state"):
         k = r["key"]
-        if k in SKIP_STATE or k in LEARN_KEYS or (k.split(":")[0] in ("slot", "dayend", "daywarn", "dayhalt") and k.split(":")[1][:10] < old_day):
+        if k in SKIP_STATE or k in LEARN_KEYS or (k.split(":")[0] in ("slot", "dayend", "daywarn", "dayhalt", "brief") and k.split(":")[1][:10] < old_day):
             continue                                  # transient, or old scheduled-check markers
         state[k] = json.loads(r["value"])
     out = {"signals": db.q("SELECT * FROM signals ORDER BY created_at DESC LIMIT 400"),
@@ -113,11 +113,19 @@ def main(retrain=True):
         try: print(f"[news] {news_feed.import_feed()} calendar events")
         except Exception as e: print("[news] feed unavailable:", e)
         now_local = datetime.now().astimezone()
+        from app import inbox, cot, briefing
+        print(f"[telegram] {inbox.poll()} button presses / commands handled")
+        cot.refresh()
+        briefing.morning_brief(reader.symbol, now_local)
         worker.run_slots(reader.symbol, now_local)
         worker.scan_opportunity(reader.symbol, now_local)
         worker.track_all(reader.symbol)
         worker.manage_day(reader.symbol, now_local)
         worker.news_heads_up(int(time.time()))
+        briefing.weekly_report(now_local)
+        m5 = db.candles_df(reader.symbol, "M5", 1)
+        db.set_state("health", {"run": int(time.time()), "candle": int(m5.index[-1].timestamp()) if len(m5) else None,
+                                "price": round(float(m5.Close.iloc[-1]), 2) if len(m5) else None})
         if retrain and db.get_state("retrained_on") != datetime.now(timezone.utc).strftime("%Y-%m-%d"):
             db.set_state("retrained_on", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
             try:

@@ -11,11 +11,16 @@ def configured():
     if config.NTFY_TOPIC: c.append("ntfy")
     return c
 
-def _telegram(subject, text):
-    req = urllib.request.Request(f"https://api.telegram.org/bot{config.TG_TOKEN}/sendMessage",
-        data=json.dumps({"chat_id": config.TG_CHAT, "text": text}).encode(),
-        headers={"Content-Type": "application/json"})
-    urllib.request.urlopen(req, timeout=15)
+def tg_api(method, payload):
+    req = urllib.request.Request(f"https://api.telegram.org/bot{config.TG_TOKEN}/{method}",
+        data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=20))
+
+def _telegram(subject, text, buttons=None):
+    p = {"chat_id": config.TG_CHAT, "text": text}
+    if buttons:                                   # [[("label", "callback data"), ...], ...]
+        p["reply_markup"] = {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row] for row in buttons]}
+    tg_api("sendMessage", p)
 
 def _email(subject, text):
     m = EmailMessage()
@@ -31,8 +36,8 @@ def _ntfy(subject, text):
         headers={"Title": title, "Priority": "high", "Tags": "chart_with_upwards_trend"})
     urllib.request.urlopen(req, timeout=15)
 
-def send(text, subject=None):
-    """Returns {channel: 'ok' | error text}. Never raises."""
+def send(text, subject=None, buttons=None):
+    """Returns {channel: 'ok' | error text}. Never raises. `buttons` only show on Telegram."""
     subject = subject or text.splitlines()[0][:120]
     print("[alert]", text.replace("\n", " | "))
     out = {}
@@ -40,7 +45,7 @@ def send(text, subject=None):
         if name not in configured():
             continue
         try:
-            fn(subject, text)
+            fn(subject, text, buttons) if name == "telegram" else fn(subject, text)
             out[name] = "ok"
         except Exception as e:
             out[name] = f"failed: {e}"

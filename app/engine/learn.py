@@ -54,13 +54,19 @@ def predict(model, sig):
         return None
     return round(float(1 / (1 + np.exp(-x @ w))), 3)
 
-def setup_report(live, backtest, min_n=30, floor=-0.05):
-    """Per setup: measured stats and whether it is paused."""
+def setup_report(live, backtest, min_n=30, floor=-0.05, drift_n=15, drift_gap=0.4):
+    """Per setup: measured stats and whether it is paused.
+    Paused when (a) live + backtest expectancy is negative over enough trades, or (b) the setup is losing LIVE
+    and doing clearly worse than its backtest promised (the market changed or the backtest was too kind)."""
     out = {}
-    for s in SETUPS:
+    names = list(SETUPS) + sorted({t.get("setup") for t in live if t.get("setup") and t.get("setup") not in SETUPS})
+    for s in names:
         lv = [t["r"] for t in live if t.get("setup") == s]
         bt = [t["r"] for t in backtest if t.get("setup") == s]
-        both = perf(lv + bt)
-        out[s] = {"live": perf(lv), "backtest": perf(bt),
-                  "paused": both["n"] >= min_n and (both["expectancy"] or 0) < floor}
+        both, pl, pb = perf(lv + bt), perf(lv), perf(bt)
+        neg = both["n"] >= min_n and (both["expectancy"] or 0) < floor
+        drift = (pl["n"] >= drift_n and (pl["expectancy"] or 0) < 0
+                 and pb["n"] >= drift_n and (pb["expectancy"] or 0) - (pl["expectancy"] or 0) > drift_gap)
+        out[s] = {"live": pl, "backtest": pb, "paused": neg or drift,
+                  "why": ("negative expectancy" if neg else "live results far below backtest" if drift else "")}
     return out

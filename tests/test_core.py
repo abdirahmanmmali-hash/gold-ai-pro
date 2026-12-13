@@ -104,6 +104,9 @@ def test_read_only():
     banned = ("order_send", "order_check", "positions_get", "Buy(", "Sell(", "OrderSend", "CTrade")
     for f in list(root.glob("app/**/*.py")) + list(root.glob("mql5/*.mq5")):
         txt = f.read_text()
+        if f.name == "autotrade.py":                  # the one opt-in module: must refuse non-demo accounts
+            assert "ACCOUNT_TRADE_MODE_DEMO" in txt and "config.AUTO_TRADE" in txt
+            continue
         for b in banned:
             assert b not in txt, f"{f.name} contains trading call {b}"
 
@@ -127,7 +130,7 @@ def test_end_to_end_simulated_day():
     import app.db as db, app.migrate as migrate, app.worker as worker
     migrate.main()
     sent = []
-    worker.notify.send = lambda text, subject=None: sent.append(text) or {"test": "ok"}
+    worker.notify.send = lambda text, subject=None, **kw: sent.append(text) or {"test": "ok"}
     found = None
     for seed in range(1, 12):                                    # find a synthetic day that produces a setup
         fr = synth_frames(seed, days=60)
@@ -484,9 +487,11 @@ def test_github_run_once():
             d.columns = pd.MultiIndex.from_product([d.columns, [sym]]); return d
         sys.modules["yfinance"] = types.SimpleNamespace(download=download)
         os.environ.update(TELEGRAM_BOT_TOKEN="1:x", TELEGRAM_CHAT_ID="1", MIN_QUALITY="40", NTFY_TOPIC="", GMAIL_USER="",
+                          DAY_TRADING="0", REPORT_WEEKDAY="9", BRIEF_AT="23:59",
                           SIGNAL_SLOTS=(pd.Timestamp.now() - pd.Timedelta(minutes=2)).strftime("%H:%M"))
         from app import notify, news_feed, runonce
-        sent = []; notify._telegram = lambda subject, text: sent.append(text)
+        sent = []; notify._telegram = lambda subject, text, buttons=None: sent.append(text)
+        notify.tg_api = lambda method, payload: {{"result": []}}
         news_feed.fetch = lambda: []
         work = pathlib.Path({str(work)!r})
         runonce.STATE, runonce.LEARN, runonce.DOCS = work / "state.json", work / "learning.json", work / "docs"
@@ -627,7 +632,7 @@ def test_day_trading():
     import app.migrate as migrate, app.db as db, app.worker as worker, app.notify as notify
     migrate.main()
     sent = []
-    notify.send = lambda text, subject=None: sent.append((subject, text)) or {}
+    notify.send = lambda text, subject=None, **kw: sent.append((subject, text)) or {}
     tz = timezone(timedelta(hours=4))
     noon = datetime(2026, 12, 14, 12, 0, tzinfo=tz); day = "2026-12-14"
     ins = lambda i, r, t: db.q("INSERT INTO signals (id, day, created_at, closed_at, name, side, order_type, status, r) "
@@ -659,6 +664,87 @@ def test_day_trading():
     worker.manage_day("GOLD", noon.replace(hour=23, minute=55))
     assert len([1 for s, _ in sent if s and s.startswith("GOLD day summary")]) == 1     # only once
     os.environ.pop("DAY_END")
+
+
+def test_new_features():
+    """Telegram journal buttons/commands, CFTC parsing, SMT divergence, health check, live-vs-backtest pause,
+    demo-only auto-trading guard."""
+    import tempfile, types, time as _time
+    os.environ.update(GOLD_DB_PATH=tempfile.mkdtemp() + "/n.db", DATABASE_URL="", TELEGRAM_BOT_TOKEN="1:x", TELEGRAM_CHAT_ID="42",
+                      AUTO_TRADE="1")
+    for m in [k for k in sys.modules if k == "app" or k.startswith("app.")]:
+        del sys.modules[m]
+    import app.migrate as migrate, app.db as db, app.notify as notify, app.inbox as inbox
+    migrate.main()
+    sent = []
+    notify.send = lambda text, subject=None, **kw: sent.append(text) or {}
+    db.q("INSERT INTO signals (id, day, created_at, name, side, order_type, status, entry, sl, r) "
+         "VALUES ('S1','2026-12-14',1,'x','BUY','market','won',4000,3990,1.5)")
+    updates = {"result": [
+        {"update_id": 5, "callback_query": {"id": "c", "data": "took:S1", "message": {"chat": {"id": 42}}}},
+        {"update_id": 6, "message": {"chat": {"id": 42}, "text": "4001 0.3"}},
+        {"update_id": 7, "message": {"chat": {"id": 999}, "text": "/pause"}},          # stranger: ignored
+        {"update_id": 8, "message": {"chat": {"id": 42}, "text": "/balance 25,000"}}]}
+    calls = []
+    notify.tg_api = lambda method, payload: calls.append(method) or (updates if method == "getUpdates" else {})
+    assert inbox.poll() == 3
+    row = db.q("SELECT taken, my_entry, my_lots FROM signals WHERE id='S1'")[0]
+    assert row == {"taken": "yes", "my_entry": 4001.0, "my_lots": 0.3}
+    assert not db.get_state("kill_switch") and inbox.account() == 25000 and db.get_state("tg_offset") == 8
+    j = inbox.journal_stats()
+    assert j["taken"] == 1 and j["total_r"] == 1.4                           # filled $1 worse = -0.1R
+    # CFTC
+    from app.cot import parse
+    rows = [{"report_date_as_yyyy_mm_dd": f"2026-{1 + i // 4:02d}-{1 + 7 * (i % 4):02d}T00:00:00.000",
+             "m_money_positions_long_all": str(200000 + 1000 * i), "m_money_positions_short_all": "50000",
+             "open_interest_all": "500000"} for i in range(40)]
+    c = parse(rows)
+    assert c["net"] == 189000 and c["change"] == 1000 and c["pctile"] == 100.0
+    from app.engine.setups import _positioning
+    assert _positioning(c, 1)[0] is False and _positioning(c, -1)[0] is True
+    # SMT: gold makes a lower low, silver does not
+    from app.engine.analysis import smt_view
+    idx = pd.date_range("2026-12-01", periods=24, freq="1h", tz="UTC")
+    g = pd.DataFrame({"High": 4010.0, "Low": 4000.0, "Close": 4005.0}, index=idx); g.iloc[-2, 1] = 3990
+    sv = pd.DataFrame({"High": 51.0, "Low": 50.0, "Close": 50.5}, index=idx)
+    assert smt_view(g, {"SILVER": sv})["dir"] == "up"
+    # health
+    from app.health import problems, gold_is_open
+    from datetime import datetime as _dt
+    now = _time.time()
+    fail = [{"status": "completed", "conclusion": "failure", "updated_at": "2026-12-14T10:00:00Z"}] * 3
+    assert any("failed" in p for p in problems(fail, {}, now, market_open=True))
+    ok = [{"status": "completed", "conclusion": "success",
+           "updated_at": _dt.fromtimestamp(now - 300, timezone.utc).isoformat().replace("+00:00", "Z")}]
+    assert problems(ok, {"health": {"candle": now - 600}}, now) == []
+    assert "minutes old" in problems(ok, {"health": {"candle": now - 3600}}, now)[0]
+    assert not gold_is_open(_dt(2026, 12, 12, 12, tzinfo=timezone.utc)) and gold_is_open(_dt(2026, 12, 14, 12, tzinfo=timezone.utc))
+    # live results far below the backtest -> paused
+    from app.engine.learn import setup_report
+    live = [{"setup": "SMC pullback", "r": -1.0}] * 10 + [{"setup": "SMC pullback", "r": 1.0}] * 6
+    bt = [{"setup": "SMC pullback", "r": 1.0}] * 12 + [{"setup": "SMC pullback", "r": -1.0}] * 8
+    rep = setup_report(live, bt)
+    assert rep["SMC pullback"]["paused"] and "below backtest" in rep["SMC pullback"]["why"]
+    # auto-trading: refuses a real-money account, places 3 orders on demo
+    import app.autotrade as at
+    db.set_state("data_source", "mt5")
+    orders = []
+    fake = types.SimpleNamespace(ACCOUNT_TRADE_MODE_DEMO=0, ACCOUNT_TRADE_MODE_REAL=2, ORDER_FILLING_IOC=1, ORDER_FILLING_RETURN=2,
+                                 TRADE_ACTION_DEAL=1, TRADE_ACTION_PENDING=5, ORDER_TYPE_BUY=0, ORDER_TYPE_SELL=1,
+                                 ORDER_TYPE_BUY_LIMIT=2, ORDER_TYPE_SELL_LIMIT=3, ORDER_TIME_SPECIFIED=2,
+                                 symbol_info=lambda s: types.SimpleNamespace(volume_step=0.01, volume_min=0.01, digits=2),
+                                 symbol_info_tick=lambda s: types.SimpleNamespace(ask=4000.5, bid=4000.0),
+                                 order_send=lambda r: orders.append(r) or types.SimpleNamespace(retcode=10009))
+    sys.modules["MetaTrader5"] = fake
+    rec = {"id": "S9", "side": "BUY", "lots": 0.9, "sl": 3990, "tp1": 4010, "tp2": 4020, "tp3": 4030, "entry": 4000,
+           "order_type": "market", "expires_at": 0}
+    fake.account_info = lambda: types.SimpleNamespace(trade_mode=2)
+    assert at.on_signal(rec) == [] and not orders and any("refused" in x for x in sent)
+    fake.account_info = lambda: types.SimpleNamespace(trade_mode=0)
+    assert at.on_signal(rec) == [10009] * 3 and [o["volume"] for o in orders] == [0.3] * 3 and orders[2]["tp"] == 4030
+    del sys.modules["MetaTrader5"]
+    for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "AUTO_TRADE"):
+        os.environ.pop(k)
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
