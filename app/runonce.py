@@ -8,15 +8,14 @@ from datetime import datetime, timezone
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / "state" / "state.json"          # signals and small state: changes only when something happens
 LEARN = ROOT / "state" / "learning.json"       # daily backtest, measured stats, model: changes once a day
-LEARN_KEYS = {"backtest_trades", "engine_backtest", "model"}
 DOCS = ROOT / "docs"
-SKIP_STATE = {"analysis", "live_tick", "worker_heartbeat", "sessions", "last_error", "spot_basis"}
 os.environ.setdefault("GOLD_DB_PATH", str(pathlib.Path(tempfile.mkdtemp()) / "gold.db"))
 os.environ.setdefault("DATABASE_URL", "")
 os.environ.setdefault("DATA_SOURCE", "yahoo")
 
 from app import config, db, migrate, api, news_feed            # noqa: E402  (env must be set first)
-from app import worker                                          # noqa: E402
+from app import worker, statefile, sync                         # noqa: E402
+from app.statefile import SKIP_STATE, LEARN_KEYS                # noqa: E402
 from app.collector import collect_once, collect_macro           # noqa: E402
 
 def restore():
@@ -25,34 +24,11 @@ def restore():
             db.set_state(k, v)
     if not STATE.exists():
         return 0
-    s = json.loads(STATE.read_text() or "{}")
-    for row in s.get("signals", []):
-        cols = list(row)
-        db.q(f"INSERT INTO signals ({','.join(cols)}) VALUES ({','.join(['%s'] * len(cols))}) ON CONFLICT (id) DO NOTHING",
-             [row[c] for c in cols])
-    for k, v in s.get("state", {}).items():
-        db.set_state(k, v)
-    for e in s.get("calendar", []):
-        cols = list(e)
-        db.q(f"INSERT INTO calendar_events ({','.join(cols)}) VALUES ({','.join(['%s'] * len(cols))}) ON CONFLICT (value_id) DO NOTHING",
-             [e[c] for c in cols])
-    return len(s.get("signals", []))
+    return statefile.load(json.loads(STATE.read_text() or "{}"))
 
 def save():
-    now = int(time.time())
-    state = {}
-    old_day = datetime.fromtimestamp(now - 3 * 86400, timezone.utc).strftime("%Y-%m-%d")
-    for r in db.q("SELECT key, value FROM app_state"):
-        k = r["key"]
-        if k in SKIP_STATE or k in LEARN_KEYS or (k.split(":")[0] in ("slot", "dayend", "daywarn", "dayhalt", "brief") and k.split(":")[1][:10] < old_day):
-            continue                                  # transient, or old scheduled-check markers
-        state[k] = json.loads(r["value"])
-    out = {"signals": db.q("SELECT * FROM signals ORDER BY created_at DESC LIMIT 400"),
-           "state": state,
-           "calendar": [{k: v for k, v in e.items() if k != "imported_at"}            # stable between runs
-                        for e in db.q("SELECT * FROM calendar_events WHERE ts >= %s ORDER BY value_id", (now - 2 * 86400,))]}
     STATE.parent.mkdir(exist_ok=True)
-    STATE.write_text(json.dumps(out, default=float, indent=0, sort_keys=True))
+    STATE.write_text(json.dumps(statefile.dump(), default=float, indent=0, sort_keys=True))
 
 def save_learning():
     learn = {k: db.get_state(k) for k in LEARN_KEYS if db.get_state(k) is not None}
@@ -110,6 +86,13 @@ def main(retrain=True):
             print(f"[spot] futures-to-spot shift {reader.basis():+.2f}")
         collect_once(reader)
         collect_macro()
+        if sync.pc_alive({"pc_engine": db.get_state("pc_engine")}):
+            print("[run] the PC engine is running: standby, dashboard refresh only (no alerts)")
+            a, _ = worker.current_analysis(reader.symbol, int(time.time()))
+            if a: worker.publish_analysis(a, None)
+            export()
+            print(f"[run] done in {time.time() - t0:.0f}s")
+            return
         try: print(f"[news] {news_feed.import_feed()} calendar events")
         except Exception as e: print("[news] feed unavailable:", e)
         now_local = datetime.now().astimezone()

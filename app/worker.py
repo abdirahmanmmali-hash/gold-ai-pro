@@ -194,28 +194,8 @@ def _acct():
 
 
 def fmt_alert(r, label):
-    conf = r["confirmations"] if isinstance(r["confirmations"], list) else json.loads(r["confirmations"] or "[]")
-    ok = [c["detail"] for c in conf if c["ok"]]
-    no = [c["detail"] for c in conf if not c["ok"]]
-    how = {"market": "enter now", "limit": "limit order"}.get(r["order_type"], r["order_type"])
-    exp = datetime.fromtimestamp(r["expires_at"], timezone.utc).astimezone().strftime("%a %H:%M")
-    prob = (f"\nModel estimate of a winning trade: {r['model_prob'] * 100:.0f}% (experimental)"
-            if r.get("model_prob") is not None else "")
-    return (f"{'🟢' if r['side'] == 'BUY' else '🔴'} {r['side']} XAUUSD ({how})\n"
-            f"Setup: {r['setup']} | Timeframe: {r['timeframe']}\n"
-            f"Entry zone: {r['entry_low']:.2f} - {r['entry_high']:.2f} (entry {r['entry']:.2f})\n"
-            f"Stop loss: {r['sl']:.2f}\n"
-            f"TP1: {r['tp1']:.2f} (1:1)\nTP2: {r['tp2']:.2f} (1:2)\nTP3: {r['tp3']:.2f} (1:3)\n"
-            f"Position size: {r['lots']} lots ({config.RISK_PCT}% of {_acct():,.0f}, {config.CONTRACT_OZ:g} oz per lot)\n"
-            f"Quality score: {r['quality']}/100 (grade {r['grade']}) - counts confirmations, not a win chance\n"
-            f"Measured so far: {r['measured']}{prob}\n"
-            f"Market: {r['trend']}\n"
-            f"Reason: {r['why']}\n"
-            f"Confirmed: {'; '.join(ok)}\n"
-            f"Against: {'; '.join(no) or 'none'}\n"
-            f"Expires: {exp} | {r['invalidation']}\n"
-            f"Plan: close 1/3 at each TP, move stop to entry after TP1."
-            + (f" Day trade: close anything left by {config.DAY_END}." if config.DAY_TRADING else "") + f" ({label})")
+    from app.messages import signal_text
+    return signal_text(r, label)
 
 def publish(s, source, now_local):
     day, now_ts = now_local.strftime("%Y-%m-%d"), int(now_local.timestamp())
@@ -352,12 +332,14 @@ def manage_day(symbol, now_local):
         thaw(s)
         if s["status"] == "pending":
             s["status"], s["closed_at"] = "expired", now_t
-            notify.send(f"GOLD {s['name']}: end of day, order never filled and is cancelled.", subject="GOLD order cancelled")
+            notify.send(f"🌙 GOLD {s['side']} ({s['id']}): end of the trading day and the order never filled. "
+                        "ACTION: delete the pending order at your broker.", subject="GOLD: delete the pending order")
         elif px:
             exit_px = px["bid"] if s["side"] == "BUY" else px["ask"]
             s["r"] = _result(s, int(s.get("tp_hit") or 0), exit_px, config.COST)
             s["status"], s["closed_at"] = "timeout", now_t
-            notify.send(f"GOLD {s['side']} {s['name']}: closed at end of day at {exit_px:.2f}: {s['r']:+}R.",
+            notify.send(f"🌙 GOLD {s['side']} ({s['id']}): the trading day is over. ACTION: close what is left of this trade "
+                        f"now at the market price (about {exit_px:.2f}). Result {s['r']:+}R.",
                         subject=f"GOLD closed at end of day: {s['r']:+}R")
         s["notified"] = f"{s['status']}:{s.get('tp_hit') or 0}"
         save(freeze(s))
@@ -381,19 +363,15 @@ def track_all(symbol):
         track(s, bars, config.PENDING_HRS, config.MAX_HOLD_HRS, config.COST)
         key = f"{s['status']}:{s['tp_hit']}"
         if key != s.get("notified"):
+            from app.messages import update_text
+            if s["status"] in ("open", "won", "stopped", "timeout", "lost") and before == 0 and \
+                    not str(s.get("notified", "")).startswith("open") and s.get("order_type") != "market":
+                notify.send(*reversed(update_text(s, "filled")))         # a limit order filled
             for k in range(before + 1, s["tp_hit"] + 1):
-                if s["status"] in ("open", "won", "stopped", "timeout"):
-                    extra = " Move stop to entry." if k == 1 and s["status"] == "open" else ""
-                    notify.send(f"GOLD {s['side']} {s['name']}: TP{k} hit at {s['tp' + str(k)]:.2f}.{extra}",
-                                subject=f"GOLD TP{k} hit")
-            msg = {"open": f"{s['side']} filled at {s['entry']}" if before == 0 and s["tp_hit"] == 0 else None,
-                   "won": f"All targets hit: {s['r']:+}R", "lost": f"Stop hit: {s['r']:+}R",
-                   "stopped": f"Stopped at entry after TP{s['tp_hit']}: {s['r']:+}R",
-                   "timeout": f"Closed on time limit: {s['r']:+}R",
-                   "expired": "Entry never triggered; order cancelled",
-                   "invalidated": "Setup invalidated before entry; order cancelled"}.get(s["status"])
-            if msg and not (s["status"] == "open" and str(s.get("notified", "")).startswith("open")):
-                notify.send(f"GOLD {s['name']}: {msg}", subject=f"GOLD update: {msg}")
+                if k < 3 or s["status"] != "won":
+                    notify.send(*reversed(update_text(s, "tp", k)))
+            if s["status"] in ("won", "lost", "stopped", "timeout", "expired", "invalidated"):
+                notify.send(*reversed(update_text(s, s["status"])))
             s["notified"] = key
         save(freeze(s))
 
@@ -416,6 +394,10 @@ def maybe_retrain():
 # ---------- main loop ----------
 def main():
     reader, last_cal, last_scan, last_full, last_feed, last_macro = None, 0.0, 0.0, 0.0, 0.0, 0.0
+    last_fast, last_sync = 0.0, 0.0
+    from app import live_candles, sync
+    if sync.enabled():
+        sync.pull()                                   # continue from what the GitHub backup did while the PC was off
     print("[worker] started. Notification channels:", notify.configured() or "none (set them in .env)")
     while True:
         try:
@@ -426,7 +408,16 @@ def main():
             tk = reader.tick()
             if tk:
                 db.set_state("live_tick", tk)
-            if time.time() - last_full >= (reader.poll or config.LOOP_SECONDS):
+                if reader.kind == "yahoo":
+                    live_candles.update(reader.symbol, tk)    # real-time candles from the live spot price
+            if time.time() - last_fast >= config.FAST_SECONDS and last_full:
+                last_fast = time.time()                       # stops/targets and end-of-day on live prices
+                track_all(reader.symbol)
+                manage_day(reader.symbol, datetime.now().astimezone())
+            if sync.enabled() and time.time() - last_sync >= 300:
+                last_sync = time.time(); sync.push()
+            poll = 30 if (reader.kind == "yahoo" and live_candles.active()) else (reader.poll or config.LOOP_SECONDS)
+            if time.time() - last_full >= poll:
                 collect_once(reader); last_full = time.time()
                 if reader.kind == "mt5" and time.time() - last_cal > 300:
                     n = import_calendar(config.CALENDAR_CSV, reader.offset_hours)

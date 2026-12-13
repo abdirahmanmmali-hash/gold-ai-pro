@@ -41,7 +41,10 @@ MIN_GAP_MIN = _int("MIN_GAP_MINUTES", 90)
 SLOT_MIN_CONF = _int("SLOT_MIN_CONFIDENCE", 2)
 OPP_MIN_CONF = _int("OPPORTUNITY_MIN_CONFIDENCE", 4)
 SLOT_WAIT_MIN = 120          # a slot check is dropped if news/market closure delays it this long
-SCAN_SECONDS = 300           # how often the mid-day opportunity scan runs
+SCAN_SECONDS = _int("SCAN_SECONDS", 60)  # how often the opportunity scan runs (PC / server engine)
+FAST_SECONDS = 10           # trade tracking and end-of-day checks on live prices
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()   # PC engine: lets it share state with the GitHub backup
+GITHUB_REPO = (os.getenv("GITHUB_REPO") or "").strip()   # e.g. abdirahmanmmali-hash/gold-ai-pro
 NEWS_BLOCK_MIN = _int("NEWS_BLOCK_MINUTES", 30)
 
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()

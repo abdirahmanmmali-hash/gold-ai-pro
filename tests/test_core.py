@@ -162,8 +162,8 @@ def test_end_to_end_simulated_day():
                   "timeframe", "trend", "why", "expires_at", "invalidation", "confirmations", "lots"):
             assert r.get(k) not in (None, ""), f"missing {k}"
         msg = sent[0]
-        for part in ("XAUUSD", "Entry zone", "Stop loss", "TP1", "TP2", "TP3", "Quality score", "not a win chance",
-                     "Timeframe", "Market:", "Reason:", "Expires", "Before entry"):
+        for part in ("XAUUSD", "ENTER NOW" if r["order_type"] == "market" else "LIMIT order", "STOP LOSS", "TP1", "TP2", "TP3",
+                     "close 1/3", "move the stop", "SIZE", "Quality", "not a win chance", "Market:", "WHY", "DON'T ENTER"):
             assert part in msg, f"alert lacks {part}"
         assert db.get_state("analysis")["timeframes"]
         for _ in range(5):
@@ -745,6 +745,36 @@ def test_new_features():
     del sys.modules["MetaTrader5"]
     for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "AUTO_TRADE"):
         os.environ.pop(k)
+
+
+def test_fast_engine():
+    """Live candles from price updates, delayed history merged without wiping them, PC/GitHub hand-over."""
+    import tempfile, time as _time
+    os.environ.update(GOLD_DB_PATH=tempfile.mkdtemp() + "/f.db", DATABASE_URL="")
+    for m in [k for k in sys.modules if k == "app" or k.startswith("app.")]:
+        del sys.modules[m]
+    import app.migrate as migrate, app.db as db, app.live_candles as lc, app.statefile as sf, app.sync as sync
+    migrate.main()
+    now = int(_time.time()); t0 = now - now % 60
+    for i, px in enumerate((4000.0, 4003.0, 3998.5, 4001.0)):
+        assert lc.update("XAUUSD", {"bid": px, "ask": px + 0.5, "time": t0 + 5 + i})
+    m1 = db.candles_df("XAUUSD", "M1", 1).iloc[-1]
+    assert (m1.Open, m1.High, m1.Low, m1.Close) == (4000.0, 4003.0, 3998.5, 4001.0) and lc.active()
+    assert not lc.update("XAUUSD", {"bid": 1.0, "time": now - 3600})          # stale quote ignored
+    m5s = t0 - t0 % 300
+    lc.merge_history("XAUUSD", "M5", [(m5s, 3999.0, 4002.0, 3995.0, 3996.0, 10),          # delayed source, same candle
+                                       (m5s - 3600, 3990.0, 3991.0, 3989.0, 3990.5, 5)], now=now)
+    m5 = db.candles_df("XAUUSD", "M5", 5)
+    last = m5.iloc[-1]
+    assert (last.Open, last.High, last.Low, last.Close) == (3999.0, 4003.0, 3995.0, 4001.0)   # live close kept
+    assert m5.Close.iloc[0] == 3990.5
+    db.q("INSERT INTO signals (id, day, created_at, name, side, order_type, status) VALUES ('A','d',1,'x','BUY','market','open')")
+    doc = sf.dump()
+    db.q("UPDATE signals SET status='won' WHERE id='A'")
+    sf.load(doc); assert db.q("SELECT status FROM signals")[0]["status"] == "won"           # backup never overwrites
+    sf.load(doc, overwrite=True); assert db.q("SELECT status FROM signals")[0]["status"] == "open"
+    assert sync.pc_alive({"pc_engine": {"heartbeat": now - 60}}) and not sync.pc_alive({"pc_engine": {"heartbeat": now - 3600}})
+    assert not sync.enabled()
 
 if __name__ == "__main__":
     for name, fn in list(globals().items()):

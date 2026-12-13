@@ -1,5 +1,7 @@
 # Gold AI Pro: AI gold signals platform (XAUUSD)
 
+**Fast engine:** see PC-FAST-ENGINE.md to run real-time on your Windows PC with GitHub as the backup.
+
 **Three ways to run it:**
 1. **GitHub (free, no server, no card):** see **GITHUB-SETUP.md**. Every 15 minutes, Telegram alerts, dashboard web page.
 2. **Your own cloud server (every 5 minutes, login, kill switch button):** see **DEPLOY-CLOUD.md**.

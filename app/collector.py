@@ -14,7 +14,12 @@ def collect_once(reader):
         _last[tf] = time.time()
         have = db.candle_count(reader.symbol, tf)
         n = config.BACKFILL[tf] if have < 300 else 300
-        db.upsert_candles(reader.symbol, tf, reader.rates(tf, n))
+        rows = reader.rates(tf, n)
+        if reader.kind == "yahoo":
+            from app import live_candles
+            live_candles.merge_history(reader.symbol, tf, rows)      # keep the real-time candles intact
+        else:
+            db.upsert_candles(reader.symbol, tf, rows)
         if have < 300:
             print(f"[collect] backfilled {tf}")
 
