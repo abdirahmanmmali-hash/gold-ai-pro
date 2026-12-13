@@ -348,17 +348,6 @@
 "forecast": null,
 "importance": 1,
 "previous": null,
-"title": "FOMC Member Barkin Speaks",
-"ts": 1797000000,
-"value_id": -3436212206
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": null,
 "title": "FOMC Member Williams Speaks",
 "ts": 1797358500,
 "value_id": -3420986852
@@ -835,17 +824,6 @@
 "title": "ECB Press Conference",
 "ts": 1797515100,
 "value_id": -2372862691
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "FOMC Member Goolsbee Speaks",
-"ts": 1797000000,
-"value_id": -2311804231
 },
 {
 "actual": null,
