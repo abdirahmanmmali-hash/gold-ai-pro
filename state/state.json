@@ -794,17 +794,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "FOMC Member Cook Speaks",
-"ts": 1797016500,
-"value_id": -2383883003
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -868,17 +857,6 @@
 "title": "Natural Gas Storage",
 "ts": 1797521400,
 "value_id": -2234422713
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 2,
-"previous": null,
-"title": "FOMC Member Waller Speaks",
-"ts": 1797015600,
-"value_id": -2125785224
 },
 {
 "actual": null,
@@ -1703,7 +1681,7 @@
 "health": {
 "candle": 1797026100,
 "price": 3743.7,
-"run": 1797185704
+"run": 1797190191
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1713,6 +1691,7 @@
 "slot:2026-12-12:21:00": "missed",
 "slot:2026-12-13:08:00": "missed",
 "slot:2026-12-13:14:00": "missed",
+"slot:2026-12-13:21:00": "missed",
 "tg_offset": 697651445
 }
 }
