@@ -776,6 +776,38 @@ def test_fast_engine():
     assert sync.pc_alive({"pc_engine": {"heartbeat": now - 60}}) and not sync.pc_alive({"pc_engine": {"heartbeat": now - 3600}})
     assert not sync.enabled()
 
+
+def test_red_alert_after_daily_cap():
+    import tempfile
+    from datetime import datetime, timezone, timedelta
+    os.environ.update(GOLD_DB_PATH=tempfile.mkdtemp() + "/ra.db", DATABASE_URL="")
+    for m in [k for k in sys.modules if k == "app" or k.startswith("app.")]:
+        del sys.modules[m]
+    import app.migrate as migrate, app.db as db, app.worker as worker
+    migrate.main()
+    sent = []
+    worker.notify.send = lambda text, subject=None, **kw: sent.append((subject, text)) or {}
+    now = datetime(2026, 12, 14, 15, 0, tzinfo=timezone(timedelta(hours=4))); day = "2026-12-14"
+    for i in range(5):
+        db.q("INSERT INTO signals (id, day, created_at, name, side, order_type, status, source) "
+             "VALUES (%s,%s,%s,'x','BUY','market','won','slot')", (f"{day}-{i}", day, int(now.timestamp()) - 20000 + i))
+    worker.market_open = lambda sym, ts: True
+    sig = dict(name="x", setup="SMC pullback", side="BUY", order_type="market", timeframe="M15", entry=4000.0, entry_low=3999.0,
+               entry_high=4001.0, sl=3990.0, tp=4030.0, tp1=4010.0, tp2=4020.0, tp3=4030.0, rr=3.0, lots=0.1, confidence=5,
+               quality=88, grade="A", confirmations=[], regime="trend", why="test", trend="up", invalidation="none",
+               invalid_level=None, expires_h=2, measured="-", model_prob=None)
+    worker.best_signal = lambda sym, nl, q: (dict(sig, quality=88, grade="A") if q >= 85 else None, "")
+    worker.current_analysis = lambda sym, ts: (None, None)
+    worker.scan_opportunity("XAUUSD", now)
+    assert len(sent) == 1 and sent[0][0].startswith("🚨🚨🚨 RED ALERT") and "EXCEPTIONAL SETUP" in sent[0][1]
+    worker.scan_opportunity("XAUUSD", now + timedelta(hours=3))
+    worker.scan_opportunity("XAUUSD", now + timedelta(hours=6))
+    assert len(sent) == 2                                                 # at most 2 red alerts a day
+    worker.best_signal = lambda sym, nl, q: (dict(sig, quality=80, grade="B"), "")
+    db.q("DELETE FROM signals WHERE source='red alert'")
+    worker.scan_opportunity("XAUUSD", now + timedelta(hours=1))
+    assert len(sent) == 2                                                 # grade B is not enough after the cap
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

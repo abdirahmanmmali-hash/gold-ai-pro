@@ -42,7 +42,11 @@ def signal_text(r, label):
         entry = (f"1️⃣ ENTRY: place a {verb} LIMIT order at {r['entry']:.2f}\n"
                  f"   (price must come {'down' if buy else 'up'} to it; you are not in the trade until it fills).\n"
                  f"   Cancel the order if it hasn't filled by {_local(r['expires_at'])}.")
-    lines = [
+    red = label == "red alert"
+    lines = ([f"🚨🚨🚨 RED ALERT 🚨🚨🚨",
+              f"EXCEPTIONAL SETUP (quality {r['quality']}/100, grade {r['grade']}). Today's {config.MAX_PER_DAY} normal signals "
+              f"are used up, but this one is strong enough to send. Same rules: stop loss always, risk {config.RISK_PCT:g}%.", ""]
+             if red else []) + [
         f"{'🟢' if buy else '🔴'} {verb} GOLD (XAUUSD): {r['setup']} on {r['timeframe']}",
         "",
         entry,

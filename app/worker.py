@@ -207,9 +207,11 @@ def publish(s, source, now_local):
         rec["expires_at"] = min(rec["expires_at"], int(day_end(now_local).timestamp()))
     rec["notified"] = f"{rec['status']}:0"
     save(rec)
-    label = "scheduled check" if source.startswith("slot") else "intraday opportunity"
+    label = ("scheduled check" if source.startswith("slot") else "red alert" if source == "red alert"
+             else "intraday opportunity")
     notify.send(fmt_alert(rec, label),
-                subject=f"GOLD {rec['side']} {rec['entry']:.2f} | SL {rec['sl']:.2f} | quality {rec['quality']} ({rec['grade']})",
+                subject=("🚨🚨🚨 RED ALERT " if source == "red alert" else "")
+                + f"GOLD {rec['side']} {rec['entry']:.2f} | SL {rec['sl']:.2f} | quality {rec['quality']} ({rec['grade']})",
                 buttons=[[("✅ I took it", f"took:{rec['id']}"), ("❌ Skipped", f"skip:{rec['id']}")]])
     try:
         from app import autotrade
@@ -248,13 +250,21 @@ def scan_opportunity(symbol, now_local):
     day, now_ts = now_local.strftime("%Y-%m-%d"), int(now_local.timestamp())
     if not market_open(symbol, now_ts):
         return
-    if today_count(day) >= config.MAX_PER_DAY:
-        a, _ = current_analysis(symbol, now_ts)                      # keep the dashboard analysis fresh
-        if a: publish_analysis(a, None)
-        return
     last = db.q("SELECT max(created_at) AS t FROM signals WHERE side!='NONE'")[0]["t"]
+    too_soon = bool(last and now_ts - last < config.MIN_GAP_MIN * 60)
+    if today_count(day) >= config.MAX_PER_DAY:
+        # daily cap reached: only an exceptional setup gets through, as a red alert (all risk rules still apply)
+        extra = db.q("SELECT count(*) AS n FROM signals WHERE day=%s AND source='red alert'", (day,))[0]["n"]
+        if extra >= config.RED_ALERT_MAX or too_soon:
+            a, _ = current_analysis(symbol, now_ts)                  # keep the dashboard analysis fresh
+            if a: publish_analysis(a, None)
+            return
+        sig, _ = best_signal(symbol, now_local, config.RED_ALERT_Q)
+        if sig and sig["grade"] == "A":
+            publish(sig, "red alert", now_local)
+        return
     sig, _ = best_signal(symbol, now_local, config.MIN_QUALITY + 15)
-    if sig and not (last and now_ts - last < config.MIN_GAP_MIN * 60):
+    if sig and not too_soon:
         publish(sig, "opportunity", now_local)
 
 def news_heads_up(now_ts):

@@ -69,6 +69,8 @@ MAX_SPREAD = _flt("MAX_SPREAD", 0.80)             # USD; no new signals when the
 MIN_QUALITY = _int("MIN_QUALITY", 60)
 DAILY_LOSS_R = _flt("DAILY_LOSS_LIMIT_R", 2.0)          # stop issuing signals for the day after losing this many R
 # Day trading: every trade is closed by DAY_END (local time), nothing is held overnight.
+RED_ALERT_Q = _int("RED_ALERT_QUALITY", 85)               # after the daily cap, only setups this strong get through
+RED_ALERT_MAX = _int("RED_ALERT_MAX", 2)                 # ... and at most this many extra per day
 DAY_TRADING = (os.getenv("DAY_TRADING") or "1").strip() not in ("0", "false", "no")
 DAY_END = (os.getenv("DAY_END") or "23:45").strip()       # local time: close everything, send the day summary
 NO_NEW_MIN = _int("NO_NEW_BEFORE_END_MIN", 90)           # no new signals this close to DAY_END
