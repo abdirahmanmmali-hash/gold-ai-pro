@@ -112,17 +112,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "Mid-Year Economic and Fiscal Outlook",
-"ts": 1796938200,
-"value_id": -1833667244
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -0.2,
@@ -189,17 +178,6 @@
 },
 {
 "actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 1,
-"previous": 54.9,
-"title": "BusinessNZ Manufacturing Index",
-"ts": 1796938200,
-"value_id": -211536122
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": -0.1,
@@ -215,7 +193,7 @@
 "broker_offset": 0.0,
 "data_source": "yahoo",
 "kill_switch": false,
-"retrained_on": "2026-12-12",
+"retrained_on": "2026-12-13",
 "slot:2026-12-12:08:00": "missed",
 "slot:2026-12-12:14:00": "missed",
 "slot:2026-12-12:21:00": "missed"
