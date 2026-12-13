@@ -565,7 +565,7 @@ def test_strategy_lab():
                 part = {(i, d, round(st, 6)) for i, d, st in fn(F(df.iloc[:cut + 1], tf))}
                 assert {x for x in full if x[0] <= cut} == part, f"look-ahead in {name} {tf}"
     lab = run({k: fr[k] for k in ("M5", "M15", "H1", "H4")})
-    assert lab["tests"] > 60 and not any("error" in r for r in lab["results"])
+    assert lab["tests"] > 60 and lab["combos"] > 3000 and not any("error" in r for r in lab["results"])
     assert not lab["approved"], lab["approved"]                       # random walk: nothing should pass
     r = lab["results"][0]
     assert {"all", "out_of_sample", "verdict", "curve", "rr"} <= set(r)
@@ -575,7 +575,9 @@ def test_strategy_lab():
     cut = df.iloc[:sig[0] + 1]
     now = int(cut.index[-1].timestamp()) + 900
     hit = live.fired("Turtle soup", "M15", cut, now)
-    assert hit and hit[0] == sig[1] and abs(hit[1] - sig[2]) < 1e-6
+    fl = 0.5 * F(cut, "M15").atr()[-1]                               # live applies the same 0.5 ATR stop floor
+    want = sig[2] if (cut.Close.iloc[-1] - sig[2]) * sig[1] >= fl else cut.Close.iloc[-1] - sig[1] * fl
+    assert hit and hit[0] == sig[1] and abs(hit[1] - want) < 1e-6
     p = tempfile.mktemp(suffix=".json")
     with open(p, "w") as fh:
         json.dump({"approved": [{"strategy": "Turtle soup", "tf": "M15", "rr": 2.0}]}, fh)

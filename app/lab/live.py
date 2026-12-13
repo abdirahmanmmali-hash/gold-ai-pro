@@ -24,18 +24,33 @@ def closed(df, tf, now_ts):
     return df[keep]
 
 
-def fired(name, tf, df, now_ts):
-    """(direction, stop, bar_time) if strategy `name` signalled on the last closed `tf` candle, else None."""
+def fired(name, tf, df, now_ts, scenario=None):
+    """(direction, stop, bar_time) if strategy `name` signalled on the last closed `tf` candle (after the
+    approved scenario's filter and stop floor), else None."""
+    from app.lab.harness import apply_filter
     fn = LIBRARY[name][0]
+    sc = scenario or {}
     df = closed(df, tf, now_ts)
     if len(df) < 210:
         return None
     f = F(df, tf)
-    sigs = [s for s in fn(f) if s[0] == f.n - 1]
+    sigs = [s for s in apply_filter(f, fn(f), sc.get("filter", "none")) if s[0] == f.n - 1]
     if not sigs:
         return None
     i, d, stop = sigs[-1]
+    floor = sc.get("floor", 0.5) * f.atr()[i]
+    if (f.c[i] - stop) * d < floor:
+        stop = f.c[i] - d * floor
     return d, float(stop), int(df.index[-1].timestamp())
+
+
+def _sc(sc):
+    bits = [f"1:{sc.get('rr')} target"]
+    if sc.get("filter") not in (None, "none"):
+        bits.append({"trend": "with-trend only", "session": "London/New York only", "volatility": "active markets only"}[sc["filter"]])
+    if sc.get("exit") == "breakeven":
+        bits.append("stop to breakeven at +1R")
+    return ", ".join(bits)
 
 
 def lab_candidates(a, frames, make, account, risk_pct, path=LAB_FILE):
@@ -45,7 +60,7 @@ def lab_candidates(a, frames, make, account, risk_pct, path=LAB_FILE):
         if tf not in frames or frames[tf] is None or len(frames[tf]) < 210:
             continue
         try:
-            hit = fired(name, tf, frames[tf], a["now"])
+            hit = fired(name, tf, frames[tf], a["now"], ap.get("scenario"))
         except Exception as e:
             print(f"[lab] {name} {tf} failed live: {e}")
             continue
@@ -58,6 +73,7 @@ def lab_candidates(a, frames, make, account, risk_pct, path=LAB_FILE):
             continue
         desc = LIBRARY[name][3]
         out.append(make(a, frames, f"Lab: {name}", side, tf, px, px, stop, "market",
-                        f"Strategy Lab approved: {name} on {tf} ({desc}). Passed the out-of-sample test on real gold data.",
+                        f"Strategy Lab approved: {name} on {tf} ({desc}). Passed the out-of-sample test on real gold data"
+                        + (f" with {_sc(ap.get('scenario'))}." if ap.get("scenario") else "."),
                         account, risk_pct))
     return out

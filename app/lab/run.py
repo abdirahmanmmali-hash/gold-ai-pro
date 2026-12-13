@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from app.lab.features import F
-from app.lab.harness import evaluate, RRS
+from app.lab.harness import evaluate
 from app.lab.strategies import LIBRARY
 
 OUT = os.path.join("state", "lab.json")
@@ -99,7 +99,7 @@ def run(frames, only=None):
             if tf not in feats:
                 continue
             r = evaluate(feats[tf], name, fn)
-            combos += len(RRS)
+            combos += r.get("scenarios", 0)
             r.update(family=family, desc=desc)
             tr = r.pop("trades", [])
             r["curve"] = _curve(tr)
@@ -110,14 +110,22 @@ def run(frames, only=None):
     order = {"Approved": 0, "Promising": 1, "Weak edge": 2, "Rejected": 3, "Not enough trades": 4}
     results.sort(key=lambda r: (order.get(r.get("verdict"), 4),
                                 -((r.get("out_of_sample") or {}).get("exp") or -9)))
+    try:
+        from app.lab.knowledge import study
+        knowledge = study(frames)
+    except Exception as e:
+        print(f"[lab] knowledge study failed: {e}"); knowledge = None
     data = {tf: {"bars": len(df), "from": str(df.index[0])[:16], "to": str(df.index[-1])[:16]} for tf, df in frames.items()}
     lab = {"generated": int(time.time()), "seconds": round(time.time() - t0, 1), "source": ", ".join(sorted({f"{v} ({k})" for k, v in SOURCES.items()})) or "test data",
            "strategies": len({r["strategy"] for r in results}), "tests": len(results), "combos": combos,
-           "data": data, "results": results,
-           "approved": [{"strategy": r["strategy"], "tf": r["tf"], "rr": r["rr"]} for r in results if r.get("verdict") == "Approved"],
+           "data": data, "results": results, "knowledge": knowledge,
+           "approved": [{"strategy": r["strategy"], "tf": r["tf"], "rr": r["rr"], "scenario": r.get("scenario")}
+                        for r in results if r.get("verdict") == "Approved"],
            "rules": ("Entry at the next candle's open after the signal; stop-loss and one fixed reward:risk target; "
-                     "stop counted first when both are hit in one candle; $0.35/oz costs on every trade; "
-                     "reward:risk chosen on the first 70% of data, judged on the last 30% (unseen).")}
+                     "stop counted first when both are hit in one candle; $0.35/oz costs on every trade. Each strategy runs "
+                     "through up to 56 scenarios (4 reward:risk levels x trend/session/volatility filters x 2 stop "
+                     "sizes x fixed or breakeven exit); the scenario is picked on the first 70% of the data and "
+                     "judged only on the last 30%, which it never saw.")}
     return lab
 
 

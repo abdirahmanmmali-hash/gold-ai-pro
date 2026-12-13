@@ -6,18 +6,55 @@ Rules (kept deliberately conservative):
   * if the stop and the target are both inside the same candle, the trade counts as a LOSS
   * a trade still open after `max_hold` bars is closed at that bar's close
   * every trade pays costs (spread + slippage, default $0.35 per ounce), measured in R
-  * the reward:risk variant is chosen on the FIRST 70% of the data only; the last 30% is the
-    out-of-sample test that decides whether a strategy is approved
+  * every strategy is run through dozens of scenarios (reward:risk, trend/session/volatility filters,
+    stop floors, breakeven exits); the scenario is chosen on the FIRST 70% of the data only and the last 30%
+    (never used for choosing) decides whether a strategy is approved
 """
 import numpy as np
 
 MAX_HOLD = {"M1": 120, "M5": 72, "M15": 48, "H1": 48, "H4": 30, "D1": 20}
 RRS = (1.0, 1.5, 2.0, 3.0)
+FILTERS = ("none", "trend", "session", "volatility")   # extra conditions a signal must meet
+FLOORS = (0.5, 1.0)                                    # minimum stop distance in ATR
+EXITS = ("fixed", "breakeven")                         # breakeven: stop moves to entry once +1R is reached
 COST = 0.35
 IS_SHARE = 0.7
 
 
-def simulate(f, signals, rr, cost=COST, max_hold=None):
+def variants_for(tf):
+    """Every scenario tested for one strategy on one timeframe (sessions filter only applies intraday)."""
+    out = []
+    for flt in FILTERS:
+        if flt == "session" and tf in ("H4", "D1"):
+            continue
+        for fl in FLOORS:
+            for ex in EXITS:
+                for rr in RRS:
+                    if ex == "breakeven" and rr <= 1.0:
+                        continue                               # identical to the fixed 1R exit
+                    out.append({"rr": rr, "filter": flt, "floor": fl, "exit": ex})
+    return out
+
+
+def apply_filter(f, sigs, flt):
+    if flt == "none":
+        return sigs
+    if flt == "trend":                                         # trade only with the higher-timeframe trend
+        if f.tf in ("H4", "D1"):
+            e = f.ema(200); ok = lambda i, d: (f.c[i] - e[i]) * d > 0
+        else:
+            b = f.htf_trend("4h", 50); ok = lambda i, d: b[i] == d
+    elif flt == "session":                                     # London + New York morning only (02-12 NY)
+        w = f.in_window(2, 12); ok = lambda i, d: bool(w[i])
+    elif flt == "volatility":                                  # only when volatility is above its recent normal
+        a, a100 = f.atr(14), f.get("atr_med", lambda: __import__("pandas").Series(f.atr(14)).rolling(100).median().values)
+        ok = lambda i, d: np.isfinite(a100[i]) and a[i] > a100[i]
+    else:
+        raise ValueError(flt)
+    return [s for s in sigs if ok(s[0], s[1])]
+
+
+def simulate(f, signals, rr, cost=COST, max_hold=None, floor=0.5, exit="fixed"):
     max_hold = max_hold or MAX_HOLD.get(f.tf, 48)
     a = f.atr(); out = []; busy_until = -1
     for i, d, stop in sorted(signals, key=lambda s: s[0]):
@@ -27,19 +64,29 @@ def simulate(f, signals, rr, cost=COST, max_hold=None):
         risk = (e - stop) * d
         if risk <= 0 or risk > 8 * a[i]:
             continue                                           # gapped through the stop / absurd stop
-        if risk < 0.5 * a[i]:
-            risk = 0.5 * a[i]; stop = e - d * risk             # keep stops outside normal noise
+        if risk < floor * a[i]:
+            risk = floor * a[i]; stop = e - d * risk           # keep stops outside normal noise
         tp = e + d * rr * risk
         end = min(f.n, i + 1 + max_hold)
         hi, lo = f.h[i + 1:end], f.l[i + 1:end]
         hit_sl = np.nonzero(lo <= stop if d == 1 else hi >= stop)[0]
         hit_tp = np.nonzero(hi >= tp if d == 1 else lo <= tp)[0]
-        ks = hit_sl[0] if len(hit_sl) else 10 ** 9
-        kt = hit_tp[0] if len(hit_tp) else 10 ** 9
-        if ks == kt == 10 ** 9:
+        NO = 10 ** 9
+        ks = hit_sl[0] if len(hit_sl) else NO
+        kt = hit_tp[0] if len(hit_tp) else NO
+        stop_r = -1.0
+        if exit == "breakeven" and rr > 1:
+            one = e + d * risk
+            h1 = np.nonzero(hi >= one if d == 1 else lo <= one)[0]
+            k1 = h1[0] if len(h1) else NO
+            if k1 < ks and k1 < kt:                            # +1R reached first: stop to entry from the next candle
+                be = np.nonzero(lo[k1 + 1:] <= e if d == 1 else hi[k1 + 1:] >= e)[0]
+                ks = k1 + 1 + be[0] if len(be) else NO
+                stop_r = 0.0
+        if ks == kt == NO:
             k = end - 1 - (i + 1); r = (f.c[end - 1] - e) * d / risk; why = "time"
         elif ks <= kt:
-            k = ks; r = -1.0; why = "stop"
+            k = ks; r = stop_r; why = "stop" if stop_r < 0 else "breakeven"
         else:
             k = kt; r = rr; why = "target"
         r -= cost / risk
@@ -72,51 +119,75 @@ def monte_carlo_dd(rs, paths=500, seed=7):
     return round(float(np.percentile((peak - s).max(axis=1), 95)), 1)
 
 
-def evaluate(f, name, fn, rrs=RRS):
-    """Run one strategy on one timeframe. Returns a result dict (best reward:risk chosen in-sample)."""
+def evaluate(f, name, fn, scenarios=None):
+    """Run one strategy on one timeframe across every scenario. The scenario is chosen on the first 70% of the
+    data only (in-sample); the last 30% (out-of-sample, never used for choosing) decides the verdict."""
     try:
-        sigs = fn(f)
+        base = fn(f)
     except Exception as e:                                     # a broken strategy must not stop the lab
         return {"strategy": name, "tf": f.tf, "error": f"{type(e).__name__}: {e}"}
+    scenarios = scenarios or variants_for(f.tf)
     split_i = int(f.n * IS_SHARE)
     split_t = int(f.df.index[min(split_i, f.n - 1)].timestamp())
-    variants = []
-    for rr in rrs:
-        tr = simulate(f, sigs, rr)
-        ins = [t["r"] for t in tr if t["i"] < split_i]
-        oos = [t["r"] for t in tr if t["i"] >= split_i]
-        variants.append((rr, tr, metrics(ins), metrics(oos)))
-    ok = [v for v in variants if v[2]["n"] >= 10]
-    rr, tr, m_is, m_oos = max(ok or variants, key=lambda v: (v[2]["exp"] if v[2]["exp"] is not None else -9))
+    filt = {}
+    best = None; table = []
+    for sc in scenarios:
+        sigs = filt.setdefault(sc["filter"], apply_filter(f, base, sc["filter"]))
+        tr = simulate(f, sigs, sc["rr"], floor=sc["floor"], exit=sc["exit"])
+        ins = np.asarray([t["r"] for t in tr if t["i"] < split_i], float)
+        score = ins.mean() if len(ins) >= 15 else -9.0
+        table.append(round(float(score), 3) if score > -9 else None)
+        if best is None or score > best[0]:
+            best = (score, sc, tr)
+    _, sc, tr = best
     rs = [t["r"] for t in tr]
+    m_is = metrics([t["r"] for t in tr if t["i"] < split_i]); m_oos = metrics([t["r"] for t in tr if t["i"] >= split_i])
     folds = np.array_split(np.asarray(rs, float), 5) if len(rs) >= 10 else []
     pos_folds = int(sum(1 for x in folds if len(x) and x.mean() > 0))
     longs = [t["r"] for t in tr if t["dir"] == 1]; shorts = [t["r"] for t in tr if t["dir"] == -1]
-    res = {"strategy": name, "tf": f.tf, "rr": rr, "signals": len(sigs), "all": metrics(rs),
+    tested = [x for x in table if x is not None]
+    res = {"strategy": name, "tf": f.tf, "rr": sc["rr"], "scenario": sc, "scenarios": len(scenarios),
+           "scenarios_profitable_is": int(sum(1 for x in tested if x > 0)), "signals": len(base), "all": metrics(rs),
            "in_sample": m_is, "out_of_sample": m_oos, "folds_positive": pos_folds, "folds": len(folds),
            "mc_dd95": monte_carlo_dd(rs), "long": metrics(longs), "short": metrics(shorts), "split_t": split_t,
            "first": tr[0]["t"] if tr else None, "last": tr[-1]["t"] if tr else None,
-           "rr_table": [{"rr": v[0], "is_exp": v[2]["exp"], "oos_exp": v[3]["exp"], "n": v[2]["n"] + v[3]["n"]}
-                        for v in variants]}
+           "regimes": regimes(f, tr)}
     res["verdict"], res["why"] = verdict(res)
     res["trades"] = tr
     return res
 
 
+def regimes(f, tr):
+    """How the chosen scenario did in trending vs ranging and calm vs volatile markets."""
+    if not tr:
+        return {}
+    adx = f.adx(); a = f.atr(14)
+    import pandas as pd
+    med = pd.Series(a).rolling(100).median().values
+    out = {}
+    for key, test in (("trending", lambda i: adx[i] >= 25), ("ranging", lambda i: adx[i] < 20),
+                      ("volatile", lambda i: np.isfinite(med[i]) and a[i] > med[i] * 1.2),
+                      ("calm", lambda i: np.isfinite(med[i]) and a[i] < med[i] * 0.8)):
+        rs = [t["r"] for t in tr if test(t["i"])]
+        out[key] = {"n": len(rs), "exp": round(float(np.mean(rs)), 3) if rs else None}
+    return out
+
+
 def verdict(r):
+    """Judged on the OUT-OF-SAMPLE trades: the scenario was picked from dozens on the first 70% of the data, so
+    in-sample numbers are flattering by design. Thresholds were calibrated on random price data (no real edge)
+    so that a full lab run approves essentially nothing there, while a genuine edge still passes."""
     a, i, o = r["all"], r["in_sample"], r["out_of_sample"]
-    if a["n"] < 20:
-        return "Not enough trades", f"only {a['n']} trades in the test period"
+    if a["n"] < 20 or o["n"] < 8:
+        return "Not enough trades", f"only {a['n']} trades ({o['n']} on unseen data)"
     if not (i["exp"] or 0) > 0:
-        return "Rejected", f"loses money even on the data it was tuned on ({i['exp']}R per trade)"
+        return "Rejected", f"no scenario made money even on the data it was tuned on"
     if not (o["exp"] or 0) > 0:
-        return "Rejected", f"made {i['exp']}R per trade in-sample but {o['exp']}R on unseen data"
-    # The lab runs ~150 tests, so a few will look good by pure luck. Approval needs a t-statistic of 3.3+ on all
-    # trades (roughly a 1-in-2000 fluke), a clear profit on the unseen data, and most periods positive.
-    if (a["n"] >= 60 and o["n"] >= 20 and (a["t"] or 0) >= 3.3 and (o["exp"] or 0) >= 0.05 and (o["pf"] or 0) >= 1.1
-            and r["folds_positive"] >= 4):
-        return "Approved", (f"profitable in-sample ({i['exp']}R) and on unseen data ({o['exp']}R, PF {o['pf']}), "
-                            f"t-stat {a['t']}, {r['folds_positive']}/{r['folds']} periods positive")
-    if (a["t"] or 0) >= 2.0:
-        return "Promising", f"positive in and out of sample (t-stat {a['t']}), not yet strong enough to rule out luck"
-    return "Weak edge", f"slightly positive (t-stat {a['t']}); could easily be luck"
+        return "Rejected", f"best scenario made {i['exp']}R per trade in-sample but {o['exp']}R on unseen data"
+    if (o["n"] >= 30 and (o["t"] or 0) >= 1.9 and (o["exp"] or 0) >= 0.08 and (o["pf"] or 0) >= 1.2
+            and (i["t"] or 0) >= 2.5 and r["folds_positive"] >= 4):
+        return "Approved", (f"profitable on unseen data ({o['exp']}R per trade, PF {o['pf']}, t-stat {o['t']} over "
+                            f"{o['n']} trades) and {r['folds_positive']}/{r['folds']} periods positive")
+    if (o["t"] or 0) >= 1.5:
+        return "Promising", f"positive on unseen data (t-stat {o['t']}), not yet strong enough to rule out luck"
+    return "Weak edge", f"slightly positive on unseen data (t-stat {o['t']}); could easily be luck"

@@ -95,7 +95,8 @@ def lab():
         L = json.loads(LAB_FILE.read_text())
     except Exception:
         return None
-    keep = ("strategy", "tf", "family", "desc", "rr", "verdict", "why", "folds_positive", "folds", "mc_dd95", "curve", "signals")
+    keep = ("strategy", "tf", "family", "desc", "rr", "verdict", "why", "folds_positive", "folds", "mc_dd95", "curve", "signals",
+            "scenario", "scenarios", "scenarios_profitable_is", "regimes")
     res = []
     for r in L.get("results", []):
         if "error" in r:
@@ -105,7 +106,7 @@ def lab():
         x["long"] = {k: (r.get("long") or {}).get(k) for k in ("n", "exp")}
         x["short"] = {k: (r.get("short") or {}).get(k) for k in ("n", "exp")}
         res.append(x)
-    return {k: L.get(k) for k in ("generated", "source", "strategies", "tests", "combos", "data", "approved", "rules")} | {"results": res}
+    return {k: L.get(k) for k in ("generated", "source", "strategies", "tests", "combos", "data", "approved", "rules", "knowledge")} | {"results": res}
 
 
 def mtf_candles():

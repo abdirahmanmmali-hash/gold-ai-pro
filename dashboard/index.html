@@ -165,6 +165,15 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(90,70,24,.35)
 th{color:var(--mut);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
 td.n,th.n{text-align:right}
 .scroll{overflow-x:auto}
+.kfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kfact{padding:14px 16px}.kfact .l{font:500 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.kfact .v{font:600 22px "Archivo",sans-serif;color:var(--gold);margin:4px 0 6px}.kfact p{margin:0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.kbars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:120px;padding:12px 14px 4px}
+.bars i{flex:1;background:var(--gold);opacity:.45;border-radius:2px 2px 0 0;min-height:2px;position:relative}
+.bars i.hi{opacity:1}.bars i.neg{background:var(--sell)}
+.bars.axis{height:auto;padding:0 14px 10px;align-items:flex-start}.bars.axis b{flex:1;font:400 9px "JetBrains Mono",monospace;color:var(--mut);text-align:center}
+@media(max-width:800px){.kfacts{grid-template-columns:1fr}.kbars{grid-template-columns:1fr}}
 .labsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .labsum .metric .v{font-size:24px}
 .labf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -188,7 +197,7 @@ td.n,th.n{text-align:right}
 <header class="bar"><div class="wrap">
   <div class="logo"><i>AU</i><span>Gold AI Pro</span></div>
   <nav class="nav" aria-label="Modules">
-    <a href="#live">Live</a><a href="#desk">Desk</a><a href="#lab">Lab</a><a href="#macro">Macro</a><a href="#mtf">Timeframes</a><a href="#structure">Structure</a><a href="#liquidity">Liquidity</a>
+    <a href="#live">Live</a><a href="#desk">Desk</a><a href="#lab">Lab</a><a href="#know">Knowledge</a><a href="#macro">Macro</a><a href="#mtf">Timeframes</a><a href="#structure">Structure</a><a href="#liquidity">Liquidity</a>
     <a href="#setup">Setup</a><a href="#sessions">Sessions</a><a href="#news">News</a><a href="#strategy">Strategies</a><a href="#backtest">Backtest</a><a href="#risk">Risk</a><a href="#history">History</a>
   </nav>
   <div class="tick" id="tick">-</div>
@@ -327,6 +336,17 @@ td.n,th.n{text-align:right}
     <div class="flow"><b class="on">Backtest</b>→<b>Out-of-sample</b>→<b>Walk-forward</b>→<b>Monte Carlo</b>→<b>Max drawdown</b></div>
     <div class="grid3" id="metrics"></div>
     <div class="fine">Results in R (multiples of risk per trade) · past ≠ future</div>
+  </section>
+
+  <section class="mod" id="know">
+    <span class="tag">Gold knowledge</span>
+    <h2>What the data says about <mark>how gold moves.</mark></h2>
+    <p class="lede">Measured from years of real prices and recalculated every week: when gold moves, how far, what it does with the Asian range and yesterday's levels, and the current market regime. Times are Dubai time.</p>
+    <div class="kfacts" id="kFacts"></div>
+    <div class="kbars">
+      <div class="panel"><div class="ph"><span>Average move by hour (Dubai)</span><b>H1</b></div><div class="bars" id="kHours"></div><div class="bars axis" id="kHoursAx"></div></div>
+      <div class="panel"><div class="ph"><span>Average return by month</span><b id="kMonSpan">D1</b></div><div class="bars" id="kMonths"></div><div class="bars axis" id="kMonAx"></div></div>
+    </div>
   </section>
 
   <section class="mod" id="lab">
@@ -551,6 +571,7 @@ function render() {
   /* desk + macro */
   $("agents").innerHTML = agentsHtml(d.agents);
   renderLab(d.lab);
+  renderKnow(d.lab && d.lab.knowledge);
   const mc = macroHtml(a, d.events); $("macL").innerHTML = mc.L; $("macR").innerHTML = mc.R;
   $("orbBias").textContent = mc.bias + " for gold"; $("orbBias").className = "orbb " + (mc.bias === "bullish" ? "up" : mc.bias === "bearish" ? "dn" : "gold");
 
@@ -702,6 +723,13 @@ function spark(c) {
   const pts = c.map((v, i) => `${(i / (c.length - 1) * W).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".25"/><polyline points="${pts}" fill="none" stroke="${c[c.length - 1] >= 0 ? "var(--buy)" : "var(--sell)"}" stroke-width="1.5"/></svg>`;
 }
+function scTxt(sc) {
+  const b = [];
+  if (sc.filter && sc.filter !== "none") b.push({trend: "with trend", session: "London/NY only", volatility: "active market"}[sc.filter] || sc.filter);
+  if (sc.exit === "breakeven") b.push("breakeven at +1R");
+  b.push(`stop ≥ ${sc.floor} ATR`);
+  return b.join(", ");
+}
 function renderLab(L) {
   if (!L || !L.results) {
     $("labSum").innerHTML = ""; $("labFilter").innerHTML = "";
@@ -710,7 +738,7 @@ function renderLab(L) {
   }
   const R = L.results, ap = R.filter(r => r.verdict === "Approved"), pr = R.filter(r => r.verdict === "Promising");
   const m = (l, v, r) => `<div class="panel metric"><div><div class="l">${l}</div><div class="v">${v}</div><div class="r">${r}</div></div></div>`;
-  $("labSum").innerHTML = m("Strategies", L.strategies, "ICT + classic") + m("Tests", L.tests, `${L.combos} variants`) +
+  $("labSum").innerHTML = m("Strategies", L.strategies, "ICT + classic") + m("Scenarios", (L.combos || 0).toLocaleString(), `${L.tests} strategy × timeframe tests`) +
     m("Approved", `<span class="${ap.length ? "up" : "gold"}">${ap.length}</span>`, "used for live signals") + m("Promising", pr.length, "watching, not used");
   const fams = ["Top", "Approved", "ICT", "Trend", "Breakout", "Reversion", "Pattern", "Session", "All"];
   $("labFilter").innerHTML = fams.map(k => `<button type="button" data-k="${k}" class="${k === LABF ? "on" : ""}">${k}</button>`).join("");
@@ -719,7 +747,7 @@ function renderLab(L) {
   const sg = n => n == null ? "-" : (n > 0 ? "+" : "") + f(n, 2) + "R";
   $("labTbl").innerHTML = `<thead><tr><th>Strategy</th><th>TF</th><th class="n">R:R</th><th class="n">Trades</th><th class="n">Win</th><th class="n">PF</th><th class="n">Avg</th><th class="n">Unseen avg</th><th class="n">Periods +</th><th>Equity</th><th>Verdict</th></tr></thead><tbody>` +
     (rows.length ? rows.map(r => { const a = r.all || {}, o = r.oos || {};
-      return `<tr title="${esc(r.why)}"><td class="s">${esc(r.strategy)} <span class="chip ${r.family === "ICT" ? "b" : ""}" style="font-size:9px;padding:1px 6px">${esc(r.family)}</span><small>${esc(r.desc)}</small></td>
+      return `<tr title="${esc(r.why)}"><td class="s">${esc(r.strategy)} <span class="chip ${r.family === "ICT" ? "b" : ""}" style="font-size:9px;padding:1px 6px">${esc(r.family)}</span><small>${esc(r.desc)}${r.scenario ? " · best: " + esc(scTxt(r.scenario)) : ""}</small></td>
         <td>${esc(r.tf)}</td><td class="n">1:${esc(r.rr)}</td><td class="n">${a.n ?? "-"}</td><td class="n">${a.win_rate != null ? f(a.win_rate, 0) + "%" : "-"}</td><td class="n">${f(a.pf)}</td>
         <td class="n ${a.exp > 0 ? "up" : "dn"}">${sg(a.exp)}</td><td class="n ${o.exp > 0 ? "up" : "dn"}">${sg(o.exp)}</td><td class="n">${r.folds ? r.folds_positive + "/" + r.folds : "-"}</td>
         <td>${spark(r.curve)}</td><td><span class="chip ${vc(r.verdict)}">${esc(r.verdict)}</span></td></tr>`; }).join("")
@@ -730,6 +758,19 @@ function renderLab(L) {
 }
 window.GOLD_RENDER_LAB = renderLab;
 document.addEventListener("click", e => { const b = e.target.closest("#labFilter button"); if (!b) return; LABF = b.dataset.k; if (D) renderLab(D.lab); });
+
+function renderKnow(K) {
+  if (!K || !K.facts) { $("kFacts").innerHTML = '<div class="panel kfact"><p>The knowledge study runs with the Strategy Lab every Saturday.</p></div>'; return; }
+  $("kFacts").innerHTML = K.facts.map(x => `<div class="panel kfact"><div class="l">${esc(x.title)}</div><div class="v">${esc(x.value)}</div><p>${esc(x.detail)}</p></div>`).join("");
+  const hrs = K.hourly || [], mx = Math.max(...hrs.map(h => h.range), 1), top = [...hrs].sort((a, b) => b.range - a.range).slice(0, 4).map(h => h.hour);
+  $("kHours").innerHTML = hrs.map(h => `<i class="${top.includes(h.hour) ? "hi" : ""}" style="height:${(100 * h.range / mx).toFixed(0)}%" title="${String(h.hour).padStart(2, "0")}:00 Dubai · avg $${h.range}"></i>`).join("");
+  $("kHoursAx").innerHTML = hrs.map(h => `<b>${h.hour % 3 === 0 ? String(h.hour).padStart(2, "0") : ""}</b>`).join("");
+  const ms = K.monthly || [], mm = Math.max(...ms.map(m => Math.abs(m.avg_return)), 0.1);
+  $("kMonths").innerHTML = ms.map(m => `<i class="${m.avg_return < 0 ? "neg" : "hi"}" style="height:${(100 * Math.abs(m.avg_return) / mm).toFixed(0)}%" title="${m.month}: avg ${m.avg_return}% · up ${m.up_years}% of ${m.years} years"></i>`).join("");
+  $("kMonAx").innerHTML = ms.map(m => `<b>${esc(m.month[0])}</b>`).join("");
+  if (K.span) $("kMonSpan").textContent = "since " + String(K.span.d1_from).slice(0, 4);
+}
+window.GOLD_RENDER_KNOW = renderKnow;
 
 function calc() {
   const acc = parseFloat($("cAcc").value) || 0, rp = parseFloat($("cRisk").value) || 0, stop = parseFloat($("cStop").value) || 0;
