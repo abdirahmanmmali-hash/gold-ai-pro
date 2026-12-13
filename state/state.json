@@ -607,17 +607,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "ECOFIN Meetings",
-"ts": 1796984100,
-"value_id": -2874028392
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
