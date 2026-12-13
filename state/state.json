@@ -1201,17 +1201,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": -0.2,
-"importance": 1,
-"previous": 1.2,
-"title": "Italian Industrial Production m/m",
-"ts": 1796979600,
-"value_id": -1040608343
-},
-{
-"actual": null,
 "country": "CNY",
 "currency": "CNY",
 "forecast": 0.8,
@@ -1300,17 +1289,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 5.6,
-"importance": 1,
-"previous": 5.6,
-"title": "Italian Quarterly Unemployment Rate",
-"ts": 1796983200,
-"value_id": -598124131
-},
-{
-"actual": null,
 "country": "AUD",
 "currency": "AUD",
 "forecast": null,
@@ -1396,17 +1374,6 @@
 "title": "German WPI m/m",
 "ts": 1797318000,
 "value_id": -272027694
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": null,
-"importance": 1,
-"previous": 3.2,
-"title": "Consumer Inflation Expectations",
-"ts": 1796981400,
-"value_id": -233823763
 },
 {
 "actual": null,
