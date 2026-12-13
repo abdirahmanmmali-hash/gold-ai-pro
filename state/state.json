@@ -805,17 +805,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": 0.0,
-"title": "CB Leading Index m/m",
-"ts": 1797003000,
-"value_id": -2375727902
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -1714,7 +1703,7 @@
 "health": {
 "candle": 1797026100,
 "price": 3743.7,
-"run": 1797175740
+"run": 1797175805
 },
 "kill_switch": false,
 "report:2026-W50": 1,
