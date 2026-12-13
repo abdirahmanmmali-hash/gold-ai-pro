@@ -347,8 +347,9 @@ def manage_day(symbol, now_local):
                         subject=f"GOLD closed at end of day: {s['r']:+}R")
         s["notified"] = f"{s['status']}:{s.get('tp_hit') or 0}"
         save(freeze(s))
-    text, r = day_summary(day)
-    notify.send(text, subject=f"GOLD day summary: {r:+}R")
+    if db.q("SELECT count(*) AS n FROM signals WHERE day=%s", (day,))[0]["n"]:      # skip market-closed days
+        text, r = day_summary(day)
+        notify.send(text, subject=f"GOLD day summary: {r:+}R")
     db.set_state(f"dayend:{day}", 1)
 
 
