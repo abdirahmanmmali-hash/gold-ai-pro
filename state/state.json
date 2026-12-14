@@ -1829,9 +1829,9 @@
 "cot_at": 1797264721.202951,
 "data_source": "yahoo",
 "health": {
-"candle": 1797284100,
-"price": 3661.6,
-"run": 1797284759
+"candle": 1797285300,
+"price": 3665.2,
+"run": 1797289153
 },
 "kill_switch": false,
 "report:2026-W50": 1,
