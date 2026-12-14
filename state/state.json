@@ -1679,9 +1679,9 @@
 "cot_at": 1797174948.0457995,
 "data_source": "yahoo",
 "health": {
-"candle": 1797207900,
-"price": 3742.8,
-"run": 1797208590
+"candle": 1797214800,
+"price": 3719.03,
+"run": 1797215525
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1694,7 +1694,8 @@
 "slot:2026-12-13:21:00": "missed",
 "spot_basis_hist": [
 20.82,
-19.77
+19.77,
+19.2
 ],
 "tg_offset": 697651445
 }
