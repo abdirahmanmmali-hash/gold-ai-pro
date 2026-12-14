@@ -1453,7 +1453,50 @@
 "value_id": -33749534
 }
 ],
-"signals": [],
+"signals": [
+{
+"closed_at": null,
+"confidence": null,
+"confirmations": null,
+"created_at": 1797220856,
+"day": "2026-12-14",
+"entry": null,
+"entry_high": null,
+"entry_low": null,
+"expires_at": null,
+"filled_at": null,
+"grade": null,
+"id": "2026-12-14-none-08:00",
+"invalid_level": null,
+"invalidation": null,
+"lots": null,
+"measured": null,
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "No setup",
+"notified": "skipped",
+"order_type": "none",
+"quality": null,
+"r": null,
+"regime": null,
+"rr": null,
+"setup": null,
+"side": "NONE",
+"sl": null,
+"source": "slot 08:00",
+"status": "skipped",
+"taken": null,
+"timeframe": null,
+"tp": null,
+"tp1": null,
+"tp2": null,
+"tp3": null,
+"tp_hit": 0,
+"trend": null,
+"why": "no setup scored 60+ (ranging market)"
+}
+],
 "state": {
 "brief:2026-12-14": 1,
 "broker_offset": 0.0,
@@ -1680,9 +1723,9 @@
 "cot_at": 1797220416.2590537,
 "data_source": "yahoo",
 "health": {
-"candle": 1797219600,
-"price": 3704.23,
-"run": 1797220419
+"candle": 1797220200,
+"price": 3704.17,
+"run": 1797220858
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1693,11 +1736,13 @@
 "slot:2026-12-13:08:00": "missed",
 "slot:2026-12-13:14:00": "missed",
 "slot:2026-12-13:21:00": "missed",
+"slot:2026-12-14:08:00": "done",
 "spot_basis_hist": [
 20.82,
 19.77,
 19.2,
-20.17
+20.17,
+20.03
 ],
 "tg_offset": 697651445
 }
