@@ -1455,6 +1455,7 @@
 ],
 "signals": [],
 "state": {
+"brief:2026-12-14": 1,
 "broker_offset": 0.0,
 "cot": {
 "change": 6557,
@@ -1676,12 +1677,12 @@
 "short": 25487,
 "weeks": 156
 },
-"cot_at": 1797174948.0457995,
+"cot_at": 1797220416.2590537,
 "data_source": "yahoo",
 "health": {
-"candle": 1797214800,
-"price": 3719.03,
-"run": 1797215525
+"candle": 1797219600,
+"price": 3704.23,
+"run": 1797220419
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1695,7 +1696,8 @@
 "spot_basis_hist": [
 20.82,
 19.77,
-19.2
+19.2,
+20.17
 ],
 "tg_offset": 697651445
 }
