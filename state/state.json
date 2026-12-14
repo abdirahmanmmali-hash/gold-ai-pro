@@ -343,6 +343,17 @@
 },
 {
 "actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": 7.1,
+"importance": 1,
+"previous": 7.1,
+"title": "M2 Money Supply y/y",
+"ts": 1797238920,
+"value_id": -3422595413
+},
+{
+"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -1399,6 +1410,17 @@
 },
 {
 "actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": 220.0,
+"importance": 1,
+"previous": -100.0,
+"title": "New Loans",
+"ts": 1797238920,
+"value_id": -85240985
+},
+{
+"actual": null,
 "country": "JPY",
 "currency": "JPY",
 "forecast": 53.5,
@@ -1454,6 +1476,48 @@
 }
 ],
 "signals": [
+{
+"closed_at": null,
+"confidence": null,
+"confirmations": null,
+"created_at": 1797244160,
+"day": "2026-12-14",
+"entry": null,
+"entry_high": null,
+"entry_low": null,
+"expires_at": null,
+"filled_at": null,
+"grade": null,
+"id": "2026-12-14-none-14:00",
+"invalid_level": null,
+"invalidation": null,
+"lots": null,
+"measured": null,
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "No setup",
+"notified": "skipped",
+"order_type": "none",
+"quality": null,
+"r": null,
+"regime": null,
+"rr": null,
+"setup": null,
+"side": "NONE",
+"sl": null,
+"source": "slot 14:00",
+"status": "skipped",
+"taken": null,
+"timeframe": null,
+"tp": null,
+"tp1": null,
+"tp2": null,
+"tp3": null,
+"tp_hit": 0,
+"trend": null,
+"why": "no setup scored 60+ (ranging market)"
+},
 {
 "closed_at": null,
 "confidence": null,
@@ -1723,9 +1787,9 @@
 "cot_at": 1797220416.2590537,
 "data_source": "yahoo",
 "health": {
-"candle": 1797234900,
-"price": 3704.14,
-"run": 1797235658
+"candle": 1797243300,
+"price": 3684.95,
+"run": 1797244161
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1737,6 +1801,7 @@
 "slot:2026-12-13:14:00": "missed",
 "slot:2026-12-13:21:00": "missed",
 "slot:2026-12-14:08:00": "done",
+"slot:2026-12-14:14:00": "done",
 "spot_basis_hist": [
 20.82,
 19.77,
@@ -1745,7 +1810,8 @@
 20.03,
 22.42,
 20.55,
-25.9
+25.9,
+23.92
 ],
 "tg_offset": 697651445
 }
