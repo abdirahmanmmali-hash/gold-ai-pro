@@ -1073,17 +1073,6 @@
 "currency": "NZD",
 "forecast": null,
 "importance": 1,
-"previous": 51.7,
-"title": "BusinessNZ Services Index",
-"ts": 1797197400,
-"value_id": -1380287477
-},
-{
-"actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 1,
 "previous": -3.6,
 "title": "GDT Price Index",
 "ts": 1797343980,
@@ -1967,9 +1956,9 @@
 "cot_at": 1797356841.1859891,
 "data_source": "yahoo",
 "health": {
-"candle": 1797365100,
-"price": 3720.1,
-"run": 1797366006
+"candle": 1797369900,
+"price": 3709.4,
+"run": 1797370700
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1987,7 +1976,6 @@
 "slot:2026-12-15:14:00": "done",
 "slot:2026-12-15:21:00": "done",
 "spot_basis_hist": [
-24.79,
 20.71,
 22.22,
 16.55,
@@ -1998,7 +1986,8 @@
 20.63,
 20.83,
 21.95,
-26.22
+26.22,
+23.09
 ],
 "tg_offset": 697651445
 }
