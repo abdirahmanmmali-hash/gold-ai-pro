@@ -598,7 +598,7 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": null,
+"forecast": 2.1,
 "importance": 1,
 "previous": 2.4,
 "title": "Crude Oil Inventories",
@@ -1077,6 +1077,17 @@
 "title": "BusinessNZ Services Index",
 "ts": 1797197400,
 "value_id": -1380287477
+},
+{
+"actual": null,
+"country": "NZD",
+"currency": "NZD",
+"forecast": null,
+"importance": 1,
+"previous": -3.6,
+"title": "GDT Price Index",
+"ts": 1797343980,
+"value_id": -1375883398
 },
 {
 "actual": null,
@@ -1914,9 +1925,9 @@
 "cot_at": 1797312130.7947443,
 "data_source": "yahoo",
 "health": {
-"candle": 1797344400,
-"price": 3683.16,
-"run": 1797345268
+"candle": 1797350400,
+"price": 3696.02,
+"run": 1797351255
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1933,7 +1944,6 @@
 "slot:2026-12-15:08:00": "done",
 "slot:2026-12-15:14:00": "done",
 "spot_basis_hist": [
-24.92,
 22.02,
 20.46,
 16.38,
@@ -1944,7 +1954,8 @@
 23.39,
 23.35,
 18.32,
-21.05
+21.05,
+20.63
 ],
 "tg_offset": 697651445
 }
