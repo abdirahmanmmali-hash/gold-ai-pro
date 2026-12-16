@@ -24,17 +24,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": null,
-"importance": 1,
-"previous": 0.4,
-"title": "Core CPI m/m",
-"ts": 1797255000,
-"value_id": -4218556398
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 1.26,
@@ -120,17 +109,6 @@
 "title": "Capacity Utilization Rate",
 "ts": 1797430500,
 "value_id": -3967138101
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": 2.1,
-"importance": 3,
-"previous": 2.0,
-"title": "Median CPI y/y",
-"ts": 1797255000,
-"value_id": -3946529293
 },
 {
 "actual": null,
@@ -486,28 +464,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": 1.9,
-"importance": 3,
-"previous": 1.8,
-"title": "Trimmed CPI y/y",
-"ts": 1797255000,
-"value_id": -3026935213
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": 2.6,
-"importance": 2,
-"previous": 2.5,
-"title": "Common CPI y/y",
-"ts": 1797255000,
-"value_id": -3011083247
-},
-{
-"actual": null,
 "country": "ALL",
 "currency": "ALL",
 "forecast": null,
@@ -560,17 +516,6 @@
 "title": "Crude Oil Inventories",
 "ts": 1797435000,
 "value_id": -2903499625
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "FOMC Member Musalem Speaks",
-"ts": 1797255000,
-"value_id": -2871124419
 },
 {
 "actual": null,
@@ -838,17 +783,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": 2.0,
-"importance": 1,
-"previous": 0.0,
-"title": "Manufacturing Sales m/m",
-"ts": 1797255000,
-"value_id": -2048137123
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": -0.5,
@@ -956,17 +890,6 @@
 "title": "Housing Starts",
 "ts": 1797340500,
 "value_id": -1643820304
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": -0.4,
-"importance": 3,
-"previous": 0.2,
-"title": "CPI m/m",
-"ts": 1797255000,
-"value_id": -1599323613
 },
 {
 "actual": null,
@@ -1975,9 +1898,9 @@
 "cot_at": 1797400737.2781947,
 "data_source": "yahoo",
 "health": {
-"candle": 1797426600,
-"price": 3638.29,
-"run": 1797427218
+"candle": 1797429900,
+"price": 3645.02,
+"run": 1797430574
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1996,7 +1919,6 @@
 "slot:2026-12-16:08:00": "done",
 "slot:2026-12-16:14:00": "done",
 "spot_basis_hist": [
-19.08,
 19.61,
 14.05,
 18.75,
@@ -2007,7 +1929,8 @@
 21.1,
 16.29,
 15.99,
-12.39
+12.39,
+27.31
 ],
 "tg_offset": 697651445
 }
