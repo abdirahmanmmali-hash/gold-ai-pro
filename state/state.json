@@ -266,17 +266,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": null,
-"importance": 1,
-"previous": -0.1,
-"title": "CB Leading Index m/m",
-"ts": 1797258600,
-"value_id": -3486644986
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 12.3,
@@ -609,7 +598,7 @@
 "actual": null,
 "country": "EUR",
 "currency": "EUR",
-"forecast": 90.7,
+"forecast": 90.9,
 "importance": 1,
 "previous": 90.6,
 "title": "German ifo Business Climate",
@@ -1225,7 +1214,7 @@
 "actual": null,
 "country": "AUD",
 "currency": "AUD",
-"forecast": 23.0,
+"forecast": 21.5,
 "importance": 3,
 "previous": -43.5,
 "title": "Employment Change",
@@ -1898,9 +1887,9 @@
 "cot_at": 1797400737.2781947,
 "data_source": "yahoo",
 "health": {
-"candle": 1797429900,
-"price": 3645.02,
-"run": 1797430574
+"candle": 1797432900,
+"price": 3644.97,
+"run": 1797433718
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1919,7 +1908,6 @@
 "slot:2026-12-16:08:00": "done",
 "slot:2026-12-16:14:00": "done",
 "spot_basis_hist": [
-19.61,
 14.05,
 18.75,
 21.1,
@@ -1930,7 +1918,8 @@
 16.29,
 15.99,
 12.39,
-27.31
+27.31,
+29.9
 ],
 "tg_offset": 697651445
 }
