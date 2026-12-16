@@ -165,6 +165,9 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(90,70,24,.35)
 th{color:var(--mut);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
 td.n,th.n{text-align:right}
 .scroll{overflow-x:auto}
+#livebox .panel{margin-top:12px}#livebox .pb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+#livebox .big{font:600 22px "JetBrains Mono",monospace}
+#liveage{margin-top:6px}#liveage i.dot{background:var(--buy)}
 .kfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .kfact{padding:14px 16px}.kfact .l{font:500 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .kfact .v{font:600 22px "Archivo",sans-serif;color:var(--gold);margin:4px 0 6px}.kfact p{margin:0;font-size:12.5px;line-height:1.45;color:var(--mut)}
@@ -212,6 +215,8 @@ td.n,th.n{text-align:right}
       <div>
         <div><span class="px" id="px">-</span><span class="chg" id="chg"></span></div>
         <div class="status" id="status"></div>
+        <div class="status" id="liveage"></div>
+        <div id="livebox"></div>
         <div class="note" id="warn" hidden></div>
         <div class="panel" style="margin-top:16px">
           <div class="ph"><span>Latest signal</span><b id="sigwhen"></b></div>
@@ -552,7 +557,7 @@ function render() {
   $("tick").textContent = p.price ? "XAU " + f(p.price) : "-";
   const ch = $("chg");
   if (p.change != null) { ch.textContent = (p.change >= 0 ? "▲ +" : "▼ ") + f(p.change); ch.className = "chg " + (p.change >= 0 ? "up" : "dn"); } else ch.textContent = "";
-  const src = {oanda: "OANDA LIVE", mt5: "MT5 LIVE", yahoo: h.static ? "YAHOO · CHECKED EVERY 15 MIN" : "YAHOO · ~10 MIN DELAY", demo: "SIMULATED MARKET"}[h.data_source] || "CONNECTING";
+  const src = {oanda: "OANDA LIVE", mt5: "MT5 LIVE", yahoo: h.static ? "SIGNAL ENGINE: CLOUD CHECKS" : "LIVE ENGINE", demo: "SIMULATED MARKET"}[h.data_source] || "CONNECTING";
   $("status").innerHTML = `<span><i class="dot${h.worker_alive ? "" : " off"}"></i>${h.worker_alive ? "ENGINE RUNNING" : "ENGINE OFFLINE"}</span><span>${esc(src)}</span>` +
     (p.time ? `<span>${esc(hm(p.time))}</span>` : "") + (h.exported_at ? `<span>UPDATED ${esc(hm(h.exported_at))}</span>` : "") + `<span>${h.market_open ? "MARKET OPEN" : "MARKET CLOSED"}</span>` +
     (p.bias && p.bias !== "unknown" ? `<span class="${p.bias === "bull" ? "up" : p.bias === "bear" ? "dn" : ""}">DAILY ${esc(p.bias).toUpperCase()}</span>` : "") + (p.spread != null ? `<span>SPREAD ${f(p.spread)}</span>` : "");
@@ -786,9 +791,47 @@ const SOURCE = window.GOLD_SOURCE || (tf => fetch("/api/dashboard?tf=" + tf, {ca
   if (!r.ok) throw new Error("server answered " + r.status); return r.json(); }));
 function load() {
   if (busy) return; busy = true;
-  Promise.resolve(SOURCE(TF)).then(d => { if (d.error) throw new Error(d.error); $("err").style.display = "none"; D = d; render(); })
+  Promise.resolve(SOURCE(TF)).then(d => { if (d.error) throw new Error(d.error); $("err").style.display = "none"; D = d; render(); paintLive(); })
     .catch(e => { $("err").style.display = "block"; $("err").textContent = "Cannot reach the Gold AI Pro server (" + e.message + "). Showing the last data received."; })
     .finally(() => { busy = false; });
+}
+
+/* live price straight from the browser (gold-api.com, free, updates every few seconds) */
+let LIVEPX = null;
+function liveTick() {
+  if (document.hidden || window.GOLD_DEMO) return;
+  fetch("https://api.gold-api.com/price/XAU", {cache: "no-store"}).then(r => r.json()).then(j => {
+    if (!j || !(j.price > 0)) return;
+    LIVEPX = {price: +j.price, at: Date.parse(j.updatedAt) || Date.now()}; paintLive();
+  }).catch(() => {});
+}
+function liveTrade(s, x) {
+  const d = s.side === "BUY" ? 1 : -1, risk = Math.abs(s.entry - s.sl) || 1, rk = (D && D.risk) || {};
+  const usdR = (rk.account || 10000) * (rk.risk_pct || 1) / 100, hit = +s.tp_hit || 0;
+  const stop = hit ? s.entry : s.sl, next = [s.tp1, s.tp2, s.tp3][Math.min(hit, 2)];
+  if (s.status === "pending") {
+    const gap = (s.entry - x) * -d;
+    return `<div class="panel"><div class="ph"><span>${esc(s.side)} limit · waiting</span><b>live</b></div><div class="pb">
+      <span>Price <b class="big">${f(x)}</b></span><span>Entry ${f(s.entry)}: ${gap > 0 ? "$" + f(gap) + " to go" : "at or through the entry"}</span>
+      <span class="dn">Stop ${f(s.sl)}</span><span class="up">TP1 ${f(s.tp1)}</span></div></div>`;
+  }
+  const r = (x - s.entry) * d / risk, left = (3 - hit) / 3, live = r * left;
+  return `<div class="panel"><div class="ph"><span>${esc(s.side)} open${hit ? " · TP" + hit + " hit" : ""}</span><b>live</b></div><div class="pb">
+    <span class="big ${live >= 0 ? "up" : "dn"}">${live >= 0 ? "+" : ""}${f(live, 2)}R</span>
+    <span class="${live >= 0 ? "up" : "dn"}">≈ ${live >= 0 ? "+" : "-"}$${f(Math.abs(live * usdR), 0)} on what is still open</span>
+    <span>Price ${f(x)} · entry ${f(s.entry)}</span>
+    <span class="dn">${hit ? "Stop (at entry)" : "Stop"} ${f(stop)}: $${f(Math.abs(x - stop))} away</span>
+    <span class="up">${hit >= 2 ? "TP3" : hit ? "TP2" : "TP1"} ${f(next)}: $${f(Math.abs(next - x))} away</span></div></div>`;
+}
+function paintLive() {
+  if (!LIVEPX || !D) return;
+  const p = D.price || {}, x = LIVEPX.price;
+  $("px").textContent = f(x); $("tick").textContent = "XAU " + f(x);
+  if (p.price != null && p.change != null) { const c = x - (p.price - p.change), ch = $("chg");
+    ch.textContent = (c >= 0 ? "▲ +" : "▼ ") + f(c); ch.className = "chg " + (c >= 0 ? "up" : "dn"); }
+  const age = Math.max(0, Math.round((Date.now() - LIVEPX.at) / 1000));
+  $("liveage").innerHTML = `<span><i class="dot"></i>LIVE PRICE · ${age < 90 ? age + "S AGO" : "MARKET QUIET/CLOSED"}</span><span>UPDATES EVERY 5S</span>`;
+  $("livebox").innerHTML = (D.signals || []).filter(s => s.side !== "NONE" && LIVE.includes(s.status)).map(s => liveTrade(s, x)).join("");
 }
 window.GOLD_RELOAD = load;
 $("tabs").innerHTML = TFS.map(k => `<button type="button" data-tf="${k}" class="${k === TF ? "on" : ""}" aria-pressed="${k === TF}">${k}</button>`).join("");
@@ -804,7 +847,9 @@ $("logout").addEventListener("click", () => { if (window.GOLD_DEMO) return; fetc
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 let rz, lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (D) render(); }, 150); });
 if ("serviceWorker" in navigator && !window.GOLD_DEMO && !window.GOLD_STATIC) navigator.serviceWorker.register("/sw.js").catch(() => {});
-load(); setInterval(load, window.GOLD_DEMO ? 60000 : window.GOLD_STATIC ? 120000 : 5000);
+load(); setInterval(load, window.GOLD_DEMO ? 60000 : window.GOLD_STATIC ? 60000 : 5000);
+liveTick(); setInterval(liveTick, 5000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) liveTick(); });
 }
 </script>
 </body>
