@@ -178,17 +178,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "RBA Assist Gov Kent Speaks",
-"ts": 1797287400,
-"value_id": -3803909728
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 3.7,
@@ -1961,9 +1950,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797457500,
-"price": 3660.12,
-"run": 1797458369
+"candle": 1797458100,
+"price": 3658.32,
+"run": 1797460639
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
