@@ -1321,7 +1321,7 @@
 "entry_high": 3654.51,
 "entry_low": 3652.91,
 "expires_at": 1797496456,
-"filled_at": null,
+"filled_at": 1797453300,
 "grade": "A",
 "id": "2026-12-17-1",
 "invalid_level": 3662.65,
@@ -1332,7 +1332,7 @@
 "my_entry": null,
 "my_lots": null,
 "name": "SMC pullback",
-"notified": "pending:0",
+"notified": "open:0",
 "order_type": "limit",
 "quality": 82,
 "r": null,
@@ -1342,7 +1342,7 @@
 "side": "SELL",
 "sl": 3662.65,
 "source": "opportunity",
-"status": "pending",
+"status": "open",
 "taken": null,
 "timeframe": "H1",
 "tp": 3626.89,
@@ -1961,9 +1961,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797452400,
-"price": 3649.51,
-"run": 1797453257
+"candle": 1797455100,
+"price": 3656.12,
+"run": 1797455945
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1983,7 +1983,6 @@
 "slot:2026-12-16:14:00": "done",
 "slot:2026-12-16:21:00": "done",
 "spot_basis_hist": [
-20.37,
 31.21,
 20.64,
 16.41,
@@ -1994,7 +1993,8 @@
 17.99,
 12.69,
 16.72,
-15.98
+15.98,
+16.32
 ],
 "tg_groups": [
 {
