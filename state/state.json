@@ -2,17 +2,6 @@
 "calendar": [
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 220.0,
-"importance": 1,
-"previous": -100.0,
-"title": "New Loans",
-"ts": 1797238980,
-"value_id": -4294657043
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": null,
@@ -340,17 +329,6 @@
 "title": "ANZ Business Confidence",
 "ts": 1797552000,
 "value_id": -3451072822
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 7.1,
-"importance": 1,
-"previous": 7.1,
-"title": "M2 Money Supply y/y",
-"ts": 1797238920,
-"value_id": -3422595413
 },
 {
 "actual": null,
@@ -1157,17 +1135,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 7.1,
-"importance": 1,
-"previous": 7.1,
-"title": "M2 Money Supply y/y",
-"ts": 1797238980,
-"value_id": -921649631
-},
-{
-"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": null,
@@ -1385,17 +1352,6 @@
 "title": "Unemployment Rate",
 "ts": 1797300000,
 "value_id": -87133204
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 220.0,
-"importance": 1,
-"previous": -100.0,
-"title": "New Loans",
-"ts": 1797238920,
-"value_id": -85240985
 },
 {
 "actual": null,
@@ -1977,9 +1933,9 @@
 "cot_at": 1797400737.2781947,
 "data_source": "yahoo",
 "health": {
-"candle": 1797410100,
-"price": 3669.92,
-"run": 1797410747
+"candle": 1797413100,
+"price": 3653.14,
+"run": 1797413931
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -1995,7 +1951,6 @@
 "slot:2026-12-15:21:00": "done",
 "slot:2026-12-16:08:00": "done",
 "spot_basis_hist": [
-23.09,
 27.48,
 30.58,
 23.39,
@@ -2006,7 +1961,8 @@
 18.75,
 21.1,
 22.05,
-25.36
+25.36,
+12.88
 ],
 "tg_offset": 697651445
 }
