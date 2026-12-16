@@ -1312,7 +1312,7 @@
 ],
 "signals": [
 {
-"closed_at": null,
+"closed_at": 1797444000,
 "confidence": 4,
 "confirmations": "[{\"name\": \"htf_trend\", \"ok\": true, \"weight\": 15, \"detail\": \"H4 trend down\"}, {\"name\": \"h1_trend\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 trend down\"}, {\"name\": \"mtf_alignment\", \"ok\": true, \"weight\": 10, \"detail\": \"90% of weighted timeframes agree\"}, {\"name\": \"structure\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 structure down, M15 down\"}, {\"name\": \"smc_zone\", \"ok\": true, \"weight\": 10, \"detail\": \"entry inside an order block / fair value gap\"}, {\"name\": \"liquidity\", \"ok\": false, \"weight\": 8, \"detail\": \"no recent sweep\"}, {\"name\": \"momentum\", \"ok\": true, \"weight\": 7, \"detail\": \"H1 RSI 30, MACD falling\"}, {\"name\": \"vwap\", \"ok\": true, \"weight\": 5, \"detail\": \"price below VWAP 3652.77\"}, {\"name\": \"ema_stack\", \"ok\": true, \"weight\": 5, \"detail\": \"M15 EMA 9/20/50 stacked\"}, {\"name\": \"volatility\", \"ok\": true, \"weight\": 5, \"detail\": \"H1 ATR at 12th percentile\"}, {\"name\": \"macro\", \"ok\": false, \"weight\": 8, \"detail\": \"macro data neutral or missing\"}, {\"name\": \"news\", \"ok\": true, \"weight\": 7, \"detail\": \"no news against the trade\"}, {\"name\": \"room\", \"ok\": false, \"weight\": 5, \"detail\": \"1 opposing level(s) before TP2\"}, {\"name\": \"location\", \"ok\": false, \"weight\": 8, \"detail\": \"price in discount (10% of the H1 range)\"}, {\"name\": \"displacement\", \"ok\": false, \"weight\": 6, \"detail\": \"M15 displacement none\"}, {\"name\": \"session\", \"ok\": true, \"weight\": 4, \"detail\": \"active session: New York\"}, {\"name\": \"smt\", \"ok\": false, \"weight\": 5, \"detail\": \"no SMT divergence\"}, {\"name\": \"positioning\", \"ok\": true, \"weight\": 4, \"detail\": \"funds net +98,851 contracts (18th pct of 3y)\"}]",
 "created_at": 1797441181,
@@ -1332,7 +1332,7 @@
 "my_entry": null,
 "my_lots": null,
 "name": "SMC pullback",
-"notified": "pending:0",
+"notified": "invalidated:0",
 "order_type": "limit",
 "quality": 70,
 "r": null,
@@ -1342,7 +1342,7 @@
 "side": "SELL",
 "sl": 3640.81,
 "source": "slot 21:00",
-"status": "pending",
+"status": "invalidated",
 "taken": null,
 "timeframe": "H1",
 "tp": 3599.68,
@@ -1915,12 +1915,12 @@
 "short": 25487,
 "weeks": 156
 },
-"cot_at": 1797400737.2781947,
+"cot_at": 1797445282.9376647,
 "data_source": "yahoo",
 "health": {
-"candle": 1797442800,
-"price": 3621.89,
-"run": 1797443455
+"candle": 1797444600,
+"price": 3617.75,
+"run": 1797445284
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1940,7 +1940,6 @@
 "slot:2026-12-16:14:00": "done",
 "slot:2026-12-16:21:00": "done",
 "spot_basis_hist": [
-25.36,
 12.88,
 21.1,
 16.29,
@@ -1951,8 +1950,9 @@
 20.37,
 31.21,
 20.64,
-16.41
+16.41,
+19.72
 ],
-"tg_offset": 697651445
+"tg_offset": 697651446
 }
 }
