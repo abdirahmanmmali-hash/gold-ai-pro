@@ -1,6 +1,6 @@
 """Alerts to Gmail, Telegram and/or ntfy (phone push). Any you configure are used.
 Test all: python -m app.notify"""
-import json, smtplib, ssl, urllib.request
+import json, smtplib, ssl, urllib.request, urllib.error
 from email.message import EmailMessage
 from app import config
 
@@ -11,10 +11,20 @@ def configured():
     if config.NTFY_TOPIC: c.append("ntfy")
     return c
 
-def tg_api(method, payload):
-    req = urllib.request.Request(f"https://api.telegram.org/bot{config.TG_TOKEN}/{method}",
-        data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(req, timeout=20))
+def tg_api(method, payload, tries=3):
+    """Telegram call with retries: their servers sometimes drop a connection."""
+    import time
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(f"https://api.telegram.org/bot{config.TG_TOKEN}/{method}",
+                data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+            return json.load(urllib.request.urlopen(req, timeout=20))
+        except urllib.error.HTTPError:
+            raise                                 # a real refusal (bad chat id, etc.): don't retry
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(2 * (i + 1))
 
 def groups():
     """Group chats that also receive every alert: added automatically when YOU add the bot to a group
@@ -33,13 +43,18 @@ def tg_message(chat, text, buttons=None):
         p["reply_markup"] = {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row] for row in buttons]}
     return tg_api("sendMessage", p)
 
-def _telegram(subject, text, buttons=None, private=False):
-    tg_message(config.TG_CHAT, text, buttons)     # your own chat: with the "I took it" buttons
+def shorten(text, n=5):
+    """Group version of a long message: at most n short lines, no paragraphs."""
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    return "\n".join(l if len(l) <= 160 else l[:157].rsplit(" ", 1)[0] + "…" for l in lines[:n])
+
+def _telegram(subject, text, buttons=None, private=False, group_text=None):
+    tg_message(config.TG_CHAT, text, buttons)     # your own chat: full detail + the "I took it" buttons
     if private:
         return
-    for g in groups():                            # group chats: same message, no personal buttons
+    for g in groups():                            # group chats: short version, no personal buttons
         try:
-            tg_message(g, text)
+            tg_message(g, group_text or shorten(text))
         except Exception as e:
             print(f"[telegram] group {g} failed: {e}")
 
@@ -57,7 +72,7 @@ def _ntfy(subject, text):
         headers={"Title": title, "Priority": "high", "Tags": "chart_with_upwards_trend"})
     urllib.request.urlopen(req, timeout=15)
 
-def send(text, subject=None, buttons=None, private=False):
+def send(text, subject=None, buttons=None, private=False, group_text=None):
     """Returns {channel: 'ok' | error text}. Never raises. `buttons` only show in your own Telegram chat;
     private=True keeps a message out of the group chats."""
     subject = subject or text.splitlines()[0][:120]
@@ -67,7 +82,7 @@ def send(text, subject=None, buttons=None, private=False):
         if name not in configured():
             continue
         try:
-            fn(subject, text, buttons, private) if name == "telegram" else fn(subject, text)
+            fn(subject, text, buttons, private, group_text) if name == "telegram" else fn(subject, text)
             out[name] = "ok"
         except Exception as e:
             out[name] = f"failed: {e}"

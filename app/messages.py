@@ -113,3 +113,41 @@ def update_text(s, event, k=0, exit_px=None):
                 f"❌ {head}: the setup is no longer valid (price moved away without filling the order). "
                 "ACTION: delete the pending order. No trade, no loss.")
     return (head, f"{head}: {event}")
+
+
+def group_signal_text(r, label):
+    """Group chat version: 5 short lines, straight to the point."""
+    buy = r["side"] == "BUY"
+    head = "🚨🚨🚨 RED ALERT: " if label == "red alert" else ""
+    if r["order_type"] == "market":
+        first = f"{head}{'🟢 BUY' if buy else '🔴 SELL'} GOLD now at {r['entry']:.2f}"
+    else:
+        first = f"{head}{'🟢 BUY' if buy else '🔴 SELL'} LIMIT GOLD at {r['entry']:.2f} (cancel if not filled by {_local(r['expires_at'])})"
+    return "\n".join([first,
+                      f"🛑 Stop loss: {r['sl']:.2f}",
+                      f"🎯 TP1 {r['tp1']:.2f} · TP2 {r['tp2']:.2f} · TP3 {r['tp3']:.2f}",
+                      f"After TP1, move the stop to entry {r['entry']:.2f}.",
+                      f"Risk max {config.RISK_PCT:g}% · quality {r['quality']}/100."])
+
+
+def group_update_text(s, event, k=0, exit_px=None):
+    g, r = f"GOLD {s['side']}", s.get("r")
+    tp = lambda i: s.get(f"tp{i}")
+    return {
+        "filled": f"✅ {g} filled at {s['entry']:.2f}. Stop {s['sl']:.2f}, TP1 {tp(1):.2f}.",
+        "tp": {1: f"🎯 {g} TP1 hit ({tp(1):.2f}): close 1/3 and move the stop to entry {s['entry']:.2f}.",
+               2: f"🎯 {g} TP2 hit ({tp(2):.2f}): close another 1/3.",
+               3: f"🏆 {g} TP3 hit ({tp(3):.2f}): close the rest."}.get(k, ""),
+        "won": f"🏆 {g}: all targets hit, trade closed {r:+}R." if r is not None else "",
+        "lost": f"🛑 {g}: stop loss hit at {s['sl']:.2f}, trade closed {r:+}R." if r is not None else "",
+        "stopped": f"🔒 {g}: back at entry, rest closed at breakeven ({r:+}R)." if r is not None else "",
+        "timeout": f"⏱ {g}: time limit, close the rest at market ({r:+}R)." if r is not None else "",
+        "expired": f"❌ {g} limit {s['entry']:.2f} cancelled: delete the order, no trade.",
+        "invalidated": f"❌ {g} limit {s['entry']:.2f} cancelled: setup no longer valid, delete the order.",
+    }.get(event, "")
+
+
+def send_update(s, event, k=0, exit_px=None):
+    from app import notify
+    subject, text = update_text(s, event, k, exit_px)
+    notify.send(text, subject, group_text=group_update_text(s, event, k, exit_px) or None)

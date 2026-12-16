@@ -43,10 +43,25 @@ def register_group(chat, added_by):
         return False
     gs.append({"id": chat["id"], "title": chat.get("title", "group")})
     db.set_state("tg_groups", gs)
-    notify.tg_message(chat["id"], "👋 Gold AI Pro is connected to this group. Every gold signal, trade update, morning "
-                                  "briefing and day summary will be posted here.\nSend /status or /help any time.")
-    notify.tg_message(config.TG_CHAT, f"✅ Group '{chat.get('title')}' connected: alerts now go there too.")
+    welcome_groups()
     return True
+
+
+def welcome_groups():
+    """Send the 'connected' message to groups that haven't had it (retried every run until it gets through)."""
+    gs = db.get_state("tg_groups") or []
+    for g in gs:
+        if g.get("welcomed"):
+            continue
+        try:
+            notify.tg_message(g["id"], "👋 Gold AI Pro is connected. Short gold signals and trade updates will be "
+                                       "posted here. Send /status any time.")
+            notify.tg_message(config.TG_CHAT, f"✅ Group '{g.get('title')}' connected: alerts now go there too "
+                                              "(short version, max 5 lines).")
+            g["welcomed"] = True
+        except Exception as e:
+            print(f"[inbox] welcome to group {g['id']} not sent yet: {e}")
+    db.set_state("tg_groups", gs)
 
 
 def unregister_group(chat_id):
@@ -161,6 +176,7 @@ def poll():
     except Exception as e:
         print(f"[inbox] telegram unavailable: {e}")
         return 0
+    welcome_groups()
     n = 0
     mine = {str(config.TG_CHAT)} | {str(g["id"]) for g in (db.get_state("tg_groups") or [])}
     for u in res.get("result", []):

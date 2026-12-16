@@ -490,7 +490,7 @@ def test_github_run_once():
                           DAY_TRADING="0", REPORT_WEEKDAY="9", BRIEF_AT="23:59",
                           SIGNAL_SLOTS=(pd.Timestamp.now() - pd.Timedelta(minutes=2)).strftime("%H:%M"))
         from app import notify, news_feed, runonce
-        sent = []; notify._telegram = lambda subject, text, buttons=None, private=False: sent.append(text)
+        sent = []; notify._telegram = lambda subject, text, *a: sent.append(text)
         notify.tg_api = lambda method, payload: {{"result": []}}
         news_feed.fetch = lambda: []
         work = pathlib.Path({str(work)!r})
@@ -704,12 +704,18 @@ def test_new_features():
     assert row == {"taken": "yes", "my_entry": 4001.0, "my_lots": 0.3}
     assert not db.get_state("kill_switch") and inbox.account() == 25000 and db.get_state("tg_offset") == 12
     assert [g["id"] for g in db.get_state("tg_groups")] == [-100] and notify.groups() == ["-100"]
-    assert any(c == "-100" and "connected to this group" in t for c, t, _ in msgs)
+    assert db.get_state("tg_groups")[0]["welcomed"] and any(c == "-100" and "is connected" in t for c, t, _ in msgs)
     assert any(c == "-100" and "Only the owner" in t for c, t, _ in msgs) and any(c == "-100" and "Today:" in t for c, t, _ in msgs)
     msgs.clear()
     notify._telegram("s", "signal text", [[("✅ I took it", "took:S1")]])
     assert msgs == [("42", "signal text", True), ("-100", "signal text", False)]      # buttons only in your chat
     msgs.clear(); notify._telegram("s", "private", None, True); assert msgs == [("42", "private", False)]
+    msgs.clear(); notify._telegram("s", "\n".join(f"line {i}" for i in range(12)))
+    assert len(msgs[1][1].splitlines()) == 5                                        # group gets max 5 lines
+    from app.messages import group_signal_text
+    g = group_signal_text({"side": "SELL", "order_type": "limit", "entry": 3630.53, "sl": 3640.81, "tp1": 3620.2, "tp2": 3610.0,
+                           "tp3": 3599.7, "expires_at": 1797450000, "quality": 70}, "red alert")
+    assert len(g.splitlines()) == 5 and g.startswith("🚨🚨🚨 RED ALERT: 🔴 SELL LIMIT GOLD at 3630.53")
     j = inbox.journal_stats()
     assert j["taken"] == 1 and j["total_r"] == 1.4                           # filled $1 worse = -0.1R
     # CFTC

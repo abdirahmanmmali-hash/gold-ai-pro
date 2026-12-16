@@ -209,7 +209,8 @@ def publish(s, source, now_local):
     save(rec)
     label = ("scheduled check" if source.startswith("slot") else "red alert" if source == "red alert"
              else "intraday opportunity")
-    notify.send(fmt_alert(rec, label),
+    from app.messages import group_signal_text
+    notify.send(fmt_alert(rec, label), group_text=group_signal_text(rec, label),
                 subject=("🚨🚨🚨 RED ALERT " if source == "red alert" else "")
                 + f"GOLD {rec['side']} {rec['entry']:.2f} | SL {rec['sl']:.2f} | quality {rec['quality']} ({rec['grade']})",
                 buttons=[[("✅ I took it", f"took:{rec['id']}"), ("❌ Skipped", f"skip:{rec['id']}")]])
@@ -243,6 +244,7 @@ def run_slots(symbol, now_local):
                     VALUES (%s,%s,%s,'No setup','NONE','none',%s,'skipped',%s,'skipped')
                     ON CONFLICT (id) DO NOTHING""", (f"{day}-none-{slot}", day, now_ts, f"slot {slot}", why))
             notify.send(f"GOLD {slot} check: no trade. {why}. Waiting is a valid trade.",
+                        group_text=f"⏸ GOLD {slot}: no trade, conditions not good enough.",
                         subject=f"GOLD {slot} check: no trade")
         db.set_state(key, "done")
 
@@ -282,7 +284,9 @@ def news_heads_up(now_ts):
                           for o in opened)
             notify.send(f"GOLD news in {mins} min: {e['title']} (high impact, USD).\n"
                         f"Expect fast moves and wider spreads. New signals pause until {config.NEWS_BLOCK_MIN} min after it."
-                        + act, subject=f"News in {mins} min: {e['title']}")
+                        + act, subject=f"News in {mins} min: {e['title']}",
+                        group_text=f"📰 {e['title']} in {mins} min: expect fast moves, no new trades until "
+                                   f"{config.NEWS_BLOCK_MIN} min after." + (" Open trade: take profit or move the stop to entry." if opened else ""))
 
 # ---------- day trading ----------
 def last_price(symbol):
@@ -325,6 +329,7 @@ def manage_day(symbol, now_local):
             db.set_state(key, rs["why"])
             notify.send(f"GOLD: no more new signals today. {rs['why'][0].upper() + rs['why'][1:]}.\n"
                         f"Today so far: {rs['day_r']:+}R. Open trades are still managed.",
+                        group_text=f"✋ GOLD: no more trades today ({rs['day_r']:+}R).",
                         subject=f"GOLD: done for today ({rs['day_r']:+}R)")
     live = db.q("SELECT * FROM signals WHERE status IN ('pending','open')")
     if 0 < left <= 30 * 60 and live and not db.get_state(f"daywarn:{day}"):
@@ -333,7 +338,8 @@ def manage_day(symbol, now_local):
                     f"{sum(1 for x in live if x['status'] == 'open')} open trade(s), "
                     f"{sum(1 for x in live if x['status'] == 'pending')} waiting order(s). "
                     "Plan to close them; anything left will be closed at market at the end of the day.",
-                    subject="GOLD: day ends in 30 min")
+                    subject="GOLD: day ends in 30 min",
+                    group_text=f"⏰ Trading day ends at {config.DAY_END}: close open GOLD trades.")
     if left > 0 or db.get_state(f"dayend:{day}"):
         return
     px = last_price(symbol)
@@ -343,19 +349,23 @@ def manage_day(symbol, now_local):
         if s["status"] == "pending":
             s["status"], s["closed_at"] = "expired", now_t
             notify.send(f"🌙 GOLD {s['side']} ({s['id']}): end of the trading day and the order never filled. "
-                        "ACTION: delete the pending order at your broker.", subject="GOLD: delete the pending order")
+                        "ACTION: delete the pending order at your broker.", subject="GOLD: delete the pending order",
+                        group_text=f"🌙 Day over: delete the GOLD {s['side']} limit order, it never filled.")
         elif px:
             exit_px = px["bid"] if s["side"] == "BUY" else px["ask"]
             s["r"] = _result(s, int(s.get("tp_hit") or 0), exit_px, config.COST)
             s["status"], s["closed_at"] = "timeout", now_t
             notify.send(f"🌙 GOLD {s['side']} ({s['id']}): the trading day is over. ACTION: close what is left of this trade "
                         f"now at the market price (about {exit_px:.2f}). Result {s['r']:+}R.",
-                        subject=f"GOLD closed at end of day: {s['r']:+}R")
+                        subject=f"GOLD closed at end of day: {s['r']:+}R",
+                        group_text=f"🌙 Day over: close GOLD {s['side']} at market (~{exit_px:.2f}), {s['r']:+}R.")
         s["notified"] = f"{s['status']}:{s.get('tp_hit') or 0}"
         save(freeze(s))
     if db.q("SELECT count(*) AS n FROM signals WHERE day=%s", (day,))[0]["n"]:      # skip market-closed days
         text, r = day_summary(day)
-        notify.send(text, subject=f"GOLD day summary: {r:+}R")
+        n = db.q("SELECT count(*) AS n FROM signals WHERE day=%s AND r IS NOT NULL AND side!='NONE'", (day,))[0]["n"]
+        notify.send(text, subject=f"GOLD day summary: {r:+}R",
+                    group_text=f"📊 GOLD today: {n} trade(s), {r:+}R. " + ("Green day ✅" if r > 0 else "Flat day" if r == 0 else "Small red day, risk kept low."))
     db.set_state(f"dayend:{day}", 1)
 
 
@@ -373,15 +383,15 @@ def track_all(symbol):
         track(s, bars, config.PENDING_HRS, config.MAX_HOLD_HRS, config.COST)
         key = f"{s['status']}:{s['tp_hit']}"
         if key != s.get("notified"):
-            from app.messages import update_text
+            from app.messages import send_update
             if s["status"] in ("open", "won", "stopped", "timeout", "lost") and before == 0 and \
                     not str(s.get("notified", "")).startswith("open") and s.get("order_type") != "market":
-                notify.send(*reversed(update_text(s, "filled")))         # a limit order filled
+                send_update(s, "filled")                                 # a limit order filled
             for k in range(before + 1, s["tp_hit"] + 1):
                 if k < 3 or s["status"] != "won":
-                    notify.send(*reversed(update_text(s, "tp", k)))
+                    send_update(s, "tp", k)
             if s["status"] in ("won", "lost", "stopped", "timeout", "expired", "invalidated"):
-                notify.send(*reversed(update_text(s, s["status"])))
+                send_update(s, s["status"])
             s["notified"] = key
         save(freeze(s))
 

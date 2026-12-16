@@ -60,7 +60,7 @@ jobs:
             sleep 5
           done
           echo "Could not save state this time; the next run will save it." 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
       - id: deploy
