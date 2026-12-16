@@ -1918,9 +1918,9 @@
 "cot_at": 1797445282.9376647,
 "data_source": "yahoo",
 "health": {
-"candle": 1797444600,
-"price": 3618.91,
-"run": 1797445390
+"candle": 1797444900,
+"price": 3617.43,
+"run": 1797445671
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1940,7 +1940,6 @@
 "slot:2026-12-16:14:00": "done",
 "slot:2026-12-16:21:00": "done",
 "spot_basis_hist": [
-21.1,
 16.29,
 15.99,
 12.39,
@@ -1951,12 +1950,14 @@
 20.64,
 16.41,
 19.72,
-20.01
+20.01,
+18.41
 ],
 "tg_groups": [
 {
 "id": -5478841383,
-"title": "\u270c\ud83c\udfff\u270c\ud83c\udfff"
+"title": "\u270c\ud83c\udfff\u270c\ud83c\udfff",
+"welcomed": true
 }
 ],
 "tg_offset": 697651448
