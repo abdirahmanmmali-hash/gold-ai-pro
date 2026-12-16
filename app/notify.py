@@ -16,11 +16,32 @@ def tg_api(method, payload):
         data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
     return json.load(urllib.request.urlopen(req, timeout=20))
 
-def _telegram(subject, text, buttons=None):
-    p = {"chat_id": config.TG_CHAT, "text": text}
+def groups():
+    """Group chats that also receive every alert: added automatically when YOU add the bot to a group
+    (see app/inbox.py), plus any ids in TELEGRAM_GROUP_IDS (comma separated)."""
+    ids = [g.strip() for g in (config.TG_GROUPS or "").split(",") if g.strip()]
+    try:
+        from app import db
+        ids += [str(g["id"]) for g in (db.get_state("tg_groups") or [])]
+    except Exception:
+        pass
+    return list(dict.fromkeys(i for i in ids if i != str(config.TG_CHAT)))
+
+def tg_message(chat, text, buttons=None):
+    p = {"chat_id": chat, "text": text}
     if buttons:                                   # [[("label", "callback data"), ...], ...]
         p["reply_markup"] = {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in row] for row in buttons]}
-    tg_api("sendMessage", p)
+    return tg_api("sendMessage", p)
+
+def _telegram(subject, text, buttons=None, private=False):
+    tg_message(config.TG_CHAT, text, buttons)     # your own chat: with the "I took it" buttons
+    if private:
+        return
+    for g in groups():                            # group chats: same message, no personal buttons
+        try:
+            tg_message(g, text)
+        except Exception as e:
+            print(f"[telegram] group {g} failed: {e}")
 
 def _email(subject, text):
     m = EmailMessage()
@@ -36,8 +57,9 @@ def _ntfy(subject, text):
         headers={"Title": title, "Priority": "high", "Tags": "chart_with_upwards_trend"})
     urllib.request.urlopen(req, timeout=15)
 
-def send(text, subject=None, buttons=None):
-    """Returns {channel: 'ok' | error text}. Never raises. `buttons` only show on Telegram."""
+def send(text, subject=None, buttons=None, private=False):
+    """Returns {channel: 'ok' | error text}. Never raises. `buttons` only show in your own Telegram chat;
+    private=True keeps a message out of the group chats."""
     subject = subject or text.splitlines()[0][:120]
     print("[alert]", text.replace("\n", " | "))
     out = {}
@@ -45,7 +67,7 @@ def send(text, subject=None, buttons=None):
         if name not in configured():
             continue
         try:
-            fn(subject, text, buttons) if name == "telegram" else fn(subject, text)
+            fn(subject, text, buttons, private) if name == "telegram" else fn(subject, text)
             out[name] = "ok"
         except Exception as e:
             out[name] = f"failed: {e}"

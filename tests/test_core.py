@@ -490,7 +490,7 @@ def test_github_run_once():
                           DAY_TRADING="0", REPORT_WEEKDAY="9", BRIEF_AT="23:59",
                           SIGNAL_SLOTS=(pd.Timestamp.now() - pd.Timedelta(minutes=2)).strftime("%H:%M"))
         from app import notify, news_feed, runonce
-        sent = []; notify._telegram = lambda subject, text, buttons=None: sent.append(text)
+        sent = []; notify._telegram = lambda subject, text, buttons=None, private=False: sent.append(text)
         notify.tg_api = lambda method, payload: {{"result": []}}
         news_feed.fetch = lambda: []
         work = pathlib.Path({str(work)!r})
@@ -681,16 +681,35 @@ def test_new_features():
     db.q("INSERT INTO signals (id, day, created_at, name, side, order_type, status, entry, sl, r) "
          "VALUES ('S1','2026-12-14',1,'x','BUY','market','won',4000,3990,1.5)")
     updates = {"result": [
-        {"update_id": 5, "callback_query": {"id": "c", "data": "took:S1", "message": {"chat": {"id": 42}}}},
-        {"update_id": 6, "message": {"chat": {"id": 42}, "text": "4001 0.3"}},
-        {"update_id": 7, "message": {"chat": {"id": 999}, "text": "/pause"}},          # stranger: ignored
-        {"update_id": 8, "message": {"chat": {"id": 42}, "text": "/balance 25,000"}}]}
-    calls = []
-    notify.tg_api = lambda method, payload: calls.append(method) or (updates if method == "getUpdates" else {})
-    assert inbox.poll() == 3
+        {"update_id": 5, "callback_query": {"id": "c", "data": "took:S1", "from": {"id": 42}, "message": {"chat": {"id": 42}}}},
+        {"update_id": 6, "message": {"chat": {"id": 42, "type": "private"}, "from": {"id": 42}, "text": "4001 0.3"}},
+        {"update_id": 7, "message": {"chat": {"id": 999, "type": "private"}, "from": {"id": 999}, "text": "/pause"}},  # stranger
+        {"update_id": 8, "message": {"chat": {"id": 42, "type": "private"}, "from": {"id": 42}, "text": "/balance 25,000"}},
+        # you add the bot to a group -> registered; someone else adding it elsewhere -> ignored
+        {"update_id": 9, "my_chat_member": {"chat": {"id": -100, "type": "supergroup", "title": "Gold group"}, "from": {"id": 42},
+                                            "new_chat_member": {"status": "member"}}},
+        {"update_id": 10, "my_chat_member": {"chat": {"id": -200, "type": "group", "title": "Other"}, "from": {"id": 7},
+                                             "new_chat_member": {"status": "member"}}},
+        {"update_id": 11, "message": {"chat": {"id": -100, "type": "supergroup"}, "from": {"id": 7}, "text": "/pause@GoldAiProBot"}},
+        {"update_id": 12, "message": {"chat": {"id": -100, "type": "supergroup"}, "from": {"id": 7}, "text": "/status@GoldAiProBot"}}]}
+    calls, msgs = [], []
+    def fake_api(method, payload):
+        calls.append(method)
+        if method == "sendMessage":
+            msgs.append((str(payload["chat_id"]), payload["text"], "reply_markup" in payload))
+        return updates if method == "getUpdates" else {}
+    notify.tg_api = fake_api
+    assert inbox.poll() == 6
     row = db.q("SELECT taken, my_entry, my_lots FROM signals WHERE id='S1'")[0]
     assert row == {"taken": "yes", "my_entry": 4001.0, "my_lots": 0.3}
-    assert not db.get_state("kill_switch") and inbox.account() == 25000 and db.get_state("tg_offset") == 8
+    assert not db.get_state("kill_switch") and inbox.account() == 25000 and db.get_state("tg_offset") == 12
+    assert [g["id"] for g in db.get_state("tg_groups")] == [-100] and notify.groups() == ["-100"]
+    assert any(c == "-100" and "connected to this group" in t for c, t, _ in msgs)
+    assert any(c == "-100" and "Only the owner" in t for c, t, _ in msgs) and any(c == "-100" and "Today:" in t for c, t, _ in msgs)
+    msgs.clear()
+    notify._telegram("s", "signal text", [[("✅ I took it", "took:S1")]])
+    assert msgs == [("42", "signal text", True), ("-100", "signal text", False)]      # buttons only in your chat
+    msgs.clear(); notify._telegram("s", "private", None, True); assert msgs == [("42", "private", False)]
     j = inbox.journal_stats()
     assert j["taken"] == 1 and j["total_r"] == 1.4                           # filled $1 worse = -0.1R
     # CFTC

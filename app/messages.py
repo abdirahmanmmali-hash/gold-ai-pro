@@ -67,8 +67,7 @@ def signal_text(r, label):
         f"Quality {r['quality']}/100 (grade {r['grade']}): how many checks agree, not a win chance. "
         f"Measured so far: {r['measured']}",
         "",
-        f"I'll message you at every step: when the order fills, at each target, if the stop is hit, before news and at the end of the day. ({label})",
-        "Tap a button below so I can track your own results.",
+        f"Updates follow at every step: when the order fills, at each target, if the stop is hit, before news and at the end of the day. ({label})",
     ]
     return "\n".join(lines)
 

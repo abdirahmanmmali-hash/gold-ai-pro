@@ -8,6 +8,7 @@ Commands:
   /stats             your personal journal: trades you took, win rate, R
   /balance 12500     update the account balance used for lot sizes
   /pause  /resume    kill switch: stop or allow new signals
+  /connect           (in a group) post all alerts in that group too
   /help              this list
 """
 import re
@@ -19,8 +20,37 @@ HELP = ("Gold AI Pro commands:\n" + __doc__.split("Commands:", 1)[1].strip()
         + "\n\nUnder each signal: tap ✅ I took it or ❌ Skipped, then send your fill price, e.g. 4012.5 0.3")
 
 
+_CHAT = [None, True]             # [chat the current command came from, sender is the owner]
+
+
 def _reply(text):
-    notify.send(text, subject=text.splitlines()[0][:100])
+    chat = _CHAT[0] or config.TG_CHAT
+    try:
+        notify.tg_message(chat, text)
+    except Exception as e:
+        print(f"[inbox] reply failed: {e}")
+
+
+def _owner(user_id):
+    """Only YOU (the person whose chat id is TELEGRAM_CHAT_ID) can change settings or register groups."""
+    return str(user_id) == str(config.TG_CHAT)
+
+
+def register_group(chat, added_by):
+    gs = [g for g in (db.get_state("tg_groups") or []) if str(g["id"]) != str(chat["id"])]
+    if not _owner(added_by):
+        print(f"[inbox] bot added to group {chat.get('title')} by someone else: ignored")
+        return False
+    gs.append({"id": chat["id"], "title": chat.get("title", "group")})
+    db.set_state("tg_groups", gs)
+    notify.tg_message(chat["id"], "👋 Gold AI Pro is connected to this group. Every gold signal, trade update, morning "
+                                  "briefing and day summary will be posted here.\nSend /status or /help any time.")
+    notify.tg_message(config.TG_CHAT, f"✅ Group '{chat.get('title')}' connected: alerts now go there too.")
+    return True
+
+
+def unregister_group(chat_id):
+    db.set_state("tg_groups", [g for g in (db.get_state("tg_groups") or []) if str(g["id"]) != str(chat_id)])
 
 
 def _signal(sid):
@@ -66,7 +96,7 @@ def status_text():
 
 def handle_text(text, now_ts):
     t = text.strip()
-    low = t.lower()
+    low = re.sub(r"@\w+bot\b", "", t.lower(), flags=re.I).strip()       # "/status@GoldAiProBot" in groups
     if low in ("/start", "/help", "help"):
         return _reply(HELP)
     if low.startswith("/status"):
@@ -76,6 +106,8 @@ def handle_text(text, now_ts):
         return _reply(f"Your journal: {j['taken']} signals taken ({j['open']} still open), {j['skipped']} skipped.\n"
                       + (f"Closed: {j['closed']} · win rate {j['win_rate']}% · total {j['total_r']:+}R · "
                          f"average {j['avg_r']:+}R per trade" if j["closed"] else "No closed trades yet."))
+    if not _CHAT[1] and low.split("@")[0].split()[0] in ("/balance", "/pause", "/resume"):
+        return _reply("Only the owner can change settings.")
     m = re.match(r"/balance\s+([\d,\.]+)", low)
     if m:
         bal = float(m.group(1).replace(",", ""))
@@ -125,17 +157,27 @@ def poll():
     offset = int(db.get_state("tg_offset") or 0)
     try:
         res = notify.tg_api("getUpdates", {"offset": offset + 1 if offset else 0, "timeout": 0,
-                                           "allowed_updates": ["message", "callback_query"]})
+                                           "allowed_updates": ["message", "callback_query", "my_chat_member"]})
     except Exception as e:
         print(f"[inbox] telegram unavailable: {e}")
         return 0
     n = 0
+    mine = {str(config.TG_CHAT)} | {str(g["id"]) for g in (db.get_state("tg_groups") or [])}
     for u in res.get("result", []):
         offset = max(offset, u["update_id"])
         try:
-            if "callback_query" in u:
+            if "my_chat_member" in u:                          # the bot was added to / removed from a group
+                mc = u["my_chat_member"]; chat = mc.get("chat", {})
+                if chat.get("type") in ("group", "supergroup"):
+                    st = mc.get("new_chat_member", {}).get("status")
+                    if st in ("member", "administrator"):
+                        n += register_group(chat, mc.get("from", {}).get("id"))
+                    elif st in ("left", "kicked"):
+                        unregister_group(chat["id"]); n += 1
+                mine = {str(config.TG_CHAT)} | {str(g["id"]) for g in (db.get_state("tg_groups") or [])}
+            elif "callback_query" in u:
                 cq = u["callback_query"]
-                if str(cq.get("message", {}).get("chat", {}).get("id")) != str(config.TG_CHAT):
+                if not _owner(cq.get("from", {}).get("id")):
                     continue
                 note = handle_button(cq.get("data", ""))
                 try:
@@ -143,12 +185,28 @@ def poll():
                 except Exception:
                     pass                                   # button presses older than ~15 min can't be answered
                 n += 1
-            elif "message" in u and u["message"].get("text"):
-                if str(u["message"]["chat"]["id"]) != str(config.TG_CHAT):
+            elif "message" in u:
+                msg = u["message"]; chat = msg.get("chat", {})
+                if msg.get("migrate_to_chat_id") and str(chat.get("id")) in mine:     # group became a supergroup
+                    gs = db.get_state("tg_groups") or []
+                    for g in gs:
+                        if str(g["id"]) == str(chat["id"]):
+                            g["id"] = msg["migrate_to_chat_id"]
+                    db.set_state("tg_groups", gs); continue
+                if (msg.get("text") or "").lower().startswith("/connect") and chat.get("type") in ("group", "supergroup"):
+                    n += register_group(chat, msg.get("from", {}).get("id"))      # bot was added before: /connect
+                    mine = {str(config.TG_CHAT)} | {str(g["id"]) for g in (db.get_state("tg_groups") or [])}
                     continue
-                handle_text(u["message"]["text"], int(time.time()))
+                if not msg.get("text") or str(chat.get("id")) not in mine:
+                    continue
+                _CHAT[:] = [chat["id"], _owner(msg.get("from", {}).get("id"))]
+                if chat.get("type") != "private" and not msg["text"].startswith("/"):
+                    continue                                   # ignore normal group conversation
+                handle_text(msg["text"], int(time.time()))
                 n += 1
         except Exception as e:
             print(f"[inbox] could not handle update: {e}")
+        finally:
+            _CHAT[:] = [None, True]
     db.set_state("tg_offset", offset)
     return n

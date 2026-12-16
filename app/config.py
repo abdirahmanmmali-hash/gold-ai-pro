@@ -49,6 +49,7 @@ NEWS_BLOCK_MIN = _int("NEWS_BLOCK_MINUTES", 30)
 
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TG_CHAT = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+TG_GROUPS = os.getenv("TELEGRAM_GROUP_IDS", "").strip()     # optional extra group chats for alerts
 GMAIL_USER = os.getenv("GMAIL_USER", "").strip()
 GMAIL_PASS = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
 EMAIL_TO = os.getenv("EMAIL_TO", "").strip() or GMAIL_USER
