@@ -442,17 +442,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": -1.6,
-"importance": 1,
-"previous": -1.6,
-"title": "Revised Industrial Production m/m",
-"ts": 1797222600,
-"value_id": -3273458395
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": 4.25,
@@ -1999,9 +1988,9 @@
 "cot_at": 1797356841.1859891,
 "data_source": "yahoo",
 "health": {
-"candle": 1797394500,
-"price": 3689.4,
-"run": 1797395358
+"candle": 1797397500,
+"price": 3685.91,
+"run": 1797398158
 },
 "kill_switch": false,
 "report:2026-W50": 1,
@@ -2017,7 +2006,6 @@
 "slot:2026-12-15:21:00": "done",
 "slot:2026-12-16:08:00": "done",
 "spot_basis_hist": [
-21.05,
 20.63,
 20.83,
 21.95,
@@ -2028,7 +2016,8 @@
 23.39,
 15.85,
 19.08,
-19.61
+19.61,
+14.05
 ],
 "tg_offset": 697651445
 }
