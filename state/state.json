@@ -13,17 +13,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": -2.7,
-"title": "Westpac Consumer Sentiment",
-"ts": 1797291000,
-"value_id": -4232647414
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 1.26,
@@ -1950,9 +1939,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797462000,
-"price": 3661.35,
-"run": 1797462726
+"candle": 1797464100,
+"price": 3665.52,
+"run": 1797464875
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1972,7 +1961,6 @@
 "slot:2026-12-16:14:00": "done",
 "slot:2026-12-16:21:00": "done",
 "spot_basis_hist": [
-16.41,
 19.72,
 20.01,
 18.41,
@@ -1983,7 +1971,8 @@
 15.98,
 16.32,
 21.46,
-14.81
+14.81,
+22.05
 ],
 "tg_groups": [
 {
