@@ -244,7 +244,6 @@ def run_slots(symbol, now_local):
                     VALUES (%s,%s,%s,'No setup','NONE','none',%s,'skipped',%s,'skipped')
                     ON CONFLICT (id) DO NOTHING""", (f"{day}-none-{slot}", day, now_ts, f"slot {slot}", why))
             notify.send(f"GOLD {slot} check: no trade. {why}. Waiting is a valid trade.",
-                        group_text=f"⏸ GOLD {slot}: no trade, conditions not good enough.",
                         subject=f"GOLD {slot} check: no trade")
         db.set_state(key, "done")
 
@@ -285,8 +284,8 @@ def news_heads_up(now_ts):
             notify.send(f"GOLD news in {mins} min: {e['title']} (high impact, USD).\n"
                         f"Expect fast moves and wider spreads. New signals pause until {config.NEWS_BLOCK_MIN} min after it."
                         + act, subject=f"News in {mins} min: {e['title']}",
-                        group_text=f"📰 {e['title']} in {mins} min: expect fast moves, no new trades until "
-                                   f"{config.NEWS_BLOCK_MIN} min after." + (" Open trade: take profit or move the stop to entry." if opened else ""))
+                        group_text=(f"📰 {e['title']} in {mins} min: open GOLD trade, take profit or move the stop to entry."
+                                    if opened else None))
 
 # ---------- day trading ----------
 def last_price(symbol):
@@ -329,7 +328,6 @@ def manage_day(symbol, now_local):
             db.set_state(key, rs["why"])
             notify.send(f"GOLD: no more new signals today. {rs['why'][0].upper() + rs['why'][1:]}.\n"
                         f"Today so far: {rs['day_r']:+}R. Open trades are still managed.",
-                        group_text=f"✋ GOLD: no more trades today ({rs['day_r']:+}R).",
                         subject=f"GOLD: done for today ({rs['day_r']:+}R)")
     live = db.q("SELECT * FROM signals WHERE status IN ('pending','open')")
     if 0 < left <= 30 * 60 and live and not db.get_state(f"daywarn:{day}"):
@@ -363,9 +361,7 @@ def manage_day(symbol, now_local):
         save(freeze(s))
     if db.q("SELECT count(*) AS n FROM signals WHERE day=%s", (day,))[0]["n"]:      # skip market-closed days
         text, r = day_summary(day)
-        n = db.q("SELECT count(*) AS n FROM signals WHERE day=%s AND r IS NOT NULL AND side!='NONE'", (day,))[0]["n"]
-        notify.send(text, subject=f"GOLD day summary: {r:+}R",
-                    group_text=f"📊 GOLD today: {n} trade(s), {r:+}R. " + ("Green day ✅" if r > 0 else "Flat day" if r == 0 else "Small red day, risk kept low."))
+        notify.send(text, subject=f"GOLD day summary: {r:+}R")
     db.set_state(f"dayend:{day}", 1)
 
 

@@ -50,11 +50,11 @@ def shorten(text, n=5):
 
 def _telegram(subject, text, buttons=None, private=False, group_text=None):
     tg_message(config.TG_CHAT, text, buttons)     # your own chat: full detail + the "I took it" buttons
-    if private:
-        return
+    if private or not group_text:
+        return                                    # group chats only get signals and trade actions
     for g in groups():                            # group chats: short version, no personal buttons
         try:
-            tg_message(g, group_text or shorten(text))
+            tg_message(g, group_text)
         except Exception as e:
             print(f"[telegram] group {g} failed: {e}")
 
@@ -73,8 +73,9 @@ def _ntfy(subject, text):
     urllib.request.urlopen(req, timeout=15)
 
 def send(text, subject=None, buttons=None, private=False, group_text=None):
-    """Returns {channel: 'ok' | error text}. Never raises. `buttons` only show in your own Telegram chat;
-    private=True keeps a message out of the group chats."""
+    """Returns {channel: 'ok' | error text}. Never raises. `buttons` only show in your own Telegram chat.
+    Group chats only receive messages that come with a short `group_text` (signals and trade actions);
+    everything else (status, briefings, reports, health) stays in your private chat."""
     subject = subject or text.splitlines()[0][:120]
     print("[alert]", text.replace("\n", " | "))
     out = {}

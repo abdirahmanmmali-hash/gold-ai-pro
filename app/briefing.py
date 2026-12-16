@@ -81,11 +81,7 @@ def morning_brief(symbol, now_local):
     if rs["halted"]:
         lines.append("⚠️ New signals paused: " + rs["why"])
     text = "\n".join(lines)
-    short = [f"☀️ GOLD {px:.2f} · {bias}",
-             "Levels: " + (" · ".join(f"{n.replace('Yesterday ', 'Y-').replace('Asian ', 'Asia ')} {x:.2f}" for n, x in lv) or "n/a"),
-             "News: " + (", ".join(f"{_t(e['ts'])} {e['title']}" for e in news) if news else "no big news today"),
-             f"Checks at {', '.join(config.SLOTS)} + strong setups."]
-    notify.send(text, subject=f"GOLD briefing {now_local:%d %b}: {bias}", group_text="\n".join(short))
+    notify.send(text, subject=f"GOLD briefing {now_local:%d %b}: {bias}")
     return text
 
 
@@ -139,7 +135,5 @@ def weekly_report(now_local):
         lines.append(c)
     lines.append("Reminder: judge the system on 50+ closed signals, not on one week.")
     text = "\n".join(lines)
-    notify.send(text, subject=f"GOLD weekly report: {p['total_r']:+}R",
-                group_text=f"📊 GOLD week: {p['n']} trades, win rate {p['win_rate'] if p['win_rate'] is not None else '-'}%, "
-                           f"{p['total_r']:+}R." + (f"\nBig news this week: " + ", ".join(e['title'] for e in nxt[:3]) if nxt else ""))
+    notify.send(text, subject=f"GOLD weekly report: {p['total_r']:+}R")
     return text

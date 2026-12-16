@@ -704,14 +704,14 @@ def test_new_features():
     assert row == {"taken": "yes", "my_entry": 4001.0, "my_lots": 0.3}
     assert not db.get_state("kill_switch") and inbox.account() == 25000 and db.get_state("tg_offset") == 12
     assert [g["id"] for g in db.get_state("tg_groups")] == [-100] and notify.groups() == ["-100"]
-    assert db.get_state("tg_groups")[0]["welcomed"] and any(c == "-100" and "is connected" in t for c, t, _ in msgs)
+    assert db.get_state("tg_groups")[0]["welcomed"] and any(c == "-100" and "Gold AI Pro connected" in t for c, t, _ in msgs)
     assert any(c == "-100" and "Only the owner" in t for c, t, _ in msgs) and any(c == "-100" and "Today:" in t for c, t, _ in msgs)
     msgs.clear()
-    notify._telegram("s", "signal text", [[("✅ I took it", "took:S1")]])
-    assert msgs == [("42", "signal text", True), ("-100", "signal text", False)]      # buttons only in your chat
+    notify._telegram("s", "signal text", [[("✅ I took it", "took:S1")]], False, "short signal")
+    assert msgs == [("42", "signal text", True), ("-100", "short signal", False)]     # buttons only in your chat
+    msgs.clear(); notify._telegram("s", "GOLD 08:00 check: no trade")
+    assert msgs == [("42", "GOLD 08:00 check: no trade", False)]                     # status never goes to the group
     msgs.clear(); notify._telegram("s", "private", None, True); assert msgs == [("42", "private", False)]
-    msgs.clear(); notify._telegram("s", "\n".join(f"line {i}" for i in range(12)))
-    assert len(msgs[1][1].splitlines()) == 5                                        # group gets max 5 lines
     from app.messages import group_signal_text
     g = group_signal_text({"side": "SELL", "order_type": "limit", "entry": 3630.53, "sl": 3640.81, "tp1": 3620.2, "tp2": 3610.0,
                            "tp3": 3599.7, "expires_at": 1797450000, "quality": 70}, "red alert")
