@@ -805,17 +805,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": null,
-"importance": 2,
-"previous": null,
-"title": "BOC Gov Macklem Speaks",
-"ts": 1797362400,
-"value_id": -882566075
-},
-{
-"actual": null,
 "country": "NZD",
 "currency": "NZD",
 "forecast": -1630.0,
@@ -1776,13 +1765,13 @@
 "short": 24373,
 "weeks": 156
 },
-"cot_at": 1797490722.488231,
+"cot_at": 1797535764.964341,
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797532200,
-"price": 3708.14,
-"run": 1797533058
+"candle": 1797534900,
+"price": 3709.72,
+"run": 1797535765
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1802,7 +1791,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-17.77,
 20.09,
 14.15,
 17.13,
@@ -1813,7 +1801,8 @@
 19.28,
 14.66,
 19.15,
-23.34
+23.34,
+21.74
 ],
 "tg_groups": [
 {
