@@ -145,17 +145,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -10.0,
-"importance": 1,
-"previous": -34.0,
-"title": "HMRC Payrolls Change",
-"ts": 1797318000,
-"value_id": -3842869914
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 25.0,
@@ -356,17 +345,6 @@
 "actual": null,
 "country": "GBP",
 "currency": "GBP",
-"forecast": 4.6,
-"importance": 3,
-"previous": 4.6,
-"title": "Unemployment Rate",
-"ts": 1797318000,
-"value_id": -3302592420
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
 "forecast": 4.25,
 "importance": 3,
 "previous": 4.0,
@@ -417,17 +395,6 @@
 "title": "Flash Services PMI",
 "ts": 1797432300,
 "value_id": -3092602954
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 3.4,
-"importance": 2,
-"previous": 3.6,
-"title": "Average Earnings Index 3m/y",
-"ts": 1797318000,
-"value_id": -3079217040
 },
 {
 "actual": null,
@@ -618,17 +585,6 @@
 },
 {
 "actual": null,
-"country": "CHF",
-"currency": "CHF",
-"forecast": 0.4,
-"importance": 1,
-"previous": 0.9,
-"title": "PPI m/m",
-"ts": 1797319800,
-"value_id": -2441698216
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -0.1,
@@ -747,17 +703,6 @@
 "title": "PPI Input m/m",
 "ts": 1797404400,
 "value_id": -1989485515
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 25.3,
-"importance": 1,
-"previous": 33.2,
-"title": "Claimant Count Change",
-"ts": 1797318000,
-"value_id": -1985462481
 },
 {
 "actual": null,
@@ -1088,17 +1033,6 @@
 "title": "SECO Economic Forecasts",
 "ts": 1797494400,
 "value_id": -325292460
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 0.5,
-"importance": 1,
-"previous": 0.4,
-"title": "German WPI m/m",
-"ts": 1797318000,
-"value_id": -272027694
 },
 {
 "actual": null,
@@ -1916,9 +1850,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797489900,
-"price": 3684.61,
-"run": 1797490723
+"candle": 1797493500,
+"price": 3683.21,
+"run": 1797494302
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1936,7 +1870,6 @@
 "slot:2026-12-16:21:00": "done",
 "slot:2026-12-17:08:00": "done",
 "spot_basis_hist": [
-21.46,
 14.81,
 22.05,
 16.36,
@@ -1947,7 +1880,8 @@
 22.9,
 16.48,
 18.32,
-22.85
+22.85,
+20.45
 ],
 "tg_groups": [
 {
