@@ -477,17 +477,6 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": 164.2,
-"importance": 1,
-"previous": 155.3,
-"title": "TIC Long-Term Purchases",
-"ts": 1797368400,
-"value_id": -2479512029
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": -328.0,
 "importance": 1,
 "previous": -246.0,
@@ -1758,9 +1747,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797539700,
-"price": 3712.62,
-"run": 1797540444
+"candle": 1797541800,
+"price": 3699.82,
+"run": 1797542691
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1780,7 +1769,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-17.13,
 17.58,
 17.97,
 19.22,
@@ -1791,7 +1779,8 @@
 23.34,
 21.74,
 19.15,
-23.39
+23.39,
+18.62
 ],
 "tg_groups": [
 {
