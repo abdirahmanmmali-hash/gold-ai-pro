@@ -125,17 +125,6 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "FOMC Member Bowman Speaks",
-"ts": 1797336000,
-"value_id": -3851627944
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": 25.0,
 "importance": 1,
 "previous": 25.0,
@@ -1859,9 +1848,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797507600,
-"price": 3676.72,
-"run": 1797508447
+"candle": 1797510300,
+"price": 3683.9,
+"run": 1797511165
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1880,7 +1869,6 @@
 "slot:2026-12-17:08:00": "done",
 "slot:2026-12-17:14:00": "done",
 "spot_basis_hist": [
-18.47,
 20.41,
 22.9,
 16.48,
@@ -1891,7 +1879,8 @@
 21.61,
 17.77,
 20.09,
-14.15
+14.15,
+17.13
 ],
 "tg_groups": [
 {
