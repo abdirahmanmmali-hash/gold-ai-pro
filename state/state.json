@@ -519,17 +519,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "NBS Press Conference",
-"ts": 1797300000,
-"value_id": -2709828912
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": 5.0,
@@ -783,17 +772,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 5.0,
-"importance": 1,
-"previous": 4.8,
-"title": "Industrial Production y/y",
-"ts": 1797300000,
-"value_id": -1898962674
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -0.1,
@@ -970,17 +948,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": -8.4,
-"importance": 1,
-"previous": -8.1,
-"title": "Fixed Asset Investment ytd/y",
-"ts": 1797300000,
-"value_id": -1114545613
-},
-{
-"actual": null,
 "country": "AUD",
 "currency": "AUD",
 "forecast": null,
@@ -989,17 +956,6 @@
 "title": "MI Leading Index m/m",
 "ts": 1797378300,
 "value_id": -1104225165
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 0.8,
-"importance": 1,
-"previous": 0.4,
-"title": "Retail Sales y/y",
-"ts": 1797300000,
-"value_id": -1030265759
 },
 {
 "actual": null,
@@ -1201,17 +1157,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": null,
-"importance": 1,
-"previous": -0.15,
-"title": "New Home Prices m/m",
-"ts": 1797298200,
-"value_id": -138266134
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": 3.7,
@@ -1220,17 +1165,6 @@
 "title": "CPI y/y",
 "ts": 1797404400,
 "value_id": -130755172
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 5.1,
-"importance": 1,
-"previous": 5.1,
-"title": "Unemployment Rate",
-"ts": 1797300000,
-"value_id": -87133204
 },
 {
 "actual": null,
@@ -1939,9 +1873,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797470100,
-"price": 3664.26,
-"run": 1797470960
+"candle": 1797473100,
+"price": 3681.56,
+"run": 1797473866
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1958,7 +1892,6 @@
 "slot:2026-12-16:14:00": "done",
 "slot:2026-12-16:21:00": "done",
 "spot_basis_hist": [
-18.41,
 18.37,
 17.99,
 12.69,
@@ -1969,7 +1902,8 @@
 14.81,
 22.05,
 16.36,
-14.97
+14.97,
+15.91
 ],
 "tg_groups": [
 {
