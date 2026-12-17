@@ -343,17 +343,6 @@
 },
 {
 "actual": null,
-"country": "ALL",
-"currency": "ALL",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "G20 Meetings",
-"ts": 1797351300,
-"value_id": -3005027133
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -29.7,
@@ -1760,9 +1749,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797522600,
-"price": 3676.01,
-"run": 1797523433
+"candle": 1797525300,
+"price": 3677.01,
+"run": 1797526001
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1781,7 +1770,6 @@
 "slot:2026-12-17:08:00": "done",
 "slot:2026-12-17:14:00": "done",
 "spot_basis_hist": [
-22.85,
 20.45,
 15.17,
 21.61,
@@ -1792,7 +1780,8 @@
 17.58,
 17.97,
 19.22,
-22.6
+22.6,
+19.28
 ],
 "tg_groups": [
 {
