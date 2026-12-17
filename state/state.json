@@ -123,17 +123,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": -0.1,
-"importance": 1,
-"previous": 0.2,
-"title": "Industrial Production m/m",
-"ts": 1797328800,
-"value_id": -3863932598
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -494,17 +483,6 @@
 "title": "MPC Official Bank Rate Votes",
 "ts": 1797508800,
 "value_id": -2709606084
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 31.5,
-"importance": 1,
-"previous": 35.6,
-"title": "German ZEW Economic Sentiment",
-"ts": 1797328800,
-"value_id": -2693800787
 },
 {
 "actual": null,
@@ -937,17 +915,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 23.3,
-"importance": 1,
-"previous": 26.5,
-"title": "ZEW Economic Sentiment",
-"ts": 1797328800,
-"value_id": -828354215
-},
-{
-"actual": null,
 "country": "NZD",
 "currency": "NZD",
 "forecast": -1630.0,
@@ -1157,6 +1124,48 @@
 }
 ],
 "signals": [
+{
+"closed_at": null,
+"confidence": null,
+"confirmations": null,
+"created_at": 1797503096,
+"day": "2026-12-17",
+"entry": null,
+"entry_high": null,
+"entry_low": null,
+"expires_at": null,
+"filled_at": null,
+"grade": null,
+"id": "2026-12-17-none-14:00",
+"invalid_level": null,
+"invalidation": null,
+"lots": null,
+"measured": null,
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "No setup",
+"notified": "skipped",
+"order_type": "none",
+"quality": null,
+"r": null,
+"regime": null,
+"rr": null,
+"setup": null,
+"side": "NONE",
+"sl": null,
+"source": "slot 14:00",
+"status": "skipped",
+"taken": null,
+"timeframe": null,
+"tp": null,
+"tp1": null,
+"tp2": null,
+"tp3": null,
+"tp_hit": 0,
+"trend": null,
+"why": "poor conditions: volatility dead (0th percentile)"
+},
 {
 "closed_at": null,
 "confidence": null,
@@ -1850,9 +1859,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797499500,
-"price": 3685.31,
-"run": 1797500226
+"candle": 1797502200,
+"price": 3683.91,
+"run": 1797503097
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1869,8 +1878,8 @@
 "slot:2026-12-16:14:00": "done",
 "slot:2026-12-16:21:00": "done",
 "slot:2026-12-17:08:00": "done",
+"slot:2026-12-17:14:00": "done",
 "spot_basis_hist": [
-16.36,
 14.97,
 15.91,
 18.47,
@@ -1881,7 +1890,8 @@
 22.85,
 20.45,
 15.17,
-21.61
+21.61,
+17.77
 ],
 "tg_groups": [
 {
