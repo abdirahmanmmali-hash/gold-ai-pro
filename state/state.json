@@ -46,17 +46,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": 9.0,
-"title": "ADP Weekly Employment Change",
-"ts": 1797340500,
-"value_id": -4095082306
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -0.1,
@@ -354,17 +343,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": -1.7,
-"importance": 1,
-"previous": 0.7,
-"title": "Wholesale Sales m/m",
-"ts": 1797341400,
-"value_id": -3100926126
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 54.5,
@@ -552,17 +530,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -0.1,
-"importance": 3,
-"previous": 0.3,
-"title": "PPI m/m",
-"ts": 1797341400,
-"value_id": -2433219177
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 51.6,
@@ -736,17 +703,6 @@
 "title": "BOJ Policy Rate",
 "ts": 1797564600,
 "value_id": -1671774169
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": 248.0,
-"importance": 1,
-"previous": 245.0,
-"title": "Housing Starts",
-"ts": 1797340500,
-"value_id": -1643820304
 },
 {
 "actual": null,
@@ -937,17 +893,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.2,
-"importance": 3,
-"previous": 0.3,
-"title": "Core PPI m/m",
-"ts": 1797341400,
-"value_id": -473279885
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": 2.9,
@@ -967,17 +912,6 @@
 "title": "Flash Services PMI",
 "ts": 1797372000,
 "value_id": -433594154
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 10.4,
-"importance": 1,
-"previous": 7.8,
-"title": "Empire State Manufacturing Index",
-"ts": 1797341400,
-"value_id": -354072971
 },
 {
 "actual": null,
@@ -1848,9 +1782,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797510300,
-"price": 3683.9,
-"run": 1797511165
+"candle": 1797514200,
+"price": 3680.75,
+"run": 1797514939
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1869,7 +1803,6 @@
 "slot:2026-12-17:08:00": "done",
 "slot:2026-12-17:14:00": "done",
 "spot_basis_hist": [
-20.41,
 22.9,
 16.48,
 18.32,
@@ -1880,7 +1813,8 @@
 17.77,
 20.09,
 14.15,
-17.13
+17.13,
+17.58
 ],
 "tg_groups": [
 {
