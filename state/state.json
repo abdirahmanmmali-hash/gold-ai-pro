@@ -222,17 +222,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "FOMC Member Williams Speaks",
-"ts": 1797358500,
-"value_id": -3420986852
-},
-{
-"actual": null,
 "country": "AUD",
 "currency": "AUD",
 "forecast": null,
@@ -1791,9 +1780,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797529500,
-"price": 3708.04,
-"run": 1797530373
+"candle": 1797532200,
+"price": 3708.14,
+"run": 1797533058
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1813,7 +1802,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-21.61,
 17.77,
 20.09,
 14.15,
@@ -1824,7 +1812,8 @@
 22.6,
 19.28,
 14.66,
-19.15
+19.15,
+23.34
 ],
 "tg_groups": [
 {
