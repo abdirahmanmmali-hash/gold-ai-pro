@@ -730,17 +730,6 @@
 "actual": null,
 "country": "AUD",
 "currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": 0.0,
-"title": "MI Leading Index m/m",
-"ts": 1797378300,
-"value_id": -1104225165
-},
-{
-"actual": null,
-"country": "AUD",
-"currency": "AUD",
 "forecast": 4.9,
 "importance": 3,
 "previous": 4.9,
@@ -780,17 +769,6 @@
 "title": "Monetary Policy Summary",
 "ts": 1797508800,
 "value_id": -604898681
-},
-{
-"actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": 0.0,
-"title": "MI Leading Index m/m",
-"ts": 1797377400,
-"value_id": -486352224
 },
 {
 "actual": null,
@@ -1703,9 +1681,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797548400,
-"price": 3694.41,
-"run": 1797549233
+"candle": 1797550500,
+"price": 3691.51,
+"run": 1797551290
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1725,7 +1703,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-19.22,
 22.6,
 19.28,
 14.66,
@@ -1736,7 +1713,8 @@
 23.39,
 18.62,
 20.97,
-20.7
+20.7,
+17.62
 ],
 "tg_groups": [
 {
