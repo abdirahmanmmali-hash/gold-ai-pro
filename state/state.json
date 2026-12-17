@@ -169,17 +169,6 @@
 "actual": null,
 "country": "NZD",
 "currency": "NZD",
-"forecast": null,
-"importance": 1,
-"previous": 89.5,
-"title": "Westpac Consumer Sentiment",
-"ts": 1797364800,
-"value_id": -3561742348
-},
-{
-"actual": null,
-"country": "NZD",
-"currency": "NZD",
 "forecast": 0.5,
 "importance": 3,
 "previous": 0.2,
@@ -1769,9 +1758,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797534900,
-"price": 3709.72,
-"run": 1797535765
+"candle": 1797537300,
+"price": 3710.85,
+"run": 1797538000
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1791,7 +1780,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-20.09,
 14.15,
 17.13,
 17.58,
@@ -1802,7 +1790,8 @@
 14.66,
 19.15,
 23.34,
-21.74
+21.74,
+19.15
 ],
 "tg_groups": [
 {
