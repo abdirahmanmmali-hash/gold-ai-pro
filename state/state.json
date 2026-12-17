@@ -35,17 +35,6 @@
 },
 {
 "actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 1,
-"previous": -3.6,
-"title": "GDT Price Index",
-"ts": 1797349800,
-"value_id": -4104409311
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -0.1,
@@ -1771,9 +1760,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797520200,
-"price": 3671.46,
-"run": 1797520887
+"candle": 1797522600,
+"price": 3676.01,
+"run": 1797523433
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1792,7 +1781,6 @@
 "slot:2026-12-17:08:00": "done",
 "slot:2026-12-17:14:00": "done",
 "spot_basis_hist": [
-18.32,
 22.85,
 20.45,
 15.17,
@@ -1803,7 +1791,8 @@
 17.13,
 17.58,
 17.97,
-19.22
+19.22,
+22.6
 ],
 "tg_groups": [
 {
