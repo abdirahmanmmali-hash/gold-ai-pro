@@ -508,6 +508,17 @@
 },
 {
 "actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": -0.1,
+"importance": 1,
+"previous": -0.2,
+"title": "NHPI m/m",
+"ts": 1797518100,
+"value_id": -2515498848
+},
+{
+"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 164.2,
@@ -747,17 +758,6 @@
 "title": "FPI m/m",
 "ts": 1797543900,
 "value_id": -1454696922
-},
-{
-"actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 1,
-"previous": -3.6,
-"title": "GDT Price Index",
-"ts": 1797343980,
-"value_id": -1375883398
 },
 {
 "actual": null,
@@ -1782,9 +1782,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797514200,
-"price": 3680.75,
-"run": 1797514939
+"candle": 1797517200,
+"price": 3673.53,
+"run": 1797517912
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1803,7 +1803,6 @@
 "slot:2026-12-17:08:00": "done",
 "slot:2026-12-17:14:00": "done",
 "spot_basis_hist": [
-22.9,
 16.48,
 18.32,
 22.85,
@@ -1814,7 +1813,8 @@
 20.09,
 14.15,
 17.13,
-17.58
+17.58,
+17.97
 ],
 "tg_groups": [
 {
