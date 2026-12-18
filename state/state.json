@@ -57,17 +57,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 25.0,
-"importance": 1,
-"previous": 25.0,
-"title": "NAHB Housing Market Index",
-"ts": 1797433200,
-"value_id": -3831037782
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 3.7,
@@ -211,17 +200,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 54.5,
-"importance": 1,
-"previous": 54.7,
-"title": "Flash Services PMI",
-"ts": 1797432300,
-"value_id": -3092602954
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -29.7,
@@ -296,17 +274,6 @@
 "title": "MPC Official Bank Rate Votes",
 "ts": 1797508800,
 "value_id": -2709606084
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.7,
-"importance": 1,
-"previous": 0.5,
-"title": "Business Inventories m/m",
-"ts": 1797433200,
-"value_id": -2664302063
 },
 {
 "actual": null,
@@ -560,17 +527,6 @@
 "title": "SECO Economic Forecasts",
 "ts": 1797494400,
 "value_id": -325292460
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 54.0,
-"importance": 1,
-"previous": 54.5,
-"title": "Flash Manufacturing PMI",
-"ts": 1797432300,
-"value_id": -201385207
 },
 {
 "actual": null,
@@ -1490,9 +1446,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797603900,
-"price": 3641.01,
-"run": 1797604600
+"candle": 1797606600,
+"price": 3638.26,
+"run": 1797607377
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1511,7 +1467,6 @@
 "slot:2026-12-18:08:00": "done",
 "slot:2026-12-18:14:00": "done",
 "spot_basis_hist": [
-17.22,
 16.16,
 20.43,
 20.65,
@@ -1522,7 +1477,8 @@
 12.76,
 17.57,
 23.23,
-20.8
+20.8,
+16.71
 ],
 "tg_groups": [
 {
