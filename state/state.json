@@ -79,17 +79,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 1.6,
-"importance": 1,
-"previous": -0.3,
-"title": "Core Machinery Orders m/m",
-"ts": 1797378600,
-"value_id": -3913429062
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 0.0,
@@ -197,17 +186,6 @@
 "title": "ANZ Business Confidence",
 "ts": 1797552000,
 "value_id": -3451072822
-},
-{
-"actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": 0.0,
-"title": "MI Leading Index m/m",
-"ts": 1797379320,
-"value_id": -3411748460
 },
 {
 "actual": null,
@@ -714,17 +692,6 @@
 "title": "CBI Industrial Order Expectations",
 "ts": 1797591600,
 "value_id": -1177041361
-},
-{
-"actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": -0.78,
-"importance": 1,
-"previous": -0.77,
-"title": "Trade Balance",
-"ts": 1797378600,
-"value_id": -1132409625
 },
 {
 "actual": null,
@@ -1452,7 +1419,6 @@
 }
 ],
 "state": {
-"brief:2026-12-14": 1,
 "brief:2026-12-15": 1,
 "brief:2026-12-16": 1,
 "brief:2026-12-17": 1,
@@ -1681,18 +1647,15 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797550500,
-"price": 3691.51,
-"run": 1797551290
+"candle": 1797552300,
+"price": 3691.31,
+"run": 1797553215
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
 "newsalert:-3896751421": 1,
 "report:2026-W50": 1,
-"retrained_on": "2026-12-17",
-"slot:2026-12-14:08:00": "done",
-"slot:2026-12-14:14:00": "done",
-"slot:2026-12-14:21:00": "done",
+"retrained_on": "2026-12-18",
 "slot:2026-12-15:08:00": "done",
 "slot:2026-12-15:14:00": "done",
 "slot:2026-12-15:21:00": "done",
@@ -1703,7 +1666,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-22.6,
 19.28,
 14.66,
 19.15,
@@ -1714,7 +1676,8 @@
 18.62,
 20.97,
 20.7,
-17.62
+17.62,
+21.43
 ],
 "tg_groups": [
 {
