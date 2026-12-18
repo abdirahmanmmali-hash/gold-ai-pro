@@ -816,17 +816,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 53.5,
-"importance": 1,
-"previous": 53.7,
-"title": "Flash Manufacturing PMI",
-"ts": 1797381000,
-"value_id": -67985456
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 54.8,
@@ -1647,9 +1636,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797552300,
-"price": 3691.31,
-"run": 1797553215
+"candle": 1797556500,
+"price": 3701.88,
+"run": 1797557399
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1666,7 +1655,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-19.28,
 14.66,
 19.15,
 23.34,
@@ -1677,7 +1665,8 @@
 20.97,
 20.7,
 17.62,
-21.43
+21.43,
+15.42
 ],
 "tg_groups": [
 {
