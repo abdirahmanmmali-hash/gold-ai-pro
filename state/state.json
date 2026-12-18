@@ -222,17 +222,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 2.87,
-"importance": 1,
-"previous": 2.08,
-"title": "Italian Trade Balance",
-"ts": 1797415200,
-"value_id": -3328548097
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": 4.25,
@@ -461,17 +450,6 @@
 "title": "Retail Sales m/m",
 "ts": 1797600600,
 "value_id": -2281789185
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": -5.2,
-"importance": 1,
-"previous": -8.7,
-"title": "Trade Balance",
-"ts": 1797415200,
-"value_id": -2236362235
 },
 {
 "actual": null,
@@ -717,6 +695,48 @@
 }
 ],
 "signals": [
+{
+"closed_at": null,
+"confidence": null,
+"confirmations": null,
+"created_at": 1797590682,
+"day": "2026-12-18",
+"entry": null,
+"entry_high": null,
+"entry_low": null,
+"expires_at": null,
+"filled_at": null,
+"grade": null,
+"id": "2026-12-18-none-14:00",
+"invalid_level": null,
+"invalidation": null,
+"lots": null,
+"measured": null,
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "No setup",
+"notified": "skipped",
+"order_type": "none",
+"quality": null,
+"r": null,
+"regime": null,
+"rr": null,
+"setup": null,
+"side": "NONE",
+"sl": null,
+"source": "slot 14:00",
+"status": "skipped",
+"taken": null,
+"timeframe": null,
+"tp": null,
+"tp1": null,
+"tp2": null,
+"tp3": null,
+"tp_hit": 0,
+"trend": null,
+"why": "poor conditions: volatility dead (0th percentile)"
+},
 {
 "closed_at": null,
 "confidence": null,
@@ -1536,9 +1556,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797587100,
-"price": 3648.08,
-"run": 1797587960
+"candle": 1797589800,
+"price": 3647.16,
+"run": 1797590684
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1555,8 +1575,8 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "slot:2026-12-18:08:00": "done",
+"slot:2026-12-18:14:00": "done",
 "spot_basis_hist": [
-21.43,
 15.42,
 28.43,
 20.46,
@@ -1567,7 +1587,8 @@
 20.43,
 20.65,
 23.23,
-15.42
+15.42,
+15.37
 ],
 "tg_groups": [
 {
