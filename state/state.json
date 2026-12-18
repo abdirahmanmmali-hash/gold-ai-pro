@@ -222,17 +222,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 2.1,
-"importance": 1,
-"previous": 2.4,
-"title": "Crude Oil Inventories",
-"ts": 1797435000,
-"value_id": -2903499625
-},
-{
-"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": 15.48,
@@ -1446,9 +1435,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797606600,
-"price": 3638.26,
-"run": 1797607377
+"candle": 1797609000,
+"price": 3633.46,
+"run": 1797609814
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1467,7 +1456,6 @@
 "slot:2026-12-18:08:00": "done",
 "slot:2026-12-18:14:00": "done",
 "spot_basis_hist": [
-16.16,
 20.43,
 20.65,
 23.23,
@@ -1478,7 +1466,8 @@
 17.57,
 23.23,
 20.8,
-16.71
+16.71,
+10.31
 ],
 "tg_groups": [
 {
