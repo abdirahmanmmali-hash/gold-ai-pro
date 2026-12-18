@@ -246,17 +246,6 @@
 "actual": null,
 "country": "GBP",
 "currency": "GBP",
-"forecast": 4.5,
-"importance": 1,
-"previous": 4.2,
-"title": "RPI y/y",
-"ts": 1797404400,
-"value_id": -3325739163
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
 "forecast": 4.25,
 "importance": 3,
 "previous": 4.0,
@@ -563,28 +552,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -0.5,
-"importance": 1,
-"previous": 2.2,
-"title": "PPI Input m/m",
-"ts": 1797404400,
-"value_id": -1989485515
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -0.1,
-"importance": 1,
-"previous": 0.4,
-"title": "PPI Output m/m",
-"ts": 1797404400,
-"value_id": -1962767189
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -0.1,
@@ -750,17 +717,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 2.9,
-"importance": 1,
-"previous": 2.8,
-"title": "Core CPI y/y",
-"ts": 1797404400,
-"value_id": -448930534
-},
-{
-"actual": null,
 "country": "CHF",
 "currency": "CHF",
 "forecast": null,
@@ -813,17 +769,6 @@
 "title": "Employment Change",
 "ts": 1797467400,
 "value_id": -174038156
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 3.7,
-"importance": 3,
-"previous": 3.6,
-"title": "CPI y/y",
-"ts": 1797404400,
-"value_id": -130755172
 },
 {
 "actual": null,
@@ -1690,9 +1635,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797573300,
-"price": 3671.88,
-"run": 1797574196
+"candle": 1797577500,
+"price": 3670.48,
+"run": 1797578268
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1710,7 +1655,6 @@
 "slot:2026-12-17:21:00": "done",
 "slot:2026-12-18:08:00": "done",
 "spot_basis_hist": [
-18.62,
 20.97,
 20.7,
 17.62,
@@ -1721,7 +1665,8 @@
 17.07,
 15.81,
 17.22,
-16.16
+16.16,
+20.43
 ],
 "tg_groups": [
 {
