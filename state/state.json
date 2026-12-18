@@ -574,17 +574,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 48.1,
-"importance": 2,
-"previous": 46.6,
-"title": "French Flash Services PMI",
-"ts": 1797408900,
-"value_id": -1711135032
-},
-{
-"actual": null,
 "country": "JPY",
 "currency": "JPY",
 "forecast": 1.5,
@@ -780,17 +769,6 @@
 "title": "German Flash Manufacturing PMI",
 "ts": 1797409800,
 "value_id": -54794052
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 47.9,
-"importance": 2,
-"previous": 47.9,
-"title": "French Flash Manufacturing PMI",
-"ts": 1797408900,
-"value_id": -53886710
 },
 {
 "actual": null,
@@ -1631,13 +1609,13 @@
 "short": 24373,
 "weeks": 156
 },
-"cot_at": 1797535764.964341,
+"cot_at": 1797582004.629735,
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797577500,
-"price": 3670.48,
-"run": 1797578268
+"candle": 1797581100,
+"price": 3673.28,
+"run": 1797582005
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1655,7 +1633,6 @@
 "slot:2026-12-17:21:00": "done",
 "slot:2026-12-18:08:00": "done",
 "spot_basis_hist": [
-20.97,
 20.7,
 17.62,
 21.43,
@@ -1666,7 +1643,8 @@
 15.81,
 17.22,
 16.16,
-20.43
+20.43,
+20.65
 ],
 "tg_groups": [
 {
