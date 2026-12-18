@@ -112,6 +112,17 @@
 },
 {
 "actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 3,
+"previous": null,
+"title": "Monetary Policy Statement",
+"ts": 1797562380,
+"value_id": -3762616037
+},
+{
+"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": -0.1,
@@ -472,6 +483,17 @@
 "title": "Retail Sales m/m",
 "ts": 1797577200,
 "value_id": -2297626708
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": 1.5,
+"importance": 3,
+"previous": 1.25,
+"title": "BOJ Policy Rate",
+"ts": 1797562380,
+"value_id": -2296129768
 },
 {
 "actual": null,
@@ -1411,6 +1433,7 @@
 "brief:2026-12-15": 1,
 "brief:2026-12-16": 1,
 "brief:2026-12-17": 1,
+"brief:2026-12-18": 1,
 "broker_offset": 0.0,
 "cot": {
 "change": 8778,
@@ -1636,9 +1659,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797562500,
-"price": 3678.96,
-"run": 1797563212
+"candle": 1797565200,
+"price": 3675.12,
+"run": 1797566005
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1655,7 +1678,6 @@
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
 "spot_basis_hist": [
-23.34,
 21.74,
 19.15,
 23.39,
@@ -1666,7 +1688,8 @@
 21.43,
 15.42,
 28.43,
-20.46
+20.46,
+17.07
 ],
 "tg_groups": [
 {
