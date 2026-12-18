@@ -607,17 +607,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 0.7,
-"importance": 1,
-"previous": -0.5,
-"title": "Tertiary Industry Activity m/m",
-"ts": 1797395400,
-"value_id": -1711250351
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 48.1,
@@ -882,6 +871,48 @@
 }
 ],
 "signals": [
+{
+"closed_at": null,
+"confidence": null,
+"confirmations": null,
+"created_at": 1797568757,
+"day": "2026-12-18",
+"entry": null,
+"entry_high": null,
+"entry_low": null,
+"expires_at": null,
+"filled_at": null,
+"grade": null,
+"id": "2026-12-18-none-08:00",
+"invalid_level": null,
+"invalidation": null,
+"lots": null,
+"measured": null,
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "No setup",
+"notified": "skipped",
+"order_type": "none",
+"quality": null,
+"r": null,
+"regime": null,
+"rr": null,
+"setup": null,
+"side": "NONE",
+"sl": null,
+"source": "slot 08:00",
+"status": "skipped",
+"taken": null,
+"timeframe": null,
+"tp": null,
+"tp1": null,
+"tp2": null,
+"tp3": null,
+"tp_hit": 0,
+"trend": null,
+"why": "poor conditions: volatility dead (5th percentile)"
+},
 {
 "closed_at": null,
 "confidence": null,
@@ -1659,9 +1690,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797565200,
-"price": 3675.12,
-"run": 1797566005
+"candle": 1797567900,
+"price": 3670.6,
+"run": 1797568758
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1677,8 +1708,8 @@
 "slot:2026-12-17:08:00": "done",
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
+"slot:2026-12-18:08:00": "done",
 "spot_basis_hist": [
-21.74,
 19.15,
 23.39,
 18.62,
@@ -1689,7 +1720,8 @@
 15.42,
 28.43,
 20.46,
-17.07
+17.07,
+15.81
 ],
 "tg_groups": [
 {
