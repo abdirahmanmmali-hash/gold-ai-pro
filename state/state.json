@@ -70,17 +70,6 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": 0.0,
-"importance": 3,
-"previous": 0.2,
-"title": "Retail Sales m/m",
-"ts": 1797427800,
-"value_id": -3896751421
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": 25.0,
 "importance": 1,
 "previous": 25.0,
@@ -538,17 +527,6 @@
 "title": "FPI m/m",
 "ts": 1797543900,
 "value_id": -1454696922
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -0.1,
-"importance": 3,
-"previous": 0.6,
-"title": "Core Retail Sales m/m",
-"ts": 1797427800,
-"value_id": -1302867066
 },
 {
 "actual": null,
@@ -1556,9 +1534,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797597900,
-"price": 3657.99,
-"run": 1797598612
+"candle": 1797601200,
+"price": 3645.01,
+"run": 1797601867
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1577,7 +1555,6 @@
 "slot:2026-12-18:08:00": "done",
 "slot:2026-12-18:14:00": "done",
 "spot_basis_hist": [
-17.07,
 15.81,
 17.22,
 16.16,
@@ -1588,7 +1565,8 @@
 15.37,
 16.36,
 12.76,
-17.57
+17.57,
+23.23
 ],
 "tg_groups": [
 {
