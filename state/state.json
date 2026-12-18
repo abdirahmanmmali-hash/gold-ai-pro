@@ -59,17 +59,6 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": 76.7,
-"importance": 1,
-"previous": 76.4,
-"title": "Capacity Utilization Rate",
-"ts": 1797430500,
-"value_id": -3967138101
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": 25.0,
 "importance": 1,
 "previous": 25.0,
@@ -109,17 +98,6 @@
 "title": "NHPI m/m",
 "ts": 1797514200,
 "value_id": -3716118207
-},
-{
-"actual": null,
-"country": "CHF",
-"currency": "CHF",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "SNB Quarterly Bulletin",
-"ts": 1797429600,
-"value_id": -3636494546
 },
 {
 "actual": null,
@@ -268,17 +246,6 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": 0.1,
-"importance": 1,
-"previous": -0.4,
-"title": "Industrial Production m/m",
-"ts": 1797430500,
-"value_id": -2911208428
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": 2.1,
 "importance": 1,
 "previous": 2.4,
@@ -362,17 +329,6 @@
 "title": "German ifo Business Climate",
 "ts": 1797498000,
 "value_id": -2614886624
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "FOMC Member Bowman Speaks",
-"ts": 1797429600,
-"value_id": -2568509516
 },
 {
 "actual": null,
@@ -1534,9 +1490,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797601200,
-"price": 3645.01,
-"run": 1797601867
+"candle": 1797603900,
+"price": 3641.01,
+"run": 1797604600
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1555,7 +1511,6 @@
 "slot:2026-12-18:08:00": "done",
 "slot:2026-12-18:14:00": "done",
 "spot_basis_hist": [
-15.81,
 17.22,
 16.16,
 20.43,
@@ -1566,7 +1521,8 @@
 16.36,
 12.76,
 17.57,
-23.23
+23.23,
+20.8
 ],
 "tg_groups": [
 {
