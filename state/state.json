@@ -398,17 +398,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 54.6,
-"importance": 2,
-"previous": 54.0,
-"title": "German Flash Services PMI",
-"ts": 1797409800,
-"value_id": -2600159688
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -439,17 +428,6 @@
 "title": "Current Account",
 "ts": 1797600600,
 "value_id": -2457862849
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 51.6,
-"importance": 1,
-"previous": 51.2,
-"title": "Flash Services PMI",
-"ts": 1797411600,
-"value_id": -2386670936
 },
 {
 "actual": null,
@@ -640,17 +618,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 52.9,
-"importance": 1,
-"previous": 52.9,
-"title": "Flash Manufacturing PMI",
-"ts": 1797411600,
-"value_id": -1263518367
-},
-{
-"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": -13.0,
@@ -758,17 +725,6 @@
 "title": "Employment Change",
 "ts": 1797467400,
 "value_id": -174038156
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 54.8,
-"importance": 2,
-"previous": 55.0,
-"title": "German Flash Manufacturing PMI",
-"ts": 1797409800,
-"value_id": -54794052
 },
 {
 "actual": null,
@@ -1613,9 +1569,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797581100,
-"price": 3673.28,
-"run": 1797582005
+"candle": 1797584400,
+"price": 3659.08,
+"run": 1797585075
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1633,7 +1589,6 @@
 "slot:2026-12-17:21:00": "done",
 "slot:2026-12-18:08:00": "done",
 "spot_basis_hist": [
-20.7,
 17.62,
 21.43,
 15.42,
@@ -1644,7 +1599,8 @@
 17.22,
 16.16,
 20.43,
-20.65
+20.65,
+23.23
 ],
 "tg_groups": [
 {
