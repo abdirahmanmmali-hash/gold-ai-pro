@@ -101,17 +101,6 @@
 },
 {
 "actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": 0.5,
-"importance": 3,
-"previous": 0.2,
-"title": "GDP q/q",
-"ts": 1797457500,
-"value_id": -3555870929
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 12.3,
@@ -1477,9 +1466,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797628200,
-"price": 3651.33,
-"run": 1797628966
+"candle": 1797630300,
+"price": 3655.71,
+"run": 1797631167
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1499,7 +1488,6 @@
 "slot:2026-12-18:14:00": "done",
 "slot:2026-12-18:21:00": "done",
 "spot_basis_hist": [
-23.23,
 20.8,
 16.71,
 10.31,
@@ -1510,7 +1498,8 @@
 22.03,
 15.47,
 19.37,
-19.76
+19.76,
+16.96
 ],
 "tg_groups": [
 {
