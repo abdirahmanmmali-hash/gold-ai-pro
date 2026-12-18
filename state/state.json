@@ -46,17 +46,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 53.0,
-"importance": 2,
-"previous": 52.0,
-"title": "Flash Services PMI",
-"ts": 1797413400,
-"value_id": -4062848395
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 2.4,
@@ -486,17 +475,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 52.9,
-"importance": 2,
-"previous": 52.7,
-"title": "Flash Manufacturing PMI",
-"ts": 1797413400,
-"value_id": -2235349496
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -43.0,
@@ -560,17 +538,6 @@
 "title": "BOJ Policy Rate",
 "ts": 1797564600,
 "value_id": -1671774169
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 1.0,
-"importance": 1,
-"previous": 1.2,
-"title": "HPI y/y",
-"ts": 1797413400,
-"value_id": -1521174533
 },
 {
 "actual": null,
@@ -1569,9 +1536,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-16": 1,
 "health": {
-"candle": 1797584400,
-"price": 3659.08,
-"run": 1797585075
+"candle": 1797587100,
+"price": 3648.08,
+"run": 1797587960
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1589,7 +1556,6 @@
 "slot:2026-12-17:21:00": "done",
 "slot:2026-12-18:08:00": "done",
 "spot_basis_hist": [
-17.62,
 21.43,
 15.42,
 28.43,
@@ -1600,7 +1566,8 @@
 16.16,
 20.43,
 20.65,
-23.23
+23.23,
+15.42
 ],
 "tg_groups": [
 {
