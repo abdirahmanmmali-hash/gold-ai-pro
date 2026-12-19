@@ -442,17 +442,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": 4.9,
-"importance": 3,
-"previous": 4.9,
-"title": "Unemployment Rate",
-"ts": 1797467400,
-"value_id": -981429180
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -0.4,
@@ -516,17 +505,6 @@
 "title": "Revised UoM Consumer Sentiment",
 "ts": 1797606000,
 "value_id": -182975295
-},
-{
-"actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": 21.5,
-"importance": 3,
-"previous": -43.5,
-"title": "Employment Change",
-"ts": 1797467400,
-"value_id": -174038156
 },
 {
 "actual": null,
@@ -1456,7 +1434,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3656.01,
-"run": 1797639358
+"run": 1797665466
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1472,6 +1450,7 @@
 "slot:2026-12-18:08:00": "done",
 "slot:2026-12-18:14:00": "done",
 "slot:2026-12-18:21:00": "done",
+"slot:2026-12-19:08:00": "missed",
 "spot_basis_hist": [
 20.8,
 16.71,
