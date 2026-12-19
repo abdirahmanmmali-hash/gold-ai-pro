@@ -255,17 +255,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": 5.3,
-"title": "MI Inflation Expectations",
-"ts": 1797465600,
-"value_id": -2619369528
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 90.9,
@@ -1237,7 +1226,6 @@
 }
 ],
 "state": {
-"brief:2026-12-15": 1,
 "brief:2026-12-16": 1,
 "brief:2026-12-17": 1,
 "brief:2026-12-18": 1,
@@ -1468,16 +1456,13 @@
 "health": {
 "candle": 1797630900,
 "price": 3656.01,
-"run": 1797637388
+"run": 1797639358
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
 "newsalert:-3896751421": 1,
 "report:2026-W50": 1,
-"retrained_on": "2026-12-18",
-"slot:2026-12-15:08:00": "done",
-"slot:2026-12-15:14:00": "done",
-"slot:2026-12-15:21:00": "done",
+"retrained_on": "2026-12-19",
 "slot:2026-12-16:08:00": "done",
 "slot:2026-12-16:14:00": "done",
 "slot:2026-12-16:21:00": "done",
