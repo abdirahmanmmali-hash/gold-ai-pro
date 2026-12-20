@@ -431,17 +431,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 2,
-"previous": null,
-"title": "EU Economic Summit",
-"ts": 1797592500,
-"value_id": -1281270049
-},
-{
-"actual": null,
 "country": "JPY",
 "currency": "JPY",
 "forecast": 3.2,
@@ -1531,7 +1520,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797765183
+"run": 1797767320
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
