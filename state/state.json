@@ -13,17 +13,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": null,
-"importance": 3,
-"previous": null,
-"title": "Monetary Policy Statement",
-"ts": 1797562380,
-"value_id": -3762616037
-},
-{
-"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": -1.1,
@@ -87,17 +76,6 @@
 "title": "Retail Sales m/m",
 "ts": 1797577200,
 "value_id": -2297626708
-},
-{
-"actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 1.5,
-"importance": 3,
-"previous": 1.25,
-"title": "BOJ Policy Rate",
-"ts": 1797562380,
-"value_id": -2296129768
 },
 {
 "actual": null,
@@ -1102,7 +1080,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797732968
+"run": 1797735561
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
