@@ -2,6 +2,28 @@
 "calendar": [
 {
 "actual": null,
+"country": "NZD",
+"currency": "NZD",
+"forecast": null,
+"importance": 1,
+"previous": 5.0,
+"title": "Credit Card Spending y/y",
+"ts": 1797818400,
+"value_id": -4231407104
+},
+{
+"actual": null,
+"country": "AUD",
+"currency": "AUD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798146000,
+"value_id": -4179109728
+},
+{
+"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -0.1,
@@ -10,6 +32,61 @@
 "title": "German PPI m/m",
 "ts": 1797577200,
 "value_id": -4091939021
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 655.0,
+"importance": 1,
+"previous": 701.0,
+"title": "New Home Sales",
+"ts": 1798038000,
+"value_id": -4011453358
+},
+{
+"actual": null,
+"country": "NZD",
+"currency": "NZD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798142400,
+"value_id": -3972980291
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": 2.4,
+"importance": 1,
+"previous": 2.4,
+"title": "Unemployment Rate",
+"ts": 1798155000,
+"value_id": -3964709428
+},
+{
+"actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798203600,
+"value_id": -3833693334
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 0.3,
+"importance": 1,
+"previous": 0.7,
+"title": "Personal Income m/m",
+"ts": 1798032600,
+"value_id": -3805987988
 },
 {
 "actual": null,
@@ -24,6 +101,50 @@
 },
 {
 "actual": null,
+"country": "CHF",
+"currency": "CHF",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798182000,
+"value_id": -3422948188
+},
+{
+"actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": -0.1,
+"importance": 1,
+"previous": -0.2,
+"title": "NHPI m/m",
+"ts": 1797946200,
+"value_id": -3361009983
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": 8.0,
+"importance": 1,
+"previous": 9.0,
+"title": "CBI Realized Sales",
+"ts": 1797850800,
+"value_id": -3308848071
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 0.2,
+"importance": 3,
+"previous": 0.3,
+"title": "Core PCE Price Index m/m",
+"ts": 1798032600,
+"value_id": -3250935262
+},
+{
+"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -14.1,
@@ -32,6 +153,17 @@
 "title": "Belgian NBB Business Climate",
 "ts": 1797602400,
 "value_id": -3142591466
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798203600,
+"value_id": -3115606545
 },
 {
 "actual": null,
@@ -46,6 +178,17 @@
 },
 {
 "actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": 0.2,
+"importance": 3,
+"previous": -0.3,
+"title": "GDP m/m",
+"ts": 1798032600,
+"value_id": -2791605346
+},
+{
+"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -54,6 +197,72 @@
 "title": "Revised UoM Inflation Expectations",
 "ts": 1797606000,
 "value_id": -2724469466
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "French Bank Holiday",
+"ts": 1798182060,
+"value_id": -2675113363
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 0.3,
+"importance": 1,
+"previous": 0.3,
+"title": "Personal Spending m/m",
+"ts": 1798032600,
+"value_id": -2672869348
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": 4.0,
+"importance": 1,
+"previous": 4.2,
+"title": "SPPI y/y",
+"ts": 1798069800,
+"value_id": -2644259303
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": -0.5,
+"importance": 1,
+"previous": 0.2,
+"title": "Durable Goods Orders m/m",
+"ts": 1798032600,
+"value_id": -2643071467
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": 10.9,
+"importance": 1,
+"previous": 17.0,
+"title": "Public Sector Net Borrowing",
+"ts": 1797922800,
+"value_id": -2612650083
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "Monetary Policy Meeting Minutes",
+"ts": 1797983400,
+"value_id": -2464525464
 },
 {
 "actual": null,
@@ -79,6 +288,17 @@
 },
 {
 "actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": 3.5,
+"importance": 1,
+"previous": 3.5,
+"title": "5-y Loan Prime Rate",
+"ts": 1797814800,
+"value_id": -2295604319
+},
+{
+"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": -1.4,
@@ -87,6 +307,39 @@
 "title": "Retail Sales m/m",
 "ts": 1797600600,
 "value_id": -2281789185
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 4.0,
+"importance": 1,
+"previous": 3.0,
+"title": "Richmond Manufacturing Index",
+"ts": 1797951600,
+"value_id": -2278690886
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": -2.1,
+"title": "Crude Oil Inventories",
+"ts": 1798039800,
+"value_id": -2215853976
+},
+{
+"actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": 3.0,
+"importance": 1,
+"previous": 3.0,
+"title": "1-y Loan Prime Rate",
+"ts": 1797814800,
+"value_id": -2035787903
 },
 {
 "actual": null,
@@ -101,6 +354,105 @@
 },
 {
 "actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": 0.5,
+"importance": 1,
+"previous": -10.0,
+"title": "Housing Starts y/y",
+"ts": 1798174800,
+"value_id": -1883893239
+},
+{
+"actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "BOC Summary of Deliberations",
+"ts": 1798050600,
+"value_id": -1849433683
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": -17.0,
+"importance": 1,
+"previous": -17.0,
+"title": "Consumer Confidence",
+"ts": 1797865200,
+"value_id": -1764595989
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Italian Bank Holiday",
+"ts": 1798182180,
+"value_id": -1749355988
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 101.6,
+"importance": 2,
+"previous": 103.3,
+"title": "CB Consumer Confidence",
+"ts": 1797951600,
+"value_id": -1728120543
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": 1.3,
+"title": "ADP Weekly Employment Change",
+"ts": 1797945300,
+"value_id": -1725780136
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "German Bank Holiday",
+"ts": 1798182120,
+"value_id": -1614880153
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 190.0,
+"importance": 1,
+"previous": 181.0,
+"title": "Unemployment Claims",
+"ts": 1798119000,
+"value_id": -1540799400
+},
+{
+"actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": null,
+"importance": 1,
+"previous": -2.4,
+"title": "Foreign Direct Investment ytd/y",
+"ts": 1797836520,
+"value_id": -1528132095
+},
+{
+"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 10.2,
@@ -109,6 +461,17 @@
 "title": "Current Account",
 "ts": 1797584400,
 "value_id": -1475103636
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 1.9,
+"importance": 2,
+"previous": 1.9,
+"title": "Final GDP Price Index q/q",
+"ts": 1798032600,
+"value_id": -1374032337
 },
 {
 "actual": null,
@@ -123,6 +486,50 @@
 },
 {
 "actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": 3.2,
+"importance": 2,
+"previous": 2.9,
+"title": "Tokyo Core CPI y/y",
+"ts": 1798155000,
+"value_id": -1260677346
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": -20.1,
+"importance": 1,
+"previous": -19.9,
+"title": "Current Account",
+"ts": 1797922800,
+"value_id": -1240173924
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "API Weekly Statistical Bulletin",
+"ts": 1797975000,
+"value_id": -1231523970
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798185600,
+"value_id": -1202850063
+},
+{
+"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": -13.0,
@@ -131,6 +538,138 @@
 "title": "CBI Industrial Order Expectations",
 "ts": 1797591600,
 "value_id": -1177041361
+},
+{
+"actual": null,
+"country": "AUD",
+"currency": "AUD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "Monetary Policy Meeting Minutes",
+"ts": 1797899400,
+"value_id": -1147525551
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 0.4,
+"importance": 1,
+"previous": 0.5,
+"title": "Core Durable Goods Orders m/m",
+"ts": 1798032600,
+"value_id": -1122178348
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 4.3,
+"importance": 3,
+"previous": 4.3,
+"title": "Final GDP q/q",
+"ts": 1798032600,
+"value_id": -1102582861
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "German Buba Monthly Report",
+"ts": 1797850800,
+"value_id": -1040403251
+},
+{
+"actual": null,
+"country": "AUD",
+"currency": "AUD",
+"forecast": 0.4,
+"importance": 1,
+"previous": 0.4,
+"title": "Private Sector Credit m/m",
+"ts": 1797813000,
+"value_id": -929424396
+},
+{
+"actual": null,
+"country": "CHF",
+"currency": "CHF",
+"forecast": null,
+"importance": 1,
+"previous": 2.3,
+"title": "UBS Economic Expectations",
+"ts": 1798016400,
+"value_id": -828021466
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": -55.0,
+"title": "Natural Gas Storage",
+"ts": 1798045200,
+"value_id": -654600872
+},
+{
+"actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": null,
+"importance": 1,
+"previous": -0.3,
+"title": "CB Leading Index m/m",
+"ts": 1797948000,
+"value_id": -589092506
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": 0.4,
+"importance": 1,
+"previous": 0.4,
+"title": "Revised Business Investment q/q",
+"ts": 1797922800,
+"value_id": -517873917
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 3,
+"previous": null,
+"title": "BOJ Gov Ueda Speaks",
+"ts": 1798074300,
+"value_id": -428918067
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "German Bank Holiday",
+"ts": 1798095720,
+"value_id": -254256007
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": 0.7,
+"importance": 1,
+"previous": 0.7,
+"title": "Final GDP q/q",
+"ts": 1797922800,
+"value_id": -252405648
 },
 {
 "actual": null,
@@ -1058,7 +1597,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797743238
+"run": 1797745418
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
