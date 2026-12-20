@@ -1515,12 +1515,12 @@
 "short": 24321,
 "weeks": 156
 },
-"cot_at": 1797727823.080162,
+"cot_at": 1797772690.634523,
 "data_source": "yahoo",
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797769165
+"run": 1797772691
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
