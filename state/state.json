@@ -486,17 +486,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -13.0,
-"importance": 1,
-"previous": -12.0,
-"title": "CBI Industrial Order Expectations",
-"ts": 1797591600,
-"value_id": -1177041361
-},
-{
-"actual": null,
 "country": "AUD",
 "currency": "AUD",
 "forecast": null,
@@ -1542,7 +1531,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797763247
+"run": 1797765183
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
