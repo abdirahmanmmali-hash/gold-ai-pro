@@ -24,17 +24,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": -0.1,
-"importance": 1,
-"previous": 1.4,
-"title": "German PPI m/m",
-"ts": 1797577200,
-"value_id": -4091939021
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 655.0,
@@ -167,17 +156,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": -29.7,
-"importance": 1,
-"previous": -30.2,
-"title": "German GfK Consumer Climate",
-"ts": 1797577200,
-"value_id": -2938359496
-},
-{
-"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": 0.2,
@@ -274,17 +252,6 @@
 "title": "Current Account",
 "ts": 1797600600,
 "value_id": -2457862849
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -0.3,
-"importance": 2,
-"previous": 0.7,
-"title": "Retail Sales m/m",
-"ts": 1797577200,
-"value_id": -2297626708
 },
 {
 "actual": null,
@@ -681,17 +648,6 @@
 "title": "Revised UoM Consumer Sentiment",
 "ts": 1797606000,
 "value_id": -182975295
-},
-{
-"actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": null,
-"importance": 3,
-"previous": null,
-"title": "BOJ Press Conference",
-"ts": 1797575400,
-"value_id": -51319170
 }
 ],
 "signals": [
@@ -1597,7 +1553,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797747554
+"run": 1797751458
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
