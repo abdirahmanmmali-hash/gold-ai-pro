@@ -1520,7 +1520,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797767320
+"run": 1797769165
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1536,6 +1536,7 @@
 "slot:2026-12-18:21:00": "done",
 "slot:2026-12-19:08:00": "missed",
 "slot:2026-12-20:08:00": "missed",
+"slot:2026-12-20:14:00": "missed",
 "spot_basis_hist": [
 20.8,
 16.71,
