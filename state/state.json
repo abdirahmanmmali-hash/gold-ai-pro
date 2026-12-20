@@ -420,17 +420,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 10.2,
-"importance": 1,
-"previous": 12.5,
-"title": "Current Account",
-"ts": 1797584400,
-"value_id": -1475103636
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 1.9,
@@ -1553,7 +1542,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797756850
+"run": 1797758968
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
