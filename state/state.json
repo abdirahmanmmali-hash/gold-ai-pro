@@ -101,17 +101,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 1.5,
-"importance": 3,
-"previous": 1.25,
-"title": "BOJ Policy Rate",
-"ts": 1797564600,
-"value_id": -1671774169
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 10.2,
@@ -142,17 +131,6 @@
 "title": "CBI Industrial Order Expectations",
 "ts": 1797591600,
 "value_id": -1177041361
-},
-{
-"actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": null,
-"importance": 3,
-"previous": null,
-"title": "Monetary Policy Statement",
-"ts": 1797564600,
-"value_id": -188604892
 },
 {
 "actual": null,
@@ -1080,7 +1058,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797735561
+"run": 1797738094
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
