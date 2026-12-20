@@ -145,17 +145,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 2,
-"previous": 3.5,
-"title": "Revised UoM Inflation Expectations",
-"ts": 1797606000,
-"value_id": -2724469466
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -263,17 +252,6 @@
 "title": "1-y Loan Prime Rate",
 "ts": 1797814800,
 "value_id": -2035787903
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -0.1,
-"importance": 1,
-"previous": -0.3,
-"title": "CB Leading Index m/m",
-"ts": 1797606000,
-"value_id": -1886411120
 },
 {
 "actual": null,
@@ -560,17 +538,6 @@
 "title": "Final GDP q/q",
 "ts": 1797922800,
 "value_id": -252405648
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 55.8,
-"importance": 2,
-"previous": 55.7,
-"title": "Revised UoM Consumer Sentiment",
-"ts": 1797606000,
-"value_id": -182975295
 }
 ],
 "signals": [
@@ -1476,7 +1443,7 @@
 "health": {
 "candle": 1797630900,
 "price": 3658.81,
-"run": 1797776177
+"run": 1797778932
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
