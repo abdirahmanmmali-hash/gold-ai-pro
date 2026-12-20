@@ -2,39 +2,6 @@
 "calendar": [
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "MPC Member Mann Speaks",
-"ts": 1797534000,
-"value_id": -4235399310
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 1.26,
-"importance": 1,
-"previous": 1.31,
-"title": "Housing Starts",
-"ts": 1797514200,
-"value_id": -4210241223
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 3,
-"previous": null,
-"title": "Monetary Policy Statement",
-"ts": 1797513300,
-"value_id": -4145704077
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": -0.1,
@@ -43,28 +10,6 @@
 "title": "German PPI m/m",
 "ts": 1797577200,
 "value_id": -4091939021
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 2.4,
-"importance": 1,
-"previous": 2.4,
-"title": "Final Core CPI y/y",
-"ts": 1797501600,
-"value_id": -3987582049
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 3.7,
-"importance": 1,
-"previous": 3.7,
-"title": "Final CPI y/y",
-"ts": 1797501600,
-"value_id": -3780778955
 },
 {
 "actual": null,
@@ -81,100 +26,12 @@
 "actual": null,
 "country": "CAD",
 "currency": "CAD",
-"forecast": -0.1,
-"importance": 1,
-"previous": -0.2,
-"title": "NHPI m/m",
-"ts": 1797514200,
-"value_id": -3716118207
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "BOE Inflation Letter",
-"ts": 1797508800,
-"value_id": -3611716794
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 12.3,
-"importance": 2,
-"previous": 6.3,
-"title": "Philly Fed Manufacturing Index",
-"ts": 1797514200,
-"value_id": -3474812243
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
 "forecast": -1.1,
 "importance": 1,
 "previous": 1.0,
 "title": "Core Retail Sales m/m",
 "ts": 1797600600,
 "value_id": -3470734236
-},
-{
-"actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 1,
-"previous": 57.0,
-"title": "ANZ Business Confidence",
-"ts": 1797552000,
-"value_id": -3451072822
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": -2.3,
-"importance": 1,
-"previous": -1.0,
-"title": "RMPI m/m",
-"ts": 1797514200,
-"value_id": -3389930549
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 2,
-"previous": null,
-"title": "EU Economic Summit",
-"ts": 1797506100,
-"value_id": -3374709979
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 195.0,
-"importance": 1,
-"previous": 193.0,
-"title": "Unemployment Claims",
-"ts": 1797514200,
-"value_id": -3353445868
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 4.25,
-"importance": 3,
-"previous": 4.0,
-"title": "Official Bank Rate",
-"ts": 1797508800,
-"value_id": -3186880143
 },
 {
 "actual": null,
@@ -200,39 +57,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": -0.1,
-"importance": 1,
-"previous": 0.3,
-"title": "IPPI m/m",
-"ts": 1797514200,
-"value_id": -2930970594
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": 15.48,
-"importance": 1,
-"previous": 19.46,
-"title": "Foreign Securities Purchases",
-"ts": 1797514200,
-"value_id": -2798268317
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 1.31,
-"importance": 1,
-"previous": 1.3,
-"title": "Building Permits",
-"ts": 1797514200,
-"value_id": -2750714297
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -244,39 +68,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 5.0,
-"importance": 3,
-"previous": 9.0,
-"title": "MPC Official Bank Rate Votes",
-"ts": 1797508800,
-"value_id": -2709606084
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 90.9,
-"importance": 1,
-"previous": 90.6,
-"title": "German ifo Business Climate",
-"ts": 1797498000,
-"value_id": -2614886624
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": -0.1,
-"importance": 1,
-"previous": -0.2,
-"title": "NHPI m/m",
-"ts": 1797518100,
-"value_id": -2515498848
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -328.0,
@@ -285,17 +76,6 @@
 "title": "Current Account",
 "ts": 1797600600,
 "value_id": -2457862849
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 3,
-"previous": null,
-"title": "ECB Press Conference",
-"ts": 1797515100,
-"value_id": -2372862691
 },
 {
 "actual": null,
@@ -334,56 +114,12 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": -43.0,
-"importance": 1,
-"previous": -23.0,
-"title": "Natural Gas Storage",
-"ts": 1797521400,
-"value_id": -2234422713
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.2,
-"importance": 1,
-"previous": -4.7,
-"title": "Pending Home Sales m/m",
-"ts": 1797519600,
-"value_id": -2123265614
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 2.9,
-"importance": 3,
-"previous": 2.65,
-"title": "Main Refinancing Rate",
-"ts": 1797513300,
-"value_id": -2067199158
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": -0.1,
 "importance": 1,
 "previous": -0.3,
 "title": "CB Leading Index m/m",
 "ts": 1797606000,
 "value_id": -1886411120
-},
-{
-"actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 2.6,
-"importance": 1,
-"previous": 2.2,
-"title": "National Core CPI y/y",
-"ts": 1797550200,
-"value_id": -1781212207
 },
 {
 "actual": null,
@@ -409,17 +145,6 @@
 },
 {
 "actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 1,
-"previous": -0.4,
-"title": "FPI m/m",
-"ts": 1797543900,
-"value_id": -1454696922
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -439,50 +164,6 @@
 "title": "CBI Industrial Order Expectations",
 "ts": 1797591600,
 "value_id": -1177041361
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -0.4,
-"importance": 1,
-"previous": 1.1,
-"title": "Import Prices m/m",
-"ts": 1797514200,
-"value_id": -978300763
-},
-{
-"actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": -1630.0,
-"importance": 1,
-"previous": -2772.0,
-"title": "Trade Balance",
-"ts": 1797543900,
-"value_id": -627324953
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": null,
-"importance": 3,
-"previous": null,
-"title": "Monetary Policy Summary",
-"ts": 1797508800,
-"value_id": -604898681
-},
-{
-"actual": null,
-"country": "CHF",
-"currency": "CHF",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "SECO Economic Forecasts",
-"ts": 1797494400,
-"value_id": -325292460
 },
 {
 "actual": null,
@@ -516,17 +197,6 @@
 "title": "BOJ Press Conference",
 "ts": 1797575400,
 "value_id": -51319170
-},
-{
-"actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -21.0,
-"importance": 1,
-"previous": -22.0,
-"title": "GfK Consumer Confidence",
-"ts": 1797552060,
-"value_id": -33749534
 }
 ],
 "signals": [
@@ -1204,7 +874,6 @@
 }
 ],
 "state": {
-"brief:2026-12-16": 1,
 "brief:2026-12-17": 1,
 "brief:2026-12-18": 1,
 "broker_offset": 0.0,
@@ -1428,22 +1097,18 @@
 "short": 24321,
 "weeks": 156
 },
-"cot_at": 1797627005.0827074,
+"cot_at": 1797727823.080162,
 "data_source": "yahoo",
-"dayend:2026-12-16": 1,
 "health": {
 "candle": 1797630900,
-"price": 3656.01,
-"run": 1797665466
+"price": 3658.81,
+"run": 1797727824
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
 "newsalert:-3896751421": 1,
 "report:2026-W50": 1,
-"retrained_on": "2026-12-19",
-"slot:2026-12-16:08:00": "done",
-"slot:2026-12-16:14:00": "done",
-"slot:2026-12-16:21:00": "done",
+"retrained_on": "2026-12-20",
 "slot:2026-12-17:08:00": "done",
 "slot:2026-12-17:14:00": "done",
 "slot:2026-12-17:21:00": "done",
