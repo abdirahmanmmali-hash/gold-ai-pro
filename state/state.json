@@ -475,6 +475,17 @@
 },
 {
 "actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": null,
+"importance": 1,
+"previous": -2.4,
+"title": "Foreign Direct Investment ytd/y",
+"ts": 1797922920,
+"value_id": -726787545
+},
+{
+"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -541,6 +552,48 @@
 }
 ],
 "signals": [
+{
+"closed_at": null,
+"confidence": null,
+"confirmations": null,
+"created_at": 1797828259,
+"day": "2026-12-21",
+"entry": null,
+"entry_high": null,
+"entry_low": null,
+"expires_at": null,
+"filled_at": null,
+"grade": null,
+"id": "2026-12-21-none-08:00",
+"invalid_level": null,
+"invalidation": null,
+"lots": null,
+"measured": null,
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "No setup",
+"notified": "skipped",
+"order_type": "none",
+"quality": null,
+"r": null,
+"regime": null,
+"rr": null,
+"setup": null,
+"side": "NONE",
+"sl": null,
+"source": "slot 08:00",
+"status": "skipped",
+"taken": null,
+"timeframe": null,
+"tp": null,
+"tp1": null,
+"tp2": null,
+"tp3": null,
+"tp_hit": 0,
+"trend": null,
+"why": "poor conditions: volatility dead (6th percentile)"
+},
 {
 "closed_at": null,
 "confidence": null,
@@ -1442,9 +1495,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-20": 1,
 "health": {
-"candle": 1797823800,
-"price": 3647.81,
-"run": 1797824452
+"candle": 1797827400,
+"price": 3659.52,
+"run": 1797828260
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1459,8 +1512,8 @@
 "slot:2026-12-20:08:00": "missed",
 "slot:2026-12-20:14:00": "missed",
 "slot:2026-12-20:21:00": "missed",
+"slot:2026-12-21:08:00": "done",
 "spot_basis_hist": [
-19.57,
 18.81,
 22.03,
 15.47,
@@ -1471,7 +1524,8 @@
 12.4,
 21.96,
 22.29,
-15.59
+15.59,
+11.15
 ],
 "tg_groups": [
 {
