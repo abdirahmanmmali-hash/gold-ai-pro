@@ -134,6 +134,17 @@
 },
 {
 "actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 1,
+"previous": 2.3,
+"title": "BOJ Core CPI y/y",
+"ts": 1797915600,
+"value_id": -3109842629
+},
+{
+"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": 0.2,
@@ -1537,9 +1548,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-20": 1,
 "health": {
-"candle": 1797847500,
-"price": 3646.65,
-"run": 1797848332
+"candle": 1797850800,
+"price": 3643.4,
+"run": 1797851437
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1557,7 +1568,6 @@
 "slot:2026-12-21:08:00": "done",
 "slot:2026-12-21:14:00": "done",
 "spot_basis_hist": [
-16.96,
 16.74,
 12.4,
 21.96,
@@ -1568,7 +1578,8 @@
 15.58,
 22.99,
 16.47,
-17.21
+17.21,
+12.05
 ],
 "tg_groups": [
 {
