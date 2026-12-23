@@ -2,17 +2,6 @@
 "calendar": [
 {
 "actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 1,
-"previous": 5.0,
-"title": "Credit Card Spending y/y",
-"ts": 1797818400,
-"value_id": -4231407104
-},
-{
-"actual": null,
 "country": "AUD",
 "currency": "AUD",
 "forecast": null,
@@ -1706,9 +1695,9 @@
 "dayend:2026-12-20": 1,
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1797988800,
-"price": 3599.35,
-"run": 1797989527
+"candle": 1797992100,
+"price": 3609.15,
+"run": 1797992730
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1726,7 +1715,6 @@
 "slot:2026-12-22:14:00": "done",
 "slot:2026-12-22:21:00": "done",
 "spot_basis_hist": [
-18.23,
 14.22,
 13.14,
 17.59,
@@ -1737,7 +1725,8 @@
 16.16,
 15.69,
 13.98,
-17.83
+17.83,
+16.39
 ],
 "tg_groups": [
 {
