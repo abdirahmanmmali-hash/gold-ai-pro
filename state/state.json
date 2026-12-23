@@ -222,17 +222,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 3.5,
-"importance": 1,
-"previous": 3.5,
-"title": "5-y Loan Prime Rate",
-"ts": 1797814800,
-"value_id": -2295604319
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 4.0,
@@ -252,17 +241,6 @@
 "title": "Crude Oil Inventories",
 "ts": 1798039800,
 "value_id": -2215853976
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 3.0,
-"importance": 1,
-"previous": 3.0,
-"title": "1-y Loan Prime Rate",
-"ts": 1797814800,
-"value_id": -2035787903
 },
 {
 "actual": null,
@@ -472,17 +450,6 @@
 "title": "German Buba Monthly Report",
 "ts": 1797850800,
 "value_id": -1040403251
-},
-{
-"actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": 0.4,
-"importance": 1,
-"previous": 0.4,
-"title": "Private Sector Credit m/m",
-"ts": 1797813000,
-"value_id": -929424396
 },
 {
 "actual": null,
@@ -1739,9 +1706,9 @@
 "dayend:2026-12-20": 1,
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1797984300,
-"price": 3603.08,
-"run": 1797985037
+"candle": 1797988800,
+"price": 3599.35,
+"run": 1797989527
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1759,7 +1726,6 @@
 "slot:2026-12-22:14:00": "done",
 "slot:2026-12-22:21:00": "done",
 "spot_basis_hist": [
-14.2,
 18.23,
 14.22,
 13.14,
@@ -1770,7 +1736,8 @@
 15.41,
 16.16,
 15.69,
-13.98
+13.98,
+17.83
 ],
 "tg_groups": [
 {
