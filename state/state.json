@@ -90,17 +90,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": 8.0,
-"importance": 1,
-"previous": 9.0,
-"title": "CBI Realized Sales",
-"ts": 1797850800,
-"value_id": -3308848071
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 0.2,
@@ -417,17 +406,6 @@
 "title": "Final GDP q/q",
 "ts": 1798032600,
 "value_id": -1102582861
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "German Buba Monthly Report",
-"ts": 1797850800,
-"value_id": -1040403251
 },
 {
 "actual": null,
@@ -1780,9 +1758,9 @@
 "dayend:2026-12-20": 1,
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1798021500,
-"price": 3603.86,
-"run": 1798022379
+"candle": 1798024500,
+"price": 3608.3,
+"run": 1798025109
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1802,7 +1780,6 @@
 "slot:2026-12-23:08:00": "done",
 "slot:2026-12-23:14:00": "done",
 "spot_basis_hist": [
-13.98,
 17.83,
 16.39,
 13.98,
@@ -1813,7 +1790,8 @@
 18.57,
 14.05,
 16.17,
-11.21
+11.21,
+14.79
 ],
 "tg_groups": [
 {
