@@ -246,17 +246,6 @@
 "actual": null,
 "country": "EUR",
 "currency": "EUR",
-"forecast": -17.0,
-"importance": 1,
-"previous": -17.0,
-"title": "Consumer Confidence",
-"ts": 1797865200,
-"value_id": -1764595989
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
 "forecast": null,
 "importance": 0,
 "previous": null,
@@ -1769,9 +1758,9 @@
 "dayend:2026-12-20": 1,
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1798034700,
-"price": 3581.0,
-"run": 1798035535
+"candle": 1798038000,
+"price": 3578.48,
+"run": 1798038830
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1793,7 +1782,6 @@
 "slot:2026-12-23:08:00": "done",
 "slot:2026-12-23:14:00": "done",
 "spot_basis_hist": [
-15.02,
 12.75,
 10.07,
 16.49,
@@ -1804,7 +1792,8 @@
 14.79,
 13.85,
 17.68,
-15.02
+15.02,
+14.01
 ],
 "tg_groups": [
 {
