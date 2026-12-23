@@ -409,6 +409,17 @@
 },
 {
 "actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 190.0,
+"importance": 1,
+"previous": 181.0,
+"title": "Unemployment Claims",
+"ts": 1798032600,
+"value_id": -969326802
+},
+{
+"actual": null,
 "country": "CHF",
 "currency": "CHF",
 "forecast": null,
@@ -1758,9 +1769,9 @@
 "dayend:2026-12-20": 1,
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1798030800,
-"price": 3601.38,
-"run": 1798031697
+"candle": 1798034700,
+"price": 3581.0,
+"run": 1798035535
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1782,7 +1793,6 @@
 "slot:2026-12-23:08:00": "done",
 "slot:2026-12-23:14:00": "done",
 "spot_basis_hist": [
-13.98,
 15.02,
 12.75,
 10.07,
@@ -1793,7 +1803,8 @@
 11.21,
 14.79,
 13.85,
-17.68
+17.68,
+15.02
 ],
 "tg_groups": [
 {
