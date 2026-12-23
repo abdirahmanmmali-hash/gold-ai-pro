@@ -327,17 +327,6 @@
 "importance": 1,
 "previous": -2.4,
 "title": "Foreign Direct Investment ytd/y",
-"ts": 1797836520,
-"value_id": -1528132095
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": null,
-"importance": 1,
-"previous": -2.4,
-"title": "Foreign Direct Investment ytd/y",
 "ts": 1798009320,
 "value_id": -1514181967
 },
@@ -494,6 +483,17 @@
 "title": "Revised Business Investment q/q",
 "ts": 1797922800,
 "value_id": -517873917
+},
+{
+"actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": null,
+"importance": 1,
+"previous": -2.4,
+"title": "Foreign Direct Investment ytd/y",
+"ts": 1798095720,
+"value_id": -445636700
 },
 {
 "actual": null,
@@ -1738,9 +1738,9 @@
 "dayend:2026-12-20": 1,
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1798008600,
-"price": 3595.15,
-"run": 1798009207
+"candle": 1798012500,
+"price": 3608.35,
+"run": 1798013358
 },
 "kill_switch": false,
 "newsalert:-1302867066": 1,
@@ -1759,7 +1759,6 @@
 "slot:2026-12-22:21:00": "done",
 "slot:2026-12-23:08:00": "done",
 "spot_basis_hist": [
-18.39,
 15.41,
 16.16,
 15.69,
@@ -1770,7 +1769,8 @@
 15.02,
 12.75,
 10.07,
-16.49
+16.49,
+18.57
 ],
 "tg_groups": [
 {
