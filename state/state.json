@@ -169,17 +169,6 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": 4.0,
-"importance": 1,
-"previous": 3.0,
-"title": "Richmond Manufacturing Index",
-"ts": 1797951600,
-"value_id": -2278690886
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": -0.9,
 "importance": 1,
 "previous": -2.1,
@@ -241,17 +230,6 @@
 "title": "Italian Bank Holiday",
 "ts": 1798182180,
 "value_id": -1749355988
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 101.6,
-"importance": 2,
-"previous": 103.3,
-"title": "CB Consumer Confidence",
-"ts": 1797951600,
-"value_id": -1728120543
 },
 {
 "actual": null,
@@ -1765,9 +1743,9 @@
 "data_source": "yahoo",
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1798088100,
-"price": 3642.59,
-"run": 1798122820
+"candle": 1798125300,
+"price": 3647.99,
+"run": 1798126001
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1789,7 +1767,6 @@
 "slot:2026-12-24:08:00": "done",
 "slot:2026-12-24:14:00": "missed",
 "spot_basis_hist": [
-15.25,
 14.76,
 15.25,
 11.09,
@@ -1800,7 +1777,8 @@
 15.07,
 16.7,
 9.42,
-13.16
+13.16,
+18.11
 ],
 "tg_groups": [
 {
