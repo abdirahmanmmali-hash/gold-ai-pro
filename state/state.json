@@ -365,17 +365,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "Monetary Policy Meeting Minutes",
-"ts": 1797899400,
-"value_id": -1147525551
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 0.4,
@@ -1799,9 +1788,9 @@
 "data_source": "yahoo",
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1798070400,
-"price": 3617.62,
-"run": 1798071195
+"candle": 1798074900,
+"price": 3616.42,
+"run": 1798075638
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1821,7 +1810,6 @@
 "slot:2026-12-23:14:00": "done",
 "slot:2026-12-23:21:00": "done",
 "spot_basis_hist": [
-15.02,
 14.01,
 17.74,
 13.58,
@@ -1832,7 +1820,8 @@
 11.09,
 13.69,
 18.6,
-13.05
+13.05,
+23.11
 ],
 "tg_groups": [
 {
