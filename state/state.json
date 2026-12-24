@@ -112,17 +112,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": null,
-"importance": 1,
-"previous": 2.3,
-"title": "BOJ Core CPI y/y",
-"ts": 1797915600,
-"value_id": -3109842629
-},
-{
-"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": 0.2,
@@ -241,6 +230,17 @@
 "title": "BOC Summary of Deliberations",
 "ts": 1798050600,
 "value_id": -1849433683
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 3,
+"previous": null,
+"title": "BOJ Gov Ueda Speaks",
+"ts": 1798083840,
+"value_id": -1848524992
 },
 {
 "actual": null,
@@ -1842,9 +1842,9 @@
 "data_source": "yahoo",
 "daywarn:2026-12-22": 1,
 "health": {
-"candle": 1798085100,
-"price": 3633.29,
-"run": 1798085777
+"candle": 1798088100,
+"price": 3642.59,
+"run": 1798089316
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1865,7 +1865,6 @@
 "slot:2026-12-23:21:00": "done",
 "slot:2026-12-24:08:00": "done",
 "spot_basis_hist": [
-10.48,
 15.25,
 14.76,
 15.25,
@@ -1876,7 +1875,8 @@
 23.11,
 15.07,
 16.7,
-9.42
+9.42,
+13.16
 ],
 "tg_groups": [
 {
