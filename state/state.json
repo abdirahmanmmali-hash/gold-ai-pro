@@ -13,17 +13,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 655.0,
-"importance": 1,
-"previous": 701.0,
-"title": "New Home Sales",
-"ts": 1798038000,
-"value_id": -4011453358
-},
-{
-"actual": null,
 "country": "NZD",
 "currency": "NZD",
 "forecast": null,
@@ -1643,7 +1632,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798208333
+"run": 1798211003
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
