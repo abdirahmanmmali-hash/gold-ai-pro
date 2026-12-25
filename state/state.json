@@ -123,17 +123,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": null,
-"importance": 1,
-"previous": null,
-"title": "BOC Summary of Deliberations",
-"ts": 1798050600,
-"value_id": -1849433683
-},
-{
-"actual": null,
 "country": "JPY",
 "currency": "JPY",
 "forecast": null,
@@ -1610,7 +1599,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798221223
+"run": 1798223789
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
