@@ -244,17 +244,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": null,
-"importance": 1,
-"previous": -2.4,
-"title": "Foreign Direct Investment ytd/y",
-"ts": 1798009320,
-"value_id": -1514181967
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 1.9,
@@ -384,17 +373,6 @@
 "title": "German Bank Holiday",
 "ts": 1798095720,
 "value_id": -254256007
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": -0.4,
-"importance": 1,
-"previous": 1.8,
-"title": "German Import Prices m/m",
-"ts": 1798009200,
-"value_id": -48959776
 }
 ],
 "signals": [
@@ -1764,7 +1742,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798180479
+"run": 1798184887
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
