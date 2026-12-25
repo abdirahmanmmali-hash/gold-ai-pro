@@ -101,17 +101,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -0.9,
-"importance": 1,
-"previous": -2.1,
-"title": "Crude Oil Inventories",
-"ts": 1798039800,
-"value_id": -2215853976
-},
-{
-"actual": null,
 "country": "CNY",
 "currency": "CNY",
 "forecast": null,
@@ -1632,7 +1621,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798211003
+"run": 1798213577
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
