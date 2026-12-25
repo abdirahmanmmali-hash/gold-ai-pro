@@ -1758,13 +1758,13 @@
 "short": 23643,
 "weeks": 156
 },
-"cot_at": 1798129156.077968,
+"cot_at": 1798173723.3964016,
 "data_source": "yahoo",
 "daywarn:2026-12-22": 1,
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798170607
+"run": 1798173724
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
