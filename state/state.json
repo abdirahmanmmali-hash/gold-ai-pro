@@ -156,6 +156,17 @@
 },
 {
 "actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": null,
+"importance": 1,
+"previous": -2.4,
+"title": "Foreign Direct Investment ytd/y",
+"ts": 1798189200,
+"value_id": -2459436448
+},
+{
+"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": -0.9,
@@ -1731,7 +1742,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798196814
+"run": 1798199199
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
