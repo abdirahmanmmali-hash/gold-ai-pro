@@ -211,17 +211,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -100.0,
-"importance": 1,
-"previous": -55.0,
-"title": "Natural Gas Storage",
-"ts": 1798045200,
-"value_id": -654600872
-},
-{
-"actual": null,
 "country": "CNY",
 "currency": "CNY",
 "forecast": null,
@@ -1615,13 +1604,13 @@
 "short": 23643,
 "weeks": 156
 },
-"cot_at": 1798173723.3964016,
+"cot_at": 1798218896.8439732,
 "data_source": "yahoo",
 "daywarn:2026-12-22": 1,
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798216127
+"run": 1798218898
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
