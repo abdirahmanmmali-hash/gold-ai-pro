@@ -57,17 +57,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.3,
-"importance": 1,
-"previous": 0.7,
-"title": "Personal Income m/m",
-"ts": 1798032600,
-"value_id": -3805987988
-},
-{
-"actual": null,
 "country": "CHF",
 "currency": "CHF",
 "forecast": null,
@@ -76,17 +65,6 @@
 "title": "Bank Holiday",
 "ts": 1798182000,
 "value_id": -3422948188
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.2,
-"importance": 3,
-"previous": 0.3,
-"title": "Core PCE Price Index m/m",
-"ts": 1798032600,
-"value_id": -3250935262
 },
 {
 "actual": null,
@@ -101,17 +79,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": 0.2,
-"importance": 3,
-"previous": -0.3,
-"title": "GDP m/m",
-"ts": 1798032600,
-"value_id": -2791605346
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -123,17 +90,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.3,
-"importance": 1,
-"previous": 0.3,
-"title": "Personal Spending m/m",
-"ts": 1798032600,
-"value_id": -2672869348
-},
-{
-"actual": null,
 "country": "JPY",
 "currency": "JPY",
 "forecast": 4.0,
@@ -142,17 +98,6 @@
 "title": "SPPI y/y",
 "ts": 1798069800,
 "value_id": -2644259303
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -0.7,
-"importance": 1,
-"previous": 0.2,
-"title": "Durable Goods Orders m/m",
-"ts": 1798032600,
-"value_id": -2643071467
 },
 {
 "actual": null,
@@ -255,17 +200,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 1.9,
-"importance": 2,
-"previous": 1.9,
-"title": "Final GDP Price Index q/q",
-"ts": 1798032600,
-"value_id": -1374032337
-},
-{
-"actual": null,
 "country": "JPY",
 "currency": "JPY",
 "forecast": 3.2,
@@ -288,28 +222,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.4,
-"importance": 1,
-"previous": 0.5,
-"title": "Core Durable Goods Orders m/m",
-"ts": 1798032600,
-"value_id": -1122178348
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 4.3,
-"importance": 3,
-"previous": 4.3,
-"title": "Final GDP q/q",
-"ts": 1798032600,
-"value_id": -1102582861
-},
-{
-"actual": null,
 "country": "JPY",
 "currency": "JPY",
 "forecast": null,
@@ -318,17 +230,6 @@
 "title": "BOJ Gov Ueda Speaks",
 "ts": 1798086900,
 "value_id": -1012801471
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 190.0,
-"importance": 1,
-"previous": 181.0,
-"title": "Unemployment Claims",
-"ts": 1798032600,
-"value_id": -969326802
 },
 {
 "actual": null,
@@ -1742,7 +1643,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798205271
+"run": 1798208333
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
