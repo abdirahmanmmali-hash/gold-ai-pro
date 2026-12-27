@@ -68,17 +68,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 0.5,
-"importance": 1,
-"previous": -10.0,
-"title": "Housing Starts y/y",
-"ts": 1798174800,
-"value_id": -1883893239
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -1475,7 +1464,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798345484
+"run": 1798348654
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
