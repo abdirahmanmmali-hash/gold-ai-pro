@@ -2,39 +2,6 @@
 "calendar": [
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798146000,
-"value_id": -4179109728
-},
-{
-"actual": null,
-"country": "NZD",
-"currency": "NZD",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798142400,
-"value_id": -3972980291
-},
-{
-"actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 2.4,
-"importance": 1,
-"previous": 2.4,
-"title": "Unemployment Rate",
-"ts": 1798155000,
-"value_id": -3964709428
-},
-{
-"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": null,
@@ -131,28 +98,6 @@
 "title": "German Bank Holiday",
 "ts": 1798182120,
 "value_id": -1614880153
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 190.0,
-"importance": 1,
-"previous": 181.0,
-"title": "Unemployment Claims",
-"ts": 1798119000,
-"value_id": -1540799400
-},
-{
-"actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": 3.2,
-"importance": 2,
-"previous": 2.9,
-"title": "Tokyo Core CPI y/y",
-"ts": 1798155000,
-"value_id": -1260677346
 },
 {
 "actual": null,
@@ -1303,7 +1248,6 @@
 }
 ],
 "state": {
-"brief:2026-12-23": 1,
 "brief:2026-12-24": 1,
 "broker_offset": 0.0,
 "cot": {
@@ -1526,12 +1470,12 @@
 "short": 23643,
 "weeks": 156
 },
-"cot_at": 1798270819.500739,
+"cot_at": 1798332875.9289796,
 "data_source": "yahoo",
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798270820
+"run": 1798332877
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1540,10 +1484,7 @@
 "newsalert:-3896751421": 1,
 "report:2026-W50": 1,
 "report:2026-W51": 1,
-"retrained_on": "2026-12-26",
-"slot:2026-12-23:08:00": "done",
-"slot:2026-12-23:14:00": "done",
-"slot:2026-12-23:21:00": "done",
+"retrained_on": "2026-12-27",
 "slot:2026-12-24:08:00": "done",
 "slot:2026-12-24:14:00": "missed",
 "slot:2026-12-24:21:00": "done",
