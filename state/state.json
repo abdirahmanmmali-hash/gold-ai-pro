@@ -1769,10 +1769,11 @@
 },
 "cot_at": 1798378328.3795671,
 "data_source": "yahoo",
+"dayend:2026-12-27": 1,
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798398723
+"run": 1798401043
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
