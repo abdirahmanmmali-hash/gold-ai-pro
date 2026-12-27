@@ -46,17 +46,6 @@
 },
 {
 "actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798203600,
-"value_id": -3833693334
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -98,17 +87,6 @@
 "title": "Nationwide HPI m/m",
 "ts": 1798614000,
 "value_id": -3240468220
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798203600,
-"value_id": -3115606545
 },
 {
 "actual": null,
@@ -1789,12 +1767,12 @@
 "short": 23643,
 "weeks": 156
 },
-"cot_at": 1798332875.9289796,
+"cot_at": 1798378328.3795671,
 "data_source": "yahoo",
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798375281
+"run": 1798378328
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
