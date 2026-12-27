@@ -299,17 +299,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798185600,
-"value_id": -1202850063
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -1816,7 +1805,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798357635
+"run": 1798360175
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1825,6 +1814,7 @@
 "newsalert:-3896751421": 1,
 "report:2026-W50": 1,
 "report:2026-W51": 1,
+"report:2026-W52": 1,
 "retrained_on": "2026-12-27",
 "slot:2026-12-24:08:00": "done",
 "slot:2026-12-24:14:00": "missed",
