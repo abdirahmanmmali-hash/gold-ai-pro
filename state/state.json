@@ -2,6 +2,50 @@
 "calendar": [
 {
 "actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": -145.7,
+"importance": 1,
+"previous": -149.5,
+"title": "Goods Trade Balance",
+"ts": 1798464600,
+"value_id": -4276418408
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "BOJ Summary of Opinions",
+"ts": 1798415400,
+"value_id": -4168373108
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": 1.3,
+"importance": 1,
+"previous": -1.6,
+"title": "Prelim Industrial Production m/m",
+"ts": 1798415400,
+"value_id": -4101499309
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": 3.7,
+"importance": 1,
+"previous": 4.1,
+"title": "Spanish Flash CPI y/y",
+"ts": 1798617600,
+"value_id": -3950408215
+},
+{
+"actual": null,
 "country": "CAD",
 "currency": "CAD",
 "forecast": null,
@@ -10,6 +54,17 @@
 "title": "Bank Holiday",
 "ts": 1798203600,
 "value_id": -3833693334
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798808400,
+"value_id": -3433697818
 },
 {
 "actual": null,
@@ -24,6 +79,39 @@
 },
 {
 "actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": 49.7,
+"importance": 1,
+"previous": 49.7,
+"title": "Non-Manufacturing PMI",
+"ts": 1798680600,
+"value_id": -3383379832
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "French Bank Holiday",
+"ts": 1798786860,
+"value_id": -3361396833
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": null,
+"importance": 1,
+"previous": -0.2,
+"title": "Nationwide HPI m/m",
+"ts": 1798614000,
+"value_id": -3240468220
+},
+{
+"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -32,6 +120,50 @@
 "title": "Bank Holiday",
 "ts": 1798203600,
 "value_id": -3115606545
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 0.5,
+"importance": 1,
+"previous": 0.9,
+"title": "Prelim Wholesale Inventories m/m",
+"ts": 1798464600,
+"value_id": -3057073422
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 0.1,
+"importance": 1,
+"previous": 0.0,
+"title": "HPI m/m",
+"ts": 1798552800,
+"value_id": -2922112179
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 189.0,
+"importance": 1,
+"previous": 181.0,
+"title": "Unemployment Claims",
+"ts": 1798723800,
+"value_id": -2877395895
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": 3.5,
+"importance": 1,
+"previous": 3.6,
+"title": "M3 Money Supply y/y",
+"ts": 1798621200,
+"value_id": -2750038264
 },
 {
 "actual": null,
@@ -46,6 +178,28 @@
 },
 {
 "actual": null,
+"country": "CHF",
+"currency": "CHF",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798786800,
+"value_id": -2603495082
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798790400,
+"value_id": -2563893248
+},
+{
+"actual": null,
 "country": "CNY",
 "currency": "CNY",
 "forecast": null,
@@ -54,6 +208,28 @@
 "title": "Foreign Direct Investment ytd/y",
 "ts": 1798189200,
 "value_id": -2459436448
+},
+{
+"actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798808400,
+"value_id": -2443179165
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": null,
+"title": "API Weekly Statistical Bulletin",
+"ts": 1798579800,
+"value_id": -2351484436
 },
 {
 "actual": null,
@@ -68,6 +244,17 @@
 },
 {
 "actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": 49.3,
+"importance": 1,
+"previous": 49.4,
+"title": "Manufacturing PMI",
+"ts": 1798680600,
+"value_id": -1830726037
+},
+{
+"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -76,6 +263,39 @@
 "title": "Italian Bank Holiday",
 "ts": 1798182180,
 "value_id": -1749355988
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": 2.7,
+"importance": 1,
+"previous": 3.6,
+"title": "Retail Sales y/y",
+"ts": 1798415400,
+"value_id": -1670540540
+},
+{
+"actual": null,
+"country": "GBP",
+"currency": "GBP",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798444800,
+"value_id": -1621966804
+},
+{
+"actual": null,
+"country": "CNY",
+"currency": "CNY",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798761660,
+"value_id": -1621079870
 },
 {
 "actual": null,
@@ -90,6 +310,50 @@
 },
 {
 "actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798761600,
+"value_id": -1517188614
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": 3.1,
+"importance": 1,
+"previous": 3.1,
+"title": "Private Loans y/y",
+"ts": 1798621200,
+"value_id": -1491247067
+},
+{
+"actual": null,
+"country": "NZD",
+"currency": "NZD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798401600,
+"value_id": -1488097970
+},
+{
+"actual": null,
+"country": "AUD",
+"currency": "AUD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798405200,
+"value_id": -1298426797
+},
+{
+"actual": null,
 "country": "GBP",
 "currency": "GBP",
 "forecast": null,
@@ -98,6 +362,149 @@
 "title": "Bank Holiday",
 "ts": 1798185600,
 "value_id": -1202850063
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Italian Bank Holiday",
+"ts": 1798786980,
+"value_id": -1064118306
+},
+{
+"actual": null,
+"country": "AUD",
+"currency": "AUD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798750800,
+"value_id": -962192279
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "German Bank Holiday",
+"ts": 1798786920,
+"value_id": -929642603
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 2.4,
+"importance": 1,
+"previous": 2.6,
+"title": "S&P/CS Composite-20 HPI y/y",
+"ts": 1798552800,
+"value_id": -811895572
+},
+{
+"actual": null,
+"country": "EUR",
+"currency": "EUR",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "German Bank Holiday",
+"ts": 1798700520,
+"value_id": -728290580
+},
+{
+"actual": null,
+"country": "JPY",
+"currency": "JPY",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798675200,
+"value_id": -607761308
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": 0.8,
+"title": "Crude Oil Inventories",
+"ts": 1798644600,
+"value_id": -413070670
+},
+{
+"actual": null,
+"country": "CAD",
+"currency": "CAD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798462800,
+"value_id": -263903304
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 3,
+"previous": null,
+"title": "FOMC Meeting Minutes",
+"ts": 1798657200,
+"value_id": -227774337
+},
+{
+"actual": null,
+"country": "CHF",
+"currency": "CHF",
+"forecast": 105.6,
+"importance": 1,
+"previous": 106.1,
+"title": "KOF Economic Barometer",
+"ts": 1798617600,
+"value_id": -221020998
+},
+{
+"actual": null,
+"country": "NZD",
+"currency": "NZD",
+"forecast": null,
+"importance": 0,
+"previous": null,
+"title": "Bank Holiday",
+"ts": 1798747200,
+"value_id": -163885536
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": 56.1,
+"importance": 1,
+"previous": 57.4,
+"title": "Chicago PMI",
+"ts": 1798641900,
+"value_id": -156299070
+},
+{
+"actual": null,
+"country": "USD",
+"currency": "USD",
+"forecast": null,
+"importance": 1,
+"previous": -101.0,
+"title": "Natural Gas Storage",
+"ts": 1798731000,
+"value_id": -80201015
 }
 ],
 "signals": [
@@ -1464,7 +1871,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798348654
+"run": 1798351219
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1481,6 +1888,7 @@
 "slot:2026-12-25:14:00": "missed",
 "slot:2026-12-25:21:00": "missed",
 "slot:2026-12-26:08:00": "missed",
+"slot:2026-12-27:08:00": "missed",
 "spot_basis_hist": [
 13.69,
 18.6,
