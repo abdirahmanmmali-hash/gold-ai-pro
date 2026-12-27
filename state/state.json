@@ -68,17 +68,6 @@
 },
 {
 "actual": null,
-"country": "CHF",
-"currency": "CHF",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798182000,
-"value_id": -3422948188
-},
-{
-"actual": null,
 "country": "CNY",
 "currency": "CNY",
 "forecast": 49.7,
@@ -167,17 +156,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "French Bank Holiday",
-"ts": 1798182060,
-"value_id": -2675113363
-},
-{
-"actual": null,
 "country": "CHF",
 "currency": "CHF",
 "forecast": null,
@@ -235,34 +213,12 @@
 "actual": null,
 "country": "CNY",
 "currency": "CNY",
-"forecast": null,
-"importance": 1,
-"previous": -2.4,
-"title": "Foreign Direct Investment ytd/y",
-"ts": 1798182120,
-"value_id": -1978228294
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
 "forecast": 49.3,
 "importance": 1,
 "previous": 49.4,
 "title": "Manufacturing PMI",
 "ts": 1798680600,
 "value_id": -1830726037
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Italian Bank Holiday",
-"ts": 1798182180,
-"value_id": -1749355988
 },
 {
 "actual": null,
@@ -296,17 +252,6 @@
 "title": "Bank Holiday",
 "ts": 1798761660,
 "value_id": -1621079870
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "German Bank Holiday",
-"ts": 1798182120,
-"value_id": -1614880153
 },
 {
 "actual": null,
@@ -1871,7 +1816,7 @@
 "health": {
 "candle": 1798134900,
 "price": 3629.28,
-"run": 1798354451
+"run": 1798357635
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
