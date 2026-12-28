@@ -421,7 +421,7 @@
 ],
 "signals": [
 {
-"closed_at": null,
+"closed_at": 1798480800,
 "confidence": 4,
 "confirmations": "[{\"name\": \"htf_trend\", \"ok\": true, \"weight\": 15, \"detail\": \"H4 trend down\"}, {\"name\": \"h1_trend\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 trend down\"}, {\"name\": \"mtf_alignment\", \"ok\": true, \"weight\": 10, \"detail\": \"90% of weighted timeframes agree\"}, {\"name\": \"structure\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 structure down, M15 down\"}, {\"name\": \"smc_zone\", \"ok\": true, \"weight\": 10, \"detail\": \"entry inside an order block / fair value gap\"}, {\"name\": \"liquidity\", \"ok\": false, \"weight\": 8, \"detail\": \"no recent sweep\"}, {\"name\": \"momentum\", \"ok\": true, \"weight\": 7, \"detail\": \"H1 RSI 43, MACD falling\"}, {\"name\": \"vwap\", \"ok\": true, \"weight\": 5, \"detail\": \"price below VWAP 3601.84\"}, {\"name\": \"ema_stack\", \"ok\": true, \"weight\": 5, \"detail\": \"M15 EMA 9/20/50 stacked\"}, {\"name\": \"volatility\", \"ok\": true, \"weight\": 5, \"detail\": \"H1 ATR at 18th percentile\"}, {\"name\": \"macro\", \"ok\": true, \"weight\": 8, \"detail\": \"USD/yields bearish for gold\"}, {\"name\": \"news\", \"ok\": true, \"weight\": 7, \"detail\": \"no news against the trade\"}, {\"name\": \"room\", \"ok\": false, \"weight\": 5, \"detail\": \"2 opposing level(s) before TP2\"}, {\"name\": \"location\", \"ok\": false, \"weight\": 8, \"detail\": \"price in discount (25% of the H1 range)\"}, {\"name\": \"displacement\", \"ok\": false, \"weight\": 6, \"detail\": \"M15 displacement none\"}, {\"name\": \"session\", \"ok\": true, \"weight\": 4, \"detail\": \"active session: New York\"}, {\"name\": \"smt\", \"ok\": false, \"weight\": 5, \"detail\": \"gold made a lower low, silver did not; gold made a lower low, the dollar made no new high\"}, {\"name\": \"positioning\", \"ok\": true, \"weight\": 4, \"detail\": \"funds net +105,651 contracts (26th pct of 3y)\"}]",
 "created_at": 1798477200,
@@ -441,7 +441,7 @@
 "my_entry": null,
 "my_lots": null,
 "name": "SMC pullback",
-"notified": "pending:0",
+"notified": "invalidated:0",
 "order_type": "limit",
 "quality": 76,
 "r": null,
@@ -451,7 +451,7 @@
 "side": "SELL",
 "sl": 3600.87,
 "source": "slot 21:00",
-"status": "pending",
+"status": "invalidated",
 "taken": null,
 "timeframe": "M15",
 "tp": 3571.5,
@@ -1908,9 +1908,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-27": 1,
 "health": {
-"candle": 1798479300,
-"price": 3588.49,
-"run": 1798480124
+"candle": 1798481700,
+"price": 3590.33,
+"run": 1798482512
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1932,7 +1932,6 @@
 "slot:2026-12-28:14:00": "done",
 "slot:2026-12-28:21:00": "done",
 "spot_basis_hist": [
-9.15,
 11.15,
 12.36,
 13.07,
@@ -1943,7 +1942,8 @@
 9.58,
 12.38,
 14.28,
-12.27
+12.27,
+12.58
 ],
 "tg_groups": [
 {
