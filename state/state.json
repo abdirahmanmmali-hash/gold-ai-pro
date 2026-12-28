@@ -421,6 +421,48 @@
 ],
 "signals": [
 {
+"closed_at": null,
+"confidence": 4,
+"confirmations": "[{\"name\": \"htf_trend\", \"ok\": true, \"weight\": 15, \"detail\": \"H4 trend down\"}, {\"name\": \"h1_trend\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 trend down\"}, {\"name\": \"mtf_alignment\", \"ok\": true, \"weight\": 10, \"detail\": \"90% of weighted timeframes agree\"}, {\"name\": \"structure\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 structure down, M15 down\"}, {\"name\": \"smc_zone\", \"ok\": true, \"weight\": 10, \"detail\": \"entry inside an order block / fair value gap\"}, {\"name\": \"liquidity\", \"ok\": false, \"weight\": 8, \"detail\": \"no recent sweep\"}, {\"name\": \"momentum\", \"ok\": true, \"weight\": 7, \"detail\": \"H1 RSI 43, MACD falling\"}, {\"name\": \"vwap\", \"ok\": true, \"weight\": 5, \"detail\": \"price below VWAP 3601.84\"}, {\"name\": \"ema_stack\", \"ok\": true, \"weight\": 5, \"detail\": \"M15 EMA 9/20/50 stacked\"}, {\"name\": \"volatility\", \"ok\": true, \"weight\": 5, \"detail\": \"H1 ATR at 18th percentile\"}, {\"name\": \"macro\", \"ok\": true, \"weight\": 8, \"detail\": \"USD/yields bearish for gold\"}, {\"name\": \"news\", \"ok\": true, \"weight\": 7, \"detail\": \"no news against the trade\"}, {\"name\": \"room\", \"ok\": false, \"weight\": 5, \"detail\": \"2 opposing level(s) before TP2\"}, {\"name\": \"location\", \"ok\": false, \"weight\": 8, \"detail\": \"price in discount (25% of the H1 range)\"}, {\"name\": \"displacement\", \"ok\": false, \"weight\": 6, \"detail\": \"M15 displacement none\"}, {\"name\": \"session\", \"ok\": true, \"weight\": 4, \"detail\": \"active session: New York\"}, {\"name\": \"smt\", \"ok\": false, \"weight\": 5, \"detail\": \"gold made a lower low, silver did not; gold made a lower low, the dollar made no new high\"}, {\"name\": \"positioning\", \"ok\": true, \"weight\": 4, \"detail\": \"funds net +105,651 contracts (26th pct of 3y)\"}]",
+"created_at": 1798477200,
+"day": "2026-12-28",
+"entry": 3593.53,
+"entry_high": 3593.83,
+"entry_low": 3593.23,
+"expires_at": 1798487100,
+"filled_at": null,
+"grade": "B",
+"id": "2026-12-28-2",
+"invalid_level": 3600.87,
+"invalidation": "Before entry: cancel if price reaches TP1 3586.19 first, if a candle closes above 3600.87, or if not filled within 6 h. After entry: the idea is wrong if the stop 3600.87 is hit.",
+"lots": 0.13,
+"measured": "live: 0% wins, -1.06R avg over 2; backtest: 52% wins, +0.07R avg over 21",
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "SMC pullback",
+"notified": "pending:0",
+"order_type": "limit",
+"quality": 76,
+"r": null,
+"regime": "mixed",
+"rr": 3.0,
+"setup": "SMC pullback",
+"side": "SELL",
+"sl": 3600.87,
+"source": "slot 21:00",
+"status": "pending",
+"taken": null,
+"timeframe": "M15",
+"tp": 3571.5,
+"tp1": 3586.19,
+"tp2": 3578.84,
+"tp3": 3571.5,
+"tp_hit": 0,
+"trend": "Regime: mixed (ADX 18, no clear regime). Timeframes: M1 up, M5 down, M15 down, H1 down, H4 down. H4 structure down, last BOS down at 3632.23; H1 RSI 43. Price below VWAP 3601.84. Macro: DXY rising, US10Y rising (bearish for gold). ",
+"why": "DOWN H4 trend; limit at the M15 fair value gap 3593.23-3593.83"
+},
+{
 "closed_at": 1798453800,
 "confidence": 4,
 "confirmations": "[{\"name\": \"htf_trend\", \"ok\": true, \"weight\": 15, \"detail\": \"H4 trend down\"}, {\"name\": \"h1_trend\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 trend down\"}, {\"name\": \"mtf_alignment\", \"ok\": true, \"weight\": 10, \"detail\": \"90% of weighted timeframes agree\"}, {\"name\": \"structure\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 structure down, M15 down\"}, {\"name\": \"smc_zone\", \"ok\": true, \"weight\": 10, \"detail\": \"entry inside an order block / fair value gap\"}, {\"name\": \"liquidity\", \"ok\": true, \"weight\": 8, \"detail\": \"liquidity swept in trade direction\"}, {\"name\": \"momentum\", \"ok\": true, \"weight\": 7, \"detail\": \"H1 RSI 45, MACD falling\"}, {\"name\": \"vwap\", \"ok\": true, \"weight\": 5, \"detail\": \"price below VWAP 3608.01\"}, {\"name\": \"ema_stack\", \"ok\": true, \"weight\": 5, \"detail\": \"M15 EMA 9/20/50 stacked\"}, {\"name\": \"volatility\", \"ok\": true, \"weight\": 5, \"detail\": \"H1 ATR at 21th percentile\"}, {\"name\": \"macro\", \"ok\": true, \"weight\": 8, \"detail\": \"USD/yields bearish for gold\"}, {\"name\": \"news\", \"ok\": true, \"weight\": 7, \"detail\": \"no news against the trade\"}, {\"name\": \"room\", \"ok\": true, \"weight\": 5, \"detail\": \"clear path to TP2\"}, {\"name\": \"location\", \"ok\": false, \"weight\": 8, \"detail\": \"price in discount (39% of the H1 range)\"}, {\"name\": \"displacement\", \"ok\": false, \"weight\": 6, \"detail\": \"M15 displacement none\"}, {\"name\": \"session\", \"ok\": true, \"weight\": 4, \"detail\": \"active session: London\"}, {\"name\": \"smt\", \"ok\": false, \"weight\": 5, \"detail\": \"no SMT divergence\"}, {\"name\": \"positioning\", \"ok\": true, \"weight\": 4, \"detail\": \"funds net +105,651 contracts (26th pct of 3y)\"}]",
@@ -1866,9 +1908,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-27": 1,
 "health": {
-"candle": 1798473300,
-"price": 3596.63,
-"run": 1798474112
+"candle": 1798476300,
+"price": 3592.63,
+"run": 1798477205
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -1888,8 +1930,8 @@
 "slot:2026-12-27:21:00": "missed",
 "slot:2026-12-28:08:00": "done",
 "slot:2026-12-28:14:00": "done",
+"slot:2026-12-28:21:00": "done",
 "spot_basis_hist": [
-5.0,
 3.66,
 9.15,
 11.15,
@@ -1900,7 +1942,8 @@
 10.41,
 16.43,
 9.58,
-12.38
+12.38,
+14.28
 ],
 "tg_groups": [
 {
