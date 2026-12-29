@@ -422,6 +422,48 @@
 "signals": [
 {
 "closed_at": null,
+"confidence": 4,
+"confirmations": "[{\"name\": \"htf_trend\", \"ok\": true, \"weight\": 15, \"detail\": \"H4 trend down\"}, {\"name\": \"h1_trend\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 trend down\"}, {\"name\": \"mtf_alignment\", \"ok\": true, \"weight\": 10, \"detail\": \"100% of weighted timeframes agree\"}, {\"name\": \"structure\", \"ok\": true, \"weight\": 10, \"detail\": \"H1 structure down, M15 down\"}, {\"name\": \"smc_zone\", \"ok\": true, \"weight\": 10, \"detail\": \"entry inside an order block / fair value gap\"}, {\"name\": \"liquidity\", \"ok\": false, \"weight\": 8, \"detail\": \"no recent sweep\"}, {\"name\": \"momentum\", \"ok\": false, \"weight\": 7, \"detail\": \"H1 RSI 26, MACD falling (oversold: late to sell)\"}, {\"name\": \"vwap\", \"ok\": true, \"weight\": 5, \"detail\": \"price below VWAP 3593.21\"}, {\"name\": \"ema_stack\", \"ok\": true, \"weight\": 5, \"detail\": \"M15 EMA 9/20/50 stacked\"}, {\"name\": \"volatility\", \"ok\": true, \"weight\": 5, \"detail\": \"H1 ATR at 16th percentile\"}, {\"name\": \"macro\", \"ok\": true, \"weight\": 8, \"detail\": \"USD/yields bearish for gold\"}, {\"name\": \"news\", \"ok\": true, \"weight\": 7, \"detail\": \"no news against the trade\"}, {\"name\": \"room\", \"ok\": true, \"weight\": 5, \"detail\": \"clear path to TP2\"}, {\"name\": \"location\", \"ok\": true, \"weight\": 8, \"detail\": \"price in discount (3% of the H1 range)\"}, {\"name\": \"displacement\", \"ok\": false, \"weight\": 6, \"detail\": \"M15 displacement none\"}, {\"name\": \"session\", \"ok\": true, \"weight\": 4, \"detail\": \"active session: London, New York\"}, {\"name\": \"smt\", \"ok\": false, \"weight\": 5, \"detail\": \"no SMT divergence\"}, {\"name\": \"positioning\", \"ok\": true, \"weight\": 4, \"detail\": \"funds net +105,651 contracts (26th pct of 3y)\"}]",
+"created_at": 1798562868,
+"day": "2026-12-29",
+"entry": 3559.27,
+"entry_high": 3561.37,
+"entry_low": 3557.17,
+"expires_at": 1798573500,
+"filled_at": null,
+"grade": "A",
+"id": "2026-12-29-1",
+"invalid_level": 3570.49,
+"invalidation": "Before entry: cancel if price reaches TP1 3548.05 first, if a candle closes above 3570.49, or if not filled within 12 h. After entry: the idea is wrong if the stop 3570.49 is hit.",
+"lots": 0.08,
+"measured": "backtest: 60% wins, +0.10R avg over 5",
+"model_prob": null,
+"my_entry": null,
+"my_lots": null,
+"name": "Breakout retest",
+"notified": "pending:0",
+"order_type": "limit",
+"quality": 80,
+"r": null,
+"regime": "breakout",
+"rr": 3.0,
+"setup": "Breakout retest",
+"side": "SELL",
+"sl": 3570.49,
+"source": "opportunity",
+"status": "pending",
+"taken": null,
+"timeframe": "H1",
+"tp": 3525.61,
+"tp1": 3548.05,
+"tp2": 3536.83,
+"tp3": 3525.61,
+"tp_hit": 0,
+"trend": "Regime: breakout (price outside the 20-hour range with expanding volatility (ADX 19)). Timeframes: M1 down, M5 down, M15 down, H1 down, H4 down. H4 structure down, last BOS down at 3581.97; H1 RSI 26. Price below VWAP 3593.21. Macro: DXY rising, US10Y rising (bearish for gold). ",
+"why": "H1 broke the 20-hour low 3559.27; sell the retest"
+},
+{
+"closed_at": null,
 "confidence": null,
 "confirmations": null,
 "created_at": 1798540226,
@@ -1993,9 +2035,9 @@
 "data_source": "yahoo",
 "dayend:2026-12-27": 1,
 "health": {
-"candle": 1798559100,
-"price": 3561.67,
-"run": 1798559863
+"candle": 1798562100,
+"price": 3558.07,
+"run": 1798562869
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2016,7 +2058,6 @@
 "slot:2026-12-29:08:00": "done",
 "slot:2026-12-29:14:00": "done",
 "spot_basis_hist": [
-16.61,
 8.46,
 12.45,
 9.26,
@@ -2027,7 +2068,8 @@
 11.81,
 14.26,
 11.49,
-8.62
+8.62,
+12.68
 ],
 "tg_groups": [
 {
