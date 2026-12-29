@@ -483,7 +483,7 @@
 "my_entry": null,
 "my_lots": null,
 "name": "Breakout retest",
-"notified": "open:0",
+"notified": "open:1",
 "order_type": "limit",
 "quality": 80,
 "r": null,
@@ -500,7 +500,7 @@
 "tp1": 3548.05,
 "tp2": 3536.83,
 "tp3": 3525.61,
-"tp_hit": 0,
+"tp_hit": 1,
 "trend": "Regime: breakout (price outside the 20-hour range with expanding volatility (ADX 19)). Timeframes: M1 down, M5 down, M15 down, H1 down, H4 down. H4 structure down, last BOS down at 3581.97; H1 RSI 26. Price below VWAP 3593.21. Macro: DXY rising, US10Y rising (bearish for gold). ",
 "why": "H1 broke the 20-hour low 3559.27; sell the retest"
 },
@@ -2076,10 +2076,11 @@
 "cot_at": 1798556905.602182,
 "data_source": "yahoo",
 "dayend:2026-12-27": 1,
+"daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798567500,
-"price": 3550.75,
-"run": 1798568247
+"candle": 1798571400,
+"price": 3543.93,
+"run": 1798572106
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2101,7 +2102,6 @@
 "slot:2026-12-29:14:00": "done",
 "slot:2026-12-29:21:00": "done",
 "spot_basis_hist": [
-9.26,
 17.74,
 19.78,
 16.88,
@@ -2112,7 +2112,8 @@
 8.62,
 12.68,
 17.24,
-11.82
+11.82,
+14.34
 ],
 "tg_groups": [
 {
