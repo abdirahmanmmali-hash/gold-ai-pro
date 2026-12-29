@@ -323,7 +323,7 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": -0.5,
+"forecast": 0.5,
 "importance": 1,
 "previous": 0.8,
 "title": "Crude Oil Inventories",
@@ -389,7 +389,7 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": null,
+"forecast": -92.0,
 "importance": 1,
 "previous": -101.0,
 "title": "Natural Gas Storage",
@@ -2058,7 +2058,7 @@
 "health": {
 "candle": 1798581300,
 "price": 3544.06,
-"run": 1798582659
+"run": 1798584961
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
