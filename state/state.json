@@ -255,17 +255,6 @@
 },
 {
 "actual": null,
-"country": "AUD",
-"currency": "AUD",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798405200,
-"value_id": -1298426797
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -2067,9 +2056,9 @@
 "dayend:2026-12-27": 1,
 "daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798577100,
-"price": 3544.89,
-"run": 1798577923
+"candle": 1798579800,
+"price": 3542.86,
+"run": 1798580441
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2091,7 +2080,6 @@
 "slot:2026-12-29:14:00": "done",
 "slot:2026-12-29:21:00": "done",
 "spot_basis_hist": [
-16.88,
 11.16,
 11.81,
 14.26,
@@ -2102,7 +2090,8 @@
 11.82,
 14.34,
 11.95,
-15.6
+15.6,
+12.34
 ],
 "tg_groups": [
 {
