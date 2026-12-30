@@ -178,17 +178,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798444800,
-"value_id": -1621966804
-},
-{
-"actual": null,
 "country": "CNY",
 "currency": "CNY",
 "forecast": null,
@@ -2066,9 +2055,9 @@
 "dayend:2026-12-27": 1,
 "daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798616400,
-"price": 3556.85,
-"run": 1798617135
+"candle": 1798619700,
+"price": 3555.47,
+"run": 1798620369
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2090,7 +2079,6 @@
 "slot:2026-12-29:21:00": "done",
 "slot:2026-12-30:08:00": "done",
 "spot_basis_hist": [
-15.6,
 12.34,
 12.37,
 10.08,
@@ -2101,7 +2089,8 @@
 6.09,
 11.55,
 13.13,
-9.49
+9.49,
+10.66
 ],
 "tg_groups": [
 {
