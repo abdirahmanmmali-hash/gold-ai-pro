@@ -2,17 +2,6 @@
 "calendar": [
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": -145.7,
-"importance": 1,
-"previous": -149.5,
-"title": "Goods Trade Balance",
-"ts": 1798464600,
-"value_id": -4276418408
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": 3.7,
@@ -76,17 +65,6 @@
 "title": "Nationwide HPI m/m",
 "ts": 1798614000,
 "value_id": -3240468220
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 0.5,
-"importance": 1,
-"previous": 0.9,
-"title": "Prelim Wholesale Inventories m/m",
-"ts": 1798464600,
-"value_id": -3057073422
 },
 {
 "actual": null,
@@ -285,17 +263,6 @@
 "title": "Crude Oil Inventories",
 "ts": 1798644600,
 "value_id": -413070670
-},
-{
-"actual": null,
-"country": "CAD",
-"currency": "CAD",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798462800,
-"value_id": -263903304
 },
 {
 "actual": null,
@@ -2097,9 +2064,9 @@
 "dayend:2026-12-27": 1,
 "daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798634400,
-"price": 3529.37,
-"run": 1798635065
+"candle": 1798637700,
+"price": 3527.96,
+"run": 1798638470
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2122,7 +2089,6 @@
 "slot:2026-12-30:08:00": "done",
 "slot:2026-12-30:14:00": "done",
 "spot_basis_hist": [
-11.3,
 10.49,
 6.09,
 11.55,
@@ -2133,7 +2099,8 @@
 13.72,
 12.66,
 16.39,
-12.85
+12.85,
+5.7
 ],
 "tg_groups": [
 {
