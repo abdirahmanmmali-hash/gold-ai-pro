@@ -16,17 +16,6 @@
 "country": "USD",
 "currency": "USD",
 "forecast": null,
-"importance": 2,
-"previous": null,
-"title": "President Trump Speaks",
-"ts": 1798468200,
-"value_id": -3597932287
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
 "importance": 0,
 "previous": null,
 "title": "Bank Holiday",
@@ -2064,9 +2053,9 @@
 "dayend:2026-12-27": 1,
 "daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798637700,
-"price": 3527.96,
-"run": 1798638470
+"candle": 1798640700,
+"price": 3545.36,
+"run": 1798641516
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2089,7 +2078,6 @@
 "slot:2026-12-30:08:00": "done",
 "slot:2026-12-30:14:00": "done",
 "spot_basis_hist": [
-10.49,
 6.09,
 11.55,
 13.13,
@@ -2100,7 +2088,8 @@
 12.66,
 16.39,
 12.85,
-5.7
+5.7,
+7.17
 ],
 "tg_groups": [
 {
