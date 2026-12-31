@@ -2050,12 +2050,11 @@
 },
 "cot_at": 1798647863.96047,
 "data_source": "yahoo",
-"dayend:2026-12-27": 1,
 "daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798671600,
-"price": 3523.36,
-"run": 1798674901
+"candle": 1798675200,
+"price": 3518.96,
+"run": 1798677798
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2066,10 +2065,7 @@
 "report:2026-W50": 1,
 "report:2026-W51": 1,
 "report:2026-W52": 1,
-"retrained_on": "2026-12-30",
-"slot:2026-12-27:08:00": "missed",
-"slot:2026-12-27:14:00": "missed",
-"slot:2026-12-27:21:00": "missed",
+"retrained_on": "2026-12-31",
 "slot:2026-12-28:08:00": "done",
 "slot:2026-12-28:14:00": "done",
 "slot:2026-12-28:21:00": "done",
