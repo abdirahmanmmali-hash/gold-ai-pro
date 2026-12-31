@@ -1827,6 +1827,7 @@
 "brief:2026-12-28": 1,
 "brief:2026-12-29": 1,
 "brief:2026-12-30": 1,
+"brief:2026-12-31": 1,
 "broker_offset": 0.0,
 "cot": {
 "change": -1259,
@@ -2052,9 +2053,9 @@
 "data_source": "yahoo",
 "daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798682400,
-"price": 3530.56,
-"run": 1798684479
+"candle": 1798686000,
+"price": 3569.16,
+"run": 1798687817
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
