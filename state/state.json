@@ -2146,9 +2146,9 @@
 "data_source": "yahoo",
 "daywarn:2026-12-29": 1,
 "health": {
-"candle": 1798750800,
-"price": 3573.66,
-"run": 1798752956
+"candle": 1798754100,
+"price": 3577.76,
+"run": 1798755457
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
