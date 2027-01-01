@@ -2064,13 +2064,13 @@
 "short": 23286,
 "weeks": 156
 },
-"cot_at": 1798780992.0913424,
+"cot_at": 1798825685.0972862,
 "data_source": "yahoo",
 "daywarn:2026-12-29": 1,
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798823519
+"run": 1798825687
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
