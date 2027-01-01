@@ -46,17 +46,6 @@
 },
 {
 "actual": null,
-"country": "GBP",
-"currency": "GBP",
-"forecast": -0.1,
-"importance": 1,
-"previous": -0.2,
-"title": "Nationwide HPI m/m",
-"ts": 1798614000,
-"value_id": -3240468220
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": 188.0,
@@ -2147,7 +2136,7 @@
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798784465
+"run": 1798789355
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
