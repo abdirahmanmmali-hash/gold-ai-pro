@@ -167,17 +167,6 @@
 },
 {
 "actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": null,
-"importance": 3,
-"previous": null,
-"title": "FOMC Meeting Minutes",
-"ts": 1798657200,
-"value_id": -227774337
-},
-{
-"actual": null,
 "country": "NZD",
 "currency": "NZD",
 "forecast": null,
@@ -2070,7 +2059,7 @@
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798827681
+"run": 1798831007
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2093,6 +2082,7 @@
 "slot:2026-12-31:21:00": "done",
 "slot:2027-01-01:08:00": "missed",
 "slot:2027-01-01:14:00": "missed",
+"slot:2027-01-01:21:00": "missed",
 "spot_basis_hist": [
 6.09,
 11.55,
