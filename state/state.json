@@ -169,17 +169,6 @@
 "actual": null,
 "country": "USD",
 "currency": "USD",
-"forecast": 0.5,
-"importance": 1,
-"previous": 0.8,
-"title": "Crude Oil Inventories",
-"ts": 1798644600,
-"value_id": -413070670
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
 "forecast": null,
 "importance": 3,
 "previous": null,
@@ -197,17 +186,6 @@
 "title": "Bank Holiday",
 "ts": 1798747200,
 "value_id": -163885536
-},
-{
-"actual": null,
-"country": "USD",
-"currency": "USD",
-"forecast": 56.2,
-"importance": 1,
-"previous": 57.4,
-"title": "Chicago PMI",
-"ts": 1798641900,
-"value_id": -156299070
 },
 {
 "actual": null,
@@ -2092,7 +2070,7 @@
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798814301
+"run": 1798817446
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
