@@ -2,17 +2,6 @@
 "calendar": [
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 3.7,
-"importance": 1,
-"previous": 4.1,
-"title": "Spanish Flash CPI y/y",
-"ts": 1798617600,
-"value_id": -3950408215
-},
-{
-"actual": null,
 "country": "USD",
 "currency": "USD",
 "forecast": null,
@@ -219,17 +208,6 @@
 "title": "FOMC Meeting Minutes",
 "ts": 1798657200,
 "value_id": -227774337
-},
-{
-"actual": null,
-"country": "CHF",
-"currency": "CHF",
-"forecast": 105.6,
-"importance": 1,
-"previous": 106.1,
-"title": "KOF Economic Barometer",
-"ts": 1798617600,
-"value_id": -221020998
 },
 {
 "actual": null,
@@ -2136,7 +2114,7 @@
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798789355
+"run": 1798792586
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
