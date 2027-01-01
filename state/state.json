@@ -46,17 +46,6 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 3.5,
-"importance": 1,
-"previous": 3.6,
-"title": "M3 Money Supply y/y",
-"ts": 1798621200,
-"value_id": -2750038264
-},
-{
-"actual": null,
 "country": "CHF",
 "currency": "CHF",
 "forecast": null,
@@ -120,17 +109,6 @@
 "title": "Bank Holiday",
 "ts": 1798761600,
 "value_id": -1517188614
-},
-{
-"actual": null,
-"country": "EUR",
-"currency": "EUR",
-"forecast": 3.1,
-"importance": 1,
-"previous": 3.1,
-"title": "Private Loans y/y",
-"ts": 1798621200,
-"value_id": -1491247067
 },
 {
 "actual": null,
@@ -2114,7 +2092,7 @@
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798792586
+"run": 1798795905
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
