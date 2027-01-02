@@ -156,17 +156,6 @@
 },
 {
 "actual": null,
-"country": "JPY",
-"currency": "JPY",
-"forecast": null,
-"importance": 0,
-"previous": null,
-"title": "Bank Holiday",
-"ts": 1798675200,
-"value_id": -607761308
-},
-{
-"actual": null,
 "country": "NZD",
 "currency": "NZD",
 "forecast": null,
@@ -1829,7 +1818,6 @@
 }
 ],
 "state": {
-"brief:2026-12-29": 1,
 "brief:2026-12-30": 1,
 "brief:2026-12-31": 1,
 "broker_offset": 0.0,
@@ -2056,11 +2044,10 @@
 "cot_at": 1798825685.0972862,
 "data_source": "yahoo",
 "dayend:2027-01-01": 1,
-"daywarn:2026-12-29": 1,
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798847057
+"run": 1798849153
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2071,10 +2058,7 @@
 "report:2026-W50": 1,
 "report:2026-W51": 1,
 "report:2026-W52": 1,
-"retrained_on": "2027-01-01",
-"slot:2026-12-29:08:00": "done",
-"slot:2026-12-29:14:00": "done",
-"slot:2026-12-29:21:00": "done",
+"retrained_on": "2027-01-02",
 "slot:2026-12-30:08:00": "done",
 "slot:2026-12-30:14:00": "done",
 "slot:2026-12-30:21:00": "missed",
