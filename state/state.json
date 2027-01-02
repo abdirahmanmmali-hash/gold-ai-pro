@@ -13,17 +13,6 @@
 },
 {
 "actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 49.7,
-"importance": 1,
-"previous": 49.7,
-"title": "Non-Manufacturing PMI",
-"ts": 1798680600,
-"value_id": -3383379832
-},
-{
-"actual": null,
 "country": "EUR",
 "currency": "EUR",
 "forecast": null,
@@ -76,17 +65,6 @@
 "title": "Bank Holiday",
 "ts": 1798808400,
 "value_id": -2443179165
-},
-{
-"actual": null,
-"country": "CNY",
-"currency": "CNY",
-"forecast": 49.4,
-"importance": 1,
-"previous": 49.4,
-"title": "Manufacturing PMI",
-"ts": 1798680600,
-"value_id": -1830726037
 },
 {
 "actual": null,
@@ -145,14 +123,14 @@
 },
 {
 "actual": null,
-"country": "EUR",
-"currency": "EUR",
+"country": "USD",
+"currency": "USD",
 "forecast": null,
-"importance": 0,
+"importance": 2,
 "previous": null,
-"title": "German Bank Holiday",
-"ts": 1798700520,
-"value_id": -728290580
+"title": "President Trump Speaks",
+"ts": 1798898400,
+"value_id": -661339623
 },
 {
 "actual": null,
@@ -2041,13 +2019,13 @@
 "short": 23286,
 "weeks": 156
 },
-"cot_at": 1798825685.0972862,
+"cot_at": 1798875457.2022066,
 "data_source": "yahoo",
 "dayend:2027-01-01": 1,
 "health": {
 "candle": 1798754100,
 "price": 3577.76,
-"run": 1798849153
+"run": 1798875458
 },
 "kill_switch": false,
 "newsalert:-1102582861": 1,
@@ -2068,6 +2046,7 @@
 "slot:2027-01-01:08:00": "missed",
 "slot:2027-01-01:14:00": "missed",
 "slot:2027-01-01:21:00": "missed",
+"slot:2027-01-02:08:00": "missed",
 "spot_basis_hist": [
 6.09,
 11.55,
